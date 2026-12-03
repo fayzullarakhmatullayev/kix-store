@@ -1,0 +1,13 @@
+---
+/** Horizontal rule with an optional centered label ("OR"). */
+interface Props {
+	label?: string;
+	class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<div class:list={['divider', className]} role="separator" aria-label={label}>
+	{label && <span class="divider__label" aria-hidden="true">{label}</span>}
+</div>

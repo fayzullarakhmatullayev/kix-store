@@ -1,0 +1,37 @@
+---
+/**
+ * Split auth page: a visual panel (headline, text, 1–2 product photos on a backdrop sampled
+ * from the first photo) and the form side (slot). Phones stack: a short headline band, then the form.
+ */
+interface Props {
+	headline: string;
+	/** One paragraph per entry. */
+	text: string[];
+	/** 1 photo, or 2 overlapping photos (first back-left, second front-right). */
+	photos: Array<{ src: string; alt: string }>;
+	class?: string;
+}
+
+const { headline, text, photos, class: className } = Astro.props;
+const [first] = photos;
+---
+
+<div class:list={['auth', photos.length > 1 && 'auth--pair', className]}>
+	<section class="auth__visual" aria-label="Kix">
+		{first && <img class="auth__backdrop" src={first.src} alt="" aria-hidden="true" width="1024" height="1024" />}
+		<div class="auth__copy">
+			<p class="auth__headline">{headline}</p>
+			{text.map((t) => <p class="auth__text">{t}</p>)}
+		</div>
+		<div class="auth__photos">
+			{
+				photos.map((p, i) => (
+					<img class:list={['auth__photo', `auth__photo--${i + 1}`]} src={p.src} alt={p.alt} width="1024" height="1024" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+				))
+			}
+		</div>
+	</section>
+	<div class="auth__main">
+		<slot />
+	</div>
+</div>

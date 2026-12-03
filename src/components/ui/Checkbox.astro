@@ -1,0 +1,40 @@
+---
+/** Checkbox with a label slot (the label may hold links) and an optional error line. */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = Omit<HTMLAttributes<'input'>, 'class' | 'type'> & {
+	id: string;
+	/** Render an error line (filled by a form script, or set here). */
+	validates?: boolean;
+	error?: string;
+	class?: string;
+};
+
+const { id, validates = false, error, class: className, ...rest } = Astro.props;
+const errorId = `${id}-error`;
+const withError = validates || error !== undefined;
+---
+
+<div class:list={['checkbox-field', className]} data-form-field>
+	<label class="checkbox" for={id}>
+		<input
+			id={id}
+			type="checkbox"
+			class="checkbox__input visually-hidden"
+			aria-describedby={withError ? errorId : undefined}
+			aria-invalid={error ? 'true' : undefined}
+			{...rest}
+		/>
+		<span class="checkbox__box" aria-hidden="true"><Icon name="check" size="sm" /></span>
+		<span class="checkbox__label"><slot /></span>
+	</label>
+	{
+		withError && (
+			<p id={errorId} class="form-field__error" data-field-error hidden={!error}>
+				<Icon name="alert" size="sm" />
+				<span data-field-error-text>{error}</span>
+			</p>
+		)
+	}
+</div>

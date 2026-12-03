@@ -1,0 +1,15 @@
+---
+/** White form card for sign in / create account; the title is the page's h1. */
+interface Props {
+	title: string;
+	id?: string;
+	class?: string;
+}
+
+const { title, id, class: className } = Astro.props;
+---
+
+<section class:list={['auth-card', className]} aria-labelledby={id}>
+	<h1 id={id} class="auth-card__title">{title}</h1>
+	<slot />
+</section>

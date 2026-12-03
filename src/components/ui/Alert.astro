@@ -1,0 +1,21 @@
+---
+/**
+ * Inline alert. role="alert" announces it when shown; a form script may set the text
+ * ([data-alert-text]) and toggle `hidden`.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+	variant?: 'error' | 'info';
+	hidden?: boolean;
+	id?: string;
+	class?: string;
+}
+
+const { variant = 'error', hidden = false, id, class: className } = Astro.props;
+---
+
+<div id={id} class:list={['alert', `alert--${variant}`, className]} role="alert" hidden={hidden} data-alert>
+	<Icon name="alert" size="sm" class="alert__icon" />
+	<p class="alert__text" data-alert-text><slot /></p>
+</div>

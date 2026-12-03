@@ -1,0 +1,16 @@
+---
+/** Underlined inline link (Tailwind preflight strips underlines, so this sets them). */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'a'>, 'class'> & {
+	href: string;
+	size?: 'small' | 'body';
+	/** 'muted' (text-secondary, as in the auth designs) or 'ink'. */
+	tone?: 'muted' | 'ink';
+	class?: string;
+};
+
+const { href, size = 'small', tone = 'muted', class: className, ...rest } = Astro.props;
+---
+
+<a href={href} class:list={['text-link', `text-link--${size}`, tone === 'ink' && 'text-link--ink', className]} {...rest}><slot /></a>
