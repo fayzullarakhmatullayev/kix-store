@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { thumbClass } from './variants';
+
+export interface ThumbnailItem {
+	value: string;
+	label: string;
+	/** Image URL. Without one, a marked placeholder shows. */
+	src?: string;
+	/** Opens the 3D viewer instead of a photo. */
+	is3d?: boolean;
+}
+
+interface Props {
+	name: string;
+	item: ThumbnailItem;
+	checked?: boolean;
+}
+
+const { name, item, checked = false } = Astro.props;
+---
+
+<label class={thumbClass}>
+	<input type="radio" name={name} value={item.value} checked={checked} class="visually-hidden" />
+	<span class="thumb__media">
+		{
+			item.src ? (
+				<img src={item.src} alt="" width="160" height="160" loading="lazy" decoding="async" class="thumb__img" />
+			) : (
+				<span class="thumb__placeholder" data-placeholder="product-view">
+					<Icon name="image-off" />
+				</span>
+			)
+		}
+		{item.is3d && <Icon name="rotate-3d" size="sm" class="thumb__3d" />}
+	</span>
+	<span class="thumb__label">{item.label}</span>
+</label>

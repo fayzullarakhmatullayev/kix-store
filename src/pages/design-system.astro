@@ -15,7 +15,30 @@ import type { IconName } from '../components/ui/icons';
 import type { ProductTone } from '../components/ui/variants';
 import { mockProducts, sampleRatings } from '../data/mock';
 
+import ColorSwatch, { type SwatchOption } from '../components/ui/ColorSwatch.astro';
+import SizeSelector from '../components/ui/SizeSelector.astro';
+import ThumbnailStrip from '../components/ui/ThumbnailStrip.astro';
+import type { ThumbnailItem } from '../components/ui/Thumbnail.astro';
+
 const tones: ProductTone[] = ['sand', 'mint', 'peach', 'rose'];
+// Kix catalog colors (kix-assets/kix-catalog): Cloud White, Black / Sail, Team Red / White, Navy / Gum, Forest / Gum.
+const swatches: SwatchOption[] = [
+	{ value: 'cloud-white', label: 'Cloud White', hex: '#F4F4F1' },
+	{ value: 'black', label: 'Black / Sail', hex: '#1F1F1F' },
+	{ value: 'team-red', label: 'Team Red / White', hex: '#B3202A' },
+	{ value: 'navy', label: 'Navy / Gum', hex: '#1F2A44' },
+	{ value: 'forest', label: 'Forest / Gum', hex: '#2F4A3A' },
+];
+// The catalog has one photo per colorway: other angles are marked placeholders until they exist.
+const courtPhoto = '/mock/products/kix-court-1-retro/team-red-white.webp';
+const views: ThumbnailItem[] = [
+	{ value: 'side', label: 'Side', src: courtPhoto },
+	{ value: 'front', label: 'Front' },
+	{ value: 'back', label: 'Back' },
+	{ value: 'top', label: 'Top' },
+	{ value: 'bottom', label: 'Bottom' },
+	{ value: '3d', label: '3D View', src: courtPhoto, is3d: true },
+];
 
 const navLinks: NavLink[] = [
 	{ label: 'Men', href: '#', active: true },
@@ -110,6 +133,25 @@ const sheetIcons: IconName[] = [
 		</div>
 
 		<div class="ds__row ds__row--3">
+			<section class="panel ds-panel" aria-labelledby="ds-thumbs">
+				<header class="ds-panel__head">
+					<h2 id="ds-thumbs" class="panel__title">Thumbnails</h2>
+					<p class="panel__subtitle">Product image thumbnails and view selector.</p>
+				</header>
+				<ThumbnailStrip name="ds-view" items={views} />
+			</section>
+
+			<section class="panel ds-panel" aria-labelledby="ds-selectors">
+				<header class="ds-panel__head">
+					<h2 id="ds-selectors" class="panel__title">Selectors</h2>
+					<p class="panel__subtitle">Color, size and variant selection.</p>
+				</header>
+				<div class="ds-stack ds-selectors">
+					<ColorSwatch name="ds-color" options={swatches} value="team-red" />
+					<SizeSelector name="ds-size" options={sizes.map((s) => ({ value: s }))} value="8" />
+				</div>
+			</section>
+
 			<section class="panel ds-panel" aria-labelledby="ds-badges">
 				<header class="ds-panel__head">
 					<h2 id="ds-badges" class="panel__title">Badges</h2>

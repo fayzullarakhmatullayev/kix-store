@@ -1,0 +1,35 @@
+---
+/** Color picker: a radio group of round swatches. Hex values are product color data, not UI styling. */
+import { isLightHex } from './swatch';
+import { swatchClass } from './variants';
+
+export interface SwatchOption {
+	value: string;
+	/** Color name, read by screen readers ("Team Red / White"). */
+	label: string;
+	hex: string;
+}
+
+interface Props {
+	name: string;
+	label?: string;
+	options: SwatchOption[];
+	value?: string;
+	class?: string;
+}
+
+const { name, label = 'Color', options, value = options[0]?.value, class: className } = Astro.props;
+---
+
+<fieldset class:list={['swatches', className]}>
+	<legend class="visually-hidden">{label}</legend>
+	{
+		options.map((o) => (
+			<label class:list={[swatchClass, isLightHex(o.hex) && 'swatch--light']} title={o.label}>
+				<input type="radio" name={name} value={o.value} checked={o.value === value} class="visually-hidden" />
+				<span class="swatch__dot" style={`background-color: ${o.hex}`} />
+				<span class="visually-hidden">{o.label}</span>
+			</label>
+		))
+	}
+</fieldset>

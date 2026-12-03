@@ -1,0 +1,19 @@
+---
+import Thumbnail, { type ThumbnailItem } from './Thumbnail.astro';
+import { thumbStripClass } from './variants';
+
+interface Props {
+	name: string;
+	label?: string;
+	items: ThumbnailItem[];
+	value?: string;
+	class?: string;
+}
+
+const { name, label = 'Product views', items, value = items[0]?.value, class: className } = Astro.props;
+---
+
+<fieldset class:list={[thumbStripClass, className]}>
+	<legend class="visually-hidden">{label}</legend>
+	{items.map((item) => <Thumbnail name={name} item={item} checked={item.value === value} />)}
+</fieldset>

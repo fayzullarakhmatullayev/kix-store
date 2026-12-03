@@ -1,0 +1,36 @@
+---
+import { sizeChipClass, sizeGridClass } from './variants';
+
+export interface SizeOption {
+	value: string;
+	label?: string;
+	/** False when sold out in the chosen color: shown but not selectable. */
+	available?: boolean;
+}
+
+interface Props {
+	name: string;
+	label?: string;
+	options: SizeOption[];
+	value?: string;
+	/** Show the "Size" heading above the grid. */
+	showLabel?: boolean;
+	class?: string;
+}
+
+const { name, label = 'Size', options, value, showLabel = true, class: className } = Astro.props;
+---
+
+<fieldset class:list={['size-selector', className]}>
+	<legend class:list={['size-selector__label', !showLabel && 'visually-hidden']}>{label}</legend>
+	<div class={sizeGridClass}>
+		{
+			options.map((o) => (
+				<label class={sizeChipClass}>
+					<input type="radio" name={name} value={o.value} checked={o.value === value} disabled={o.available === false} class="visually-hidden" />
+					<span>{o.label ?? o.value}</span>
+				</label>
+			))
+		}
+	</div>
+</fieldset>
