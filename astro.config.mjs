@@ -13,7 +13,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     // Pre-bundle island deps up front: discovering them on first load re-optimizes, reloads,
     // and leaves two React copies ("Cannot read properties of null (reading 'useState')").
-    optimizeDeps: { include: ["lucide-react"] },
+    optimizeDeps: { include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "lucide-react"] },
   },
   integrations: [wix(), wixPages(), react()],
   security: { checkOrigin: false },
