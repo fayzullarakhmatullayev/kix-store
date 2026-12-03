@@ -55,7 +55,7 @@ export function cornerBadgeClass(variant: CornerBadgeVariant) {
 }
 
 export const swatchClass = 'swatch';
-export const sizeChipClass = 'size-chip';
+export const sizeOptionClass = 'size-option';
 export const sizeGridClass = 'size-grid';
 export const stepperClass = 'stepper';
 export const thumbClass = 'thumb';

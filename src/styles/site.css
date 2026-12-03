@@ -47,12 +47,21 @@
   height: 3.5rem;
   margin-bottom: 0.5rem;
 }
+@media (min-width: 640px) {
+  .ds-color > * {
+    white-space: nowrap;
+  }
+}
 
 /* Typography */
 .ds-type {
   display: grid;
   grid-template-columns: 1fr auto;
   column-gap: 1.5rem;
+}
+.ds-type__copy {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
 }
 .ds-type__scale {
   display: grid;
@@ -151,5 +160,9 @@
   }
   .ds-badges {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .ds-color__dot {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 }

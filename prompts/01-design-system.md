@@ -112,7 +112,7 @@ No new events, secrets or services.
 - [x] 6. Convert the 5 demo photos to 800px WebP into `public/mock/products/<slug>/<color>.webp`; write `storefront-types.ts`, `mock.ts`, `Rating`, `ProductCard`. (check: types compile; discount computes to the expected %)
 - [x] 7. Write `Thumbnail(Strip)`, `ColorSwatch`, `SizeSelector`. (check: radio keyboard arrows work)
 - [x] 8. Write React twins and render them once as an island on `/design-system` next to the Astro versions. (check: identical computed styles; `client:visible` hydrates without console errors)
-- [ ] 9. Compose `/design-system` like the sheet. (check: screenshots at 1440 and 390, compared and fixed in a loop, every difference listed)
+- [x] 9. Compose `/design-system` like the sheet. (check: screenshots at 1440 and 390, compared and fixed in a loop, every difference listed)
 - [ ] 10. Record the images source and the token and primitive locations in AGENTS.md (proposed at close-out). (check: user approves the edit)
 
 Each step is committed on its own. Only files this plan touches are committed. Your uncommitted `AGENTS.md` changes, `.agents/`, `kix-assets/` etc. stay as they are unless you say otherwise.

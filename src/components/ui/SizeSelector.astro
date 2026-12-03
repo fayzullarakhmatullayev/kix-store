@@ -1,5 +1,5 @@
 ---
-import { sizeChipClass, sizeGridClass } from './variants';
+import { sizeOptionClass, sizeGridClass } from './variants';
 
 export interface SizeOption {
 	value: string;
@@ -26,7 +26,7 @@ const { name, label = 'Size', options, value, showLabel = true, class: className
 	<div class={sizeGridClass}>
 		{
 			options.map((o) => (
-				<label class={sizeChipClass}>
+				<label class={sizeOptionClass}>
 					<input type="radio" name={name} value={o.value} checked={o.value === value} disabled={o.available === false} class="visually-hidden" />
 					<span>{o.label ?? o.value}</span>
 				</label>

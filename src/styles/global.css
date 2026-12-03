@@ -102,7 +102,7 @@
   --size-control-sm: 1.875rem; /* 30px: state chips, card cart button */
   --size-icon-button-w: 3.5rem; /* 56px */
   --size-chip: 2.75rem; /* 44px: filter pill */
-  --size-size-chip-h: 2rem; /* 32px */
+  --size-option-h: 2rem; /* 32px */
   --size-badge: 1.625rem; /* 26px */
   --size-corner-badge: 1.375rem; /* 22px */
   --size-swatch: 1.875rem; /* 30px */
@@ -572,6 +572,7 @@
   /* Quantity stepper */
   .stepper {
     display: inline-flex;
+    width: max-content;
     height: var(--size-control);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
@@ -708,7 +709,8 @@
   .breadcrumb {
     display: flex;
     align-items: center;
-    height: 2.375rem;
+    min-height: 2.375rem;
+    padding-block: 0.4375rem;
     padding-inline: 1rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
@@ -952,12 +954,12 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.5rem 0.625rem;
   }
-  .size-chip {
+  .size-option {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: var(--size-size-chip-h);
+    height: var(--size-option-h);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
     background-color: var(--color-card);
@@ -968,23 +970,23 @@
     cursor: pointer;
     transition: border-color var(--duration-fast) var(--ease-standard);
   }
-  .size-chip:hover {
+  .size-option:hover {
     border-color: var(--color-text-secondary);
   }
-  .size-chip:has(:checked) {
+  .size-option:has(:checked) {
     border-color: var(--color-ink);
     box-shadow: inset 0 0 0 1px var(--color-ink);
   }
-  .size-chip:has(:disabled) {
+  .size-option:has(:disabled) {
     color: var(--color-disabled);
     background-color: var(--color-panel);
     text-decoration: line-through;
     cursor: not-allowed;
   }
-  .size-chip:has(:disabled):hover {
+  .size-option:has(:disabled):hover {
     border-color: var(--color-border);
   }
-  .size-chip:has(:focus-visible) {
+  .size-option:has(:focus-visible) {
     outline: var(--border-strong) solid var(--color-info);
     outline-offset: 2px;
   }
@@ -998,6 +1000,7 @@
     scrollbar-width: none;
   }
   .thumb {
+    position: relative; /* keeps the hidden radio inside the scrolling strip */
     display: grid;
     justify-items: center;
     gap: 0.625rem;

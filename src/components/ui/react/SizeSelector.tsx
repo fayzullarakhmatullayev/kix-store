@@ -1,5 +1,5 @@
 /** React twin of SizeSelector.astro (controlled). */
-import { cx, sizeChipClass, sizeGridClass } from '../variants';
+import { cx, sizeOptionClass, sizeGridClass } from '../variants';
 
 export interface SizeOption {
 	value: string;
@@ -23,7 +23,7 @@ export function SizeSelector({ name, label = 'Size', options, value, onChange, s
 			<legend className={cx('size-selector__label', !showLabel && 'visually-hidden')}>{label}</legend>
 			<div className={sizeGridClass}>
 				{options.map((o) => (
-					<label key={o.value} className={sizeChipClass}>
+					<label key={o.value} className={sizeOptionClass}>
 						<input
 							type="radio"
 							name={name}
