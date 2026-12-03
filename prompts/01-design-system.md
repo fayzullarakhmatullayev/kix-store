@@ -109,7 +109,7 @@ No new events, secrets or services.
 - [x] 3. Write `variants.ts`, `Icon`, `Wordmark`, `Button`, `IconButton`, `StateChip`, `Badge`. (check: rendered on `/design-system` inside a real `<button>` and an `<a>`; states toggle; `npm run check`)
 - [x] 4. Write `Input`, `Select`, `QuantityStepper`. (check: password toggles, stepper stays ≥ 1, keyboard focus is visible)
 - [x] 5. Write `SiteHeader`, `Breadcrumb`, `FilterChips`. (check: at 390px the menu dialog opens and closes with Esc)
-- [ ] 6. Convert the 5 demo photos to 800px WebP into `public/mock/products/<slug>/<color>.webp`; write `storefront-types.ts`, `mock.ts`, `Rating`, `ProductCard`. (check: types compile; discount computes to the expected %)
+- [x] 6. Convert the 5 demo photos to 800px WebP into `public/mock/products/<slug>/<color>.webp`; write `storefront-types.ts`, `mock.ts`, `Rating`, `ProductCard`. (check: types compile; discount computes to the expected %)
 - [ ] 7. Write `Thumbnail(Strip)`, `ColorSwatch`, `SizeSelector`. (check: radio keyboard arrows work)
 - [ ] 8. Write React twins and render them once as an island on `/design-system` next to the Astro versions. (check: identical computed styles; `client:visible` hydrates without console errors)
 - [ ] 9. Compose `/design-system` like the sheet. (check: screenshots at 1440 and 390, compared and fixed in a loop, every difference listed)

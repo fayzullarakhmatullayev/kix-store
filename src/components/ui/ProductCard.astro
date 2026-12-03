@@ -1,0 +1,65 @@
+---
+import type { ProductSummary } from '../../data/storefront-types';
+import Badge from './Badge.astro';
+import IconButton from './IconButton.astro';
+import Rating from './Rating.astro';
+import type { ProductTone } from './variants';
+
+interface Props {
+	product: ProductSummary;
+	/** Pastel tile behind the photo (shows while it loads, or when there is none). */
+	tone?: ProductTone;
+	/** Only pass a real rating. Without one, no stars render. */
+	rating?: number;
+	href?: string;
+	/** Above-the-fold cards load eagerly. */
+	eager?: boolean;
+	class?: string;
+}
+
+const { product, tone = 'sand', rating, href = `/products/${product.slug}`, eager = false, class: className } = Astro.props;
+
+const amount = (s: string | null) => (s ? Number.parseFloat(s.replace(/[^0-9.]/g, '')) : Number.NaN);
+const now = amount(product.price);
+const was = amount(product.compareAtPrice);
+const discount = was > now ? Math.round((1 - now / was) * 100) : 0;
+const ribbon = product.ribbons[0] ?? product.ribbon;
+const range = product.price !== product.maxPrice;
+---
+
+<article class:list={['product-card', className]}>
+	<div class:list={['product-card__media', `tone-${tone}`]}>
+		<a href={href} tabindex="-1" aria-hidden="true">
+			{
+				product.imageUrl ? (
+					<img src={product.imageUrl} alt="" width="800" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" class="product-card__img" />
+				) : null
+			}
+		</a>
+		{
+			discount > 0 ? (
+				<Badge corner variant="discount" class="product-card__badge">{discount}% off</Badge>
+			) : ribbon ? (
+				<Badge corner variant="new" class="product-card__badge">{ribbon}</Badge>
+			) : null
+		}
+		<IconButton icon="bag" label={`Choose a size for ${product.name}`} variant="solid" size="sm" href={href} class="product-card__quick" />
+	</div>
+	<h3 class="product-card__name"><a href={href}>{product.name}</a></h3>
+	<p class="product-card__price">
+		{product.fromPrice && 'From '}
+		{
+			product.compareAtPrice ? (
+				<>
+					<span class="product-card__sale">{product.price}</span>
+					<s class="product-card__was"><span class="visually-hidden">was </span>{product.compareAtPrice}</s>
+				</>
+			) : range ? (
+				`${product.price} – ${product.maxPrice}`
+			) : (
+				product.price
+			)
+		}
+	</p>
+	{typeof rating === 'number' && <Rating value={rating} class="product-card__rating" />}
+</article>

@@ -1,17 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Badge from '../components/ui/Badge.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Button from '../components/ui/Button.astro';
+import FilterChips from '../components/ui/FilterChips.astro';
 import Icon from '../components/ui/Icon.astro';
 import IconButton from '../components/ui/IconButton.astro';
-import type { IconName } from '../components/ui/icons';
 import Input from '../components/ui/Input.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
 import QuantityStepper from '../components/ui/QuantityStepper.astro';
 import Select from '../components/ui/Select.astro';
-
-import Breadcrumb from '../components/ui/Breadcrumb.astro';
-import FilterChips from '../components/ui/FilterChips.astro';
 import SiteHeader, { type NavLink } from '../components/ui/SiteHeader.astro';
+import type { IconName } from '../components/ui/icons';
+import type { ProductTone } from '../components/ui/variants';
+import { mockProducts, sampleRatings } from '../data/mock';
+
+const tones: ProductTone[] = ['sand', 'mint', 'peach', 'rose'];
 
 const navLinks: NavLink[] = [
 	{ label: 'Men', href: '#', active: true },
@@ -94,7 +98,15 @@ const sheetIcons: IconName[] = [
 				</div>
 				<FilterChips name="ds-sport" label="Sport" options={sports} class="ds-chip-row" />
 			</section>
-			<!-- @cards -->
+			<section class="panel ds-panel" aria-labelledby="ds-cards">
+				<header class="ds-panel__head">
+					<h2 id="ds-cards" class="panel__title">Product Card Variations</h2>
+					<p class="panel__subtitle">Different styles used across the app for variety. Ribbon, sale price and ratings here are sample data.</p>
+				</header>
+				<div class="ds-cards">
+					{mockProducts.map((p, i) => <ProductCard product={p} tone={tones[i]} rating={sampleRatings[p.id]} eager />)}
+				</div>
+			</section>
 		</div>
 
 		<div class="ds__row ds__row--3">

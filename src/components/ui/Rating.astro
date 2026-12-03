@@ -1,0 +1,30 @@
+---
+/**
+ * Star rating. Render only with a real rating value: Kix has no review source yet, so live
+ * pages never show this (AGENTS.md: never invent reviews or ratings).
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+	/** 0–5, halves allowed. */
+	value: number;
+	class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const clamped = Math.max(0, Math.min(5, value));
+const fills = [0, 1, 2, 3, 4].map((i) => Math.max(0, Math.min(1, clamped - i)));
+---
+
+<span class:list={['rating', className]} role="img" aria-label={`${clamped} out of 5 stars`}>
+	{
+		fills.map((f) => (
+			<span class="rating__star">
+				<Icon name="star" size="sm" class="rating__empty" />
+				<span class="rating__fill" style={`--fill: ${f * 100}%`}>
+					<Icon name="star" size="sm" />
+				</span>
+			</span>
+		))
+	}
+</span>
