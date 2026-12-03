@@ -1,0 +1,26 @@
+---
+import { chipClass } from './variants';
+
+interface Props {
+	/** Radio group name; one chip is selected at a time. */
+	name: string;
+	label: string;
+	options: Array<{ value: string; label: string }>;
+	value?: string;
+	class?: string;
+}
+
+const { name, label, options, value = options[0]?.value, class: className } = Astro.props;
+---
+
+<fieldset class:list={['chips', className]}>
+	<legend class="visually-hidden">{label}</legend>
+	{
+		options.map((o) => (
+			<label class={chipClass}>
+				<input type="radio" name={name} value={o.value} checked={o.value === value} class="visually-hidden" />
+				<span>{o.label}</span>
+			</label>
+		))
+	}
+</fieldset>

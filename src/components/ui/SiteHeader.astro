@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import Wordmark from './Wordmark.astro';
+
+export interface NavLink {
+	label: string;
+	href: string;
+	active?: boolean;
+}
+
+interface Props {
+	links: NavLink[];
+	cartHref?: string;
+	accountHref?: string;
+	class?: string;
+}
+
+const { links, cartHref = '/cart', accountHref = '/account', class: className } = Astro.props;
+const menuId = `nav-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<header class:list={['site-header', className]}>
+	<Wordmark />
+	<nav class="site-header__nav" aria-label="Main">
+		<ul class="site-header__links">
+			{
+				links.map((l) => (
+					<li>
+						<a href={l.href} class="site-header__link" aria-current={l.active ? 'page' : undefined}>
+							{l.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+	<div class="site-header__actions">
+		<a href={cartHref} class="site-header__action" aria-label="Bag"><Icon name="bag" /></a>
+		<a href={accountHref} class="site-header__action" aria-label="Account"><Icon name="user" /></a>
+		<button type="button" class="site-header__action site-header__menu" aria-label="Menu" aria-haspopup="dialog" aria-controls={menuId} data-menu-open>
+			<Icon name="menu" />
+		</button>
+	</div>
+	<dialog id={menuId} class="menu-sheet" aria-label="Menu" data-menu>
+		<div class="menu-sheet__head">
+			<Wordmark />
+			<IconButton icon="close" label="Close menu" class="menu-sheet__close" data-menu-close />
+		</div>
+		<ul class="menu-sheet__links">
+			{
+				links.map((l) => (
+					<li>
+						<a href={l.href} class="menu-sheet__link" aria-current={l.active ? 'page' : undefined}>
+							{l.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</dialog>
+</header>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-menu-open]').forEach((btn) => {
+		const dialog = document.getElementById(btn.getAttribute('aria-controls') ?? '') as HTMLDialogElement | null;
+		if (!dialog) return;
+		btn.addEventListener('click', () => dialog.showModal());
+		dialog.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+		// Click on the backdrop closes it.
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+		dialog.addEventListener('close', () => btn.focus());
+	});
+</script>

@@ -9,7 +9,19 @@ import Input from '../components/ui/Input.astro';
 import QuantityStepper from '../components/ui/QuantityStepper.astro';
 import Select from '../components/ui/Select.astro';
 
-const sizes = ['7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '12'];
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import FilterChips from '../components/ui/FilterChips.astro';
+import SiteHeader, { type NavLink } from '../components/ui/SiteHeader.astro';
+
+const navLinks: NavLink[] = [
+	{ label: 'Men', href: '#', active: true },
+	{ label: 'Women', href: '#' },
+	{ label: 'Kids', href: '#' },
+	{ label: 'Customize', href: '#' },
+	{ label: 'Membership', href: '#' },
+];
+const sports = ['All', 'Running', 'Basketball', 'Skate', 'Training', 'Lifestyle'].map((s) => ({ value: s.toLowerCase(), label: s }));
+const sizes =['7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '12'];
 
 const sheetIcons: IconName[] = [
 	'search', 'user', 'bag', 'heart', 'menu',
@@ -61,6 +73,28 @@ const sheetIcons: IconName[] = [
 					<Input type="password" label="Password" placeholder="Password" autocomplete="current-password" />
 				</div>
 			</section>
+		</div>
+
+		<div class="ds__row ds__row--2">
+			<section class="panel ds-panel" aria-labelledby="ds-nav">
+				<header class="ds-panel__head">
+					<h2 id="ds-nav" class="panel__title">Navigation</h2>
+					<p class="panel__subtitle">Header, category navigation and footer style.</p>
+				</header>
+				<div class="ds-stack">
+					<SiteHeader links={navLinks} />
+					<Breadcrumb
+						items={[
+							{ label: 'Home', href: '#' },
+							{ label: 'Men', href: '#' },
+							{ label: 'Kix Court 1 Retro', href: '#' },
+							{ label: 'Customize' },
+						]}
+					/>
+				</div>
+				<FilterChips name="ds-sport" label="Sport" options={sports} class="ds-chip-row" />
+			</section>
+			<!-- @cards -->
 		</div>
 
 		<div class="ds__row ds__row--3">
