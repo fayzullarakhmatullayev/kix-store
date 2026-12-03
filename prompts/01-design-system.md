@@ -1,6 +1,6 @@
 # 01 · Design system
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -149,4 +149,30 @@ Each step is committed on its own. Only files this plan touches are committed. Y
 
 ## Result
 
-Filled at close-out.
+Shipped: tokens in `src/styles/global.css` (Tailwind v4 `@theme static`, Tailwind's default palette, type, radii and fonts cleared), 20 Astro primitives in `src/components/ui/`, 6 React twins in `src/components/ui/react/`, mock data shaped like the kit's `ProductSummary`, and `/design-system` (noindex) laid out like the sheet at 1440px and stacked at 390px.
+
+How it differed from the plan:
+- **`@astrojs/check` added** (approved during the build): AGENTS.md's `npm run check` had no script behind it.
+- **Primitive styles are CSS classes in `global.css`** (`.btn`, `.btn--primary`, …), as AGENTS.md › Styling requires, and `variants.ts` maps props to those class names. The Astro and React versions use the same classes, and their computed styles match on all 12 selectors checked.
+- **No `StateChip` component:** `<Button size="sm" state="hover">` covers it.
+- **Fourth demo card is Strap High LX** (berry/pink on rose), not Nightshift High: its photo matches the sheet's pink tile. The four demo photos (plus the Court 1 Retro photo, reused for the thumbnails) are 800px WebP, 21–28 KB each.
+- **Condensed width stays 75%.** I tried 85% first, but measuring "Add to Cart" and the panel titles against the sheet confirmed 75%.
+- **Extra files:** `icons.ts` (Lucide names mapped to Kix names), `swatch.ts` (adds a border to light swatches), `Thumbnail.astro` (split out of the strip), Brand Colors and Typography panels and `.type-*` text classes, ratio tokens (`--ratio-thumb`, `--ratio-product-tile`), `tsconfig` JSX settings for React, and `vite.optimizeDeps.include: ["lucide-react"]`.
+
+Differences from the sheet that remain, on purpose:
+- Archivo instead of Helvetica Now, so glyph shapes differ.
+- At quantity 1 the stepper's minus is disabled (gray). The sheet shows it black.
+- Thumbnail views other than Side are marked placeholders (the catalog has one photo per colorway). 3D View reuses the photo with a 3D icon.
+- The Kix wordmark is a type placeholder.
+- Ratings, the NEW ribbon and the sale price on the demo cards are sample data, and the panel says so.
+- Sizes, radii and derived colors are estimated from the 1536px image (scale 0.9375). The ten palette hex values and the type scale are exact.
+
+Lessons:
+- Tailwind v4 generates a `size-*` utility from any `--size-*` token, and it overrides component classes with the same name (`.size-chip` became 44×44). Primitive class names must not equal a token name in a utility namespace.
+- A `<fieldset>` defaults to `min-width: min-content`. A row of chips in one widened the phone layout viewport to 615px. Set `min-width: 0`.
+- A visually hidden radio needs a positioned label (`position: relative`), or it escapes `overflow` scrollers and widens the page.
+- Without `optimizeDeps.include`, a React island using `lucide-react` loaded two Reacts on first visit (`useState` of null, error #423).
+- `astro dev --background` and `astro dev stop` do not work in Astro 5.18. Run `npx astro dev --port 4321` as a background task, and stop it by PID.
+- Under plain `astro dev`, the Wix integration logs a Wix app-ID 404 and blocked `frog.wix.com` calls on every page. These are not app errors.
+
+One-pass prompt: "Build plan 01's design system; primitive styles as classes in global.css; avoid class names matching --size-* tokens; fieldsets min-width 0; pre-bundle lucide-react."
