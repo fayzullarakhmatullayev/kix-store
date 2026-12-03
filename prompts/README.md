@@ -7,3 +7,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 01  | [Design system](01-design-system.md) | done |
 | 02  | [Home page](02-home-page.md) | done |
 | 03  | [Sign in and create account (UI only)](03-sign-in-create-account.md) | done |
+| 04  | [Wix Members: auth, verification, reset, account](04-members-auth.md) | approved |
