@@ -57,3 +57,29 @@ export interface ProductSummary {
   /** True when the product can be added to the cart with no choices (single variant, in stock, no subscription plans). */
   quickAddable: boolean;
 }
+
+export interface Breadcrumb {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+
+export interface Category {
+  id: string;
+  slug: string;
+  name: string;
+  /** Plain-text description when the merchant wrote one; "" otherwise. */
+  description: string;
+  /** The category's own image, resolved to an https URL; "" when none. */
+  imageUrl: string;
+  /** The parent category's id; null for a top-level category. */
+  parentId: string | null;
+  /** Position among its siblings (the merchant's order). */
+  index: number;
+  /** Products directly in this category (not in its subcategories); null when unknown. */
+  productCount: number | null;
+  /** Ancestors, top-level first — only filled by fetchCategoryBySlug; [] elsewhere. */
+  breadcrumbs: Breadcrumb[];
+}
+
