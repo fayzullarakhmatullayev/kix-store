@@ -5,30 +5,70 @@ import { fieldClass } from './variants';
 
 type Props = Omit<HTMLAttributes<'input'>, 'class' | 'type'> & {
 	type?: 'text' | 'email' | 'password' | 'search' | 'tel';
-	/** Accessible name. Shown only to screen readers: the sheet's fields rely on placeholders. */
+	/** Accessible name. Hidden unless `showLabel` (the sheet's fields rely on placeholders). */
 	label: string;
+	/** Show the label above the field (forms). */
+	showLabel?: boolean;
+	/** Helper text under the field. */
+	hint?: string;
+	/** Error under the field; also sets aria-invalid. Scripts may fill the error line later. */
+	error?: string;
 	class?: string;
 };
 
-const { type = 'text', label, class: className, id, ...rest } = Astro.props;
+const { type = 'text', label, showLabel = false, hint, error, class: className, id, ...rest } = Astro.props;
 const inputId = id ?? `in-${Math.random().toString(36).slice(2, 9)}`;
 const isSearch = type === 'search';
 const isPassword = type === 'password';
+// Forms get a wrapper with a visible label and hint/error lines; bare fields keep the sheet's markup.
+const framed = showLabel || hint !== undefined || error !== undefined;
+const hintId = `${inputId}-hint`;
+const errorId = `${inputId}-error`;
+const describedBy = framed ? [hint !== undefined && hintId, errorId].filter(Boolean).join(' ') : undefined;
 ---
 
-<div class:list={[fieldClass, isSearch && 'field--leading', isPassword && 'field--trailing', className]} data-field>
-	<label for={inputId} class="visually-hidden">{label}</label>
-	{isSearch && <Icon name="search" class="field__leading" />}
-	<input id={inputId} type={type} class="field__input" {...rest} />
-	{
-		isPassword && (
-			<button type="button" class="field__trailing" aria-label="Show password" aria-controls={inputId} aria-pressed="false" data-password-toggle>
-				<Icon name="eye" class="field__eye" />
-				<Icon name="eye-off" class="field__eye-off" />
-			</button>
-		)
-	}
-</div>
+{
+	framed ? (
+		<div class:list={['form-field', className]} data-form-field>
+			<label for={inputId} class:list={['form-field__label', !showLabel && 'visually-hidden']}>
+				{label}
+			</label>
+			<div class:list={[fieldClass, isSearch && 'field--leading', isPassword && 'field--trailing']} data-field>
+				{isSearch && <Icon name="search" class="field__leading" />}
+				<input id={inputId} type={type} class="field__input" aria-describedby={describedBy} aria-invalid={error ? 'true' : undefined} {...rest} />
+				{isPassword && (
+					<button type="button" class="field__trailing" aria-label="Show password" aria-controls={inputId} aria-pressed="false" data-password-toggle>
+						<Icon name="eye" class="field__eye" />
+						<Icon name="eye-off" class="field__eye-off" />
+					</button>
+				)}
+			</div>
+			{hint !== undefined && (
+				<p id={hintId} class="form-field__hint" data-field-hint>
+					{hint}
+				</p>
+			)}
+			<p id={errorId} class="form-field__error" data-field-error hidden={!error}>
+				<Icon name="alert" size="sm" />
+				<span data-field-error-text>{error}</span>
+			</p>
+		</div>
+	) : (
+		<div class:list={[fieldClass, isSearch && 'field--leading', isPassword && 'field--trailing', className]} data-field>
+			<label for={inputId} class="visually-hidden">
+				{label}
+			</label>
+			{isSearch && <Icon name="search" class="field__leading" />}
+			<input id={inputId} type={type} class="field__input" {...rest} />
+			{isPassword && (
+				<button type="button" class="field__trailing" aria-label="Show password" aria-controls={inputId} aria-pressed="false" data-password-toggle>
+					<Icon name="eye" class="field__eye" />
+					<Icon name="eye-off" class="field__eye-off" />
+				</button>
+			)}
+		</div>
+	)
+}
 
 <script>
 	document.querySelectorAll<HTMLButtonElement>('[data-password-toggle]').forEach((btn) => {

@@ -17,6 +17,11 @@ type Props = Omit<HTMLAttributes<'button'>, 'class'> & {
 	block?: boolean;
 	/** Force a state for documentation; real hover/press/disabled work without it. */
 	state?: ForcedState;
+	/**
+	 * Loading state (spinner, aria-busy, disabled). Pass false to make the button loadable from
+	 * a script: it renders the spinner hidden, and the script toggles `is-loading`.
+	 */
+	loading?: boolean;
 	/** Layout classes only. */
 	class?: string;
 };
@@ -29,14 +34,16 @@ const {
 	chevron = false,
 	block = false,
 	state,
+	loading,
 	disabled,
 	type = 'button',
 	class: className,
 	...rest
 } = Astro.props;
 
-const classes = [buttonClass({ variant, size, block, chevron, state }), className];
-const isDisabled = disabled || state === 'disabled';
+const classes = [buttonClass({ variant, size, block, chevron, state }), loading && 'is-loading', className];
+const isDisabled = disabled || state === 'disabled' || loading === true;
+const hasIconSlot = Astro.slots.has('icon');
 ---
 
 {
@@ -47,10 +54,12 @@ const isDisabled = disabled || state === 'disabled';
 			{chevron && <Icon name="chevron-right" class="btn__chevron" />}
 		</a>
 	) : (
-		<button type={type} class:list={classes} disabled={isDisabled} {...rest}>
+		<button type={type} class:list={classes} disabled={isDisabled} aria-busy={loading ? 'true' : undefined} {...rest}>
 			{icon && <Icon name={icon} />}
+			{hasIconSlot && <span class="btn__icon"><slot name="icon" /></span>}
 			<span class="btn__label"><slot /></span>
 			{chevron && <Icon name="chevron-right" class="btn__chevron" />}
+			{loading !== undefined && <Icon name="loader" class="btn__spinner" />}
 		</button>
 	)
 }

@@ -39,6 +39,9 @@
   --color-subtle: #f7f7f7; /* est.: home perk tiles */
   --color-text-body: #3f3f46; /* est.: hero lede */
   --color-dot: #d0cac6; /* est.: inactive carousel dot */
+  --color-error: #c50000; /* form errors (same value as sale-tint text) */
+  --color-error-tint: #fdecea; /* est.: error alert background */
+  --color-auth-side: #fdfcfb; /* est.: auth pages, form side */
 
   /* Badge tints: background / text (est.) */
   --color-sale-tint: #fdd8d3;
@@ -117,6 +120,8 @@
   --size-banner: 22rem; /* 352px, est. */
   --size-round: 2.25rem; /* 36px, est.: carousel arrows */
   --size-dot: 0.5rem; /* 8px */
+  --size-checkbox: 1.5rem; /* 24px, est. */
+  --shadow-card: 0 2px 16px rgb(17 17 17 / 0.04); /* est.: auth card */
   --size-thumb-w: 4.875rem; /* 78px, max width; shrinks to fit */
   --ratio-thumb: 78 / 86;
   --ratio-product-tile: 192 / 156;
@@ -130,7 +135,14 @@
   /* Motion */
   --duration-fast: 120ms;
   --duration-base: 200ms;
+  --duration-spin: 800ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
 }
 
 @custom-variant hocus (&:hover, &:focus-visible);
@@ -739,6 +751,45 @@
     border-color: var(--color-border);
     color: var(--color-disabled);
   }
+  .btn__icon {
+    display: inline-flex;
+  }
+  .btn__icon > * {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .btn__spinner {
+    display: none;
+  }
+  /* Loading: keep the variant's colors, hide the content, spin (after :disabled so it wins) */
+  .btn--primary.is-loading {
+    background-color: var(--color-ink);
+    border-color: transparent;
+    color: var(--color-white);
+  }
+  .btn--secondary.is-loading {
+    background-color: var(--color-card);
+    border-color: var(--color-border);
+    color: var(--color-ink);
+  }
+  .btn.is-loading {
+    cursor: progress;
+  }
+  .btn.is-loading > :not(.btn__spinner) {
+    visibility: hidden;
+  }
+  .btn.is-loading .btn__spinner {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    animation: spin var(--duration-spin) linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn.is-loading .btn__spinner {
+      animation-duration: calc(var(--duration-spin) * 3);
+    }
+  }
 
   /* Icon button */
   .icon-btn {
@@ -878,6 +929,9 @@
   .field__input:hover {
     border-color: var(--color-text-secondary);
   }
+  .field__input[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
   .field__input:focus-visible {
     outline: none;
     border-color: var(--color-ink);
@@ -929,6 +983,35 @@
     font-weight: var(--font-weight-medium);
     font-stretch: var(--font-stretch-condensed);
     cursor: pointer;
+  }
+  /* Form field: label above, hint and error below */
+  .form-field {
+    display: grid;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .form-field__label {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: var(--font-weight-medium);
+    font-stretch: var(--font-stretch-condensed);
+  }
+  .form-field__hint {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
+  .form-field__error {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-error);
+  }
+  .form-field__error[hidden] {
+    display: none;
   }
   .field__chevron {
     position: absolute;

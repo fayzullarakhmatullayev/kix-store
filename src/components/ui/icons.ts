@@ -4,6 +4,9 @@
  */
 import {
 	ArrowLeft,
+	Check,
+	CircleExclamationPoint,
+	LoaderCircle,
 	ArrowRight,
 	Bookmark,
 	ChevronDown,
@@ -64,6 +67,9 @@ export const icons = {
 	'arrow-left': ArrowLeft,
 	'arrow-right': ArrowRight,
 	lock: Lock,
+	check: Check,
+	loader: LoaderCircle,
+	alert: CircleExclamationPoint,
 } as const;
 
 export type IconName = keyof typeof icons;

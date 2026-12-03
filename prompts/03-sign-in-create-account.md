@@ -107,7 +107,7 @@ A shopper can open `/sign-in` and `/create-account` and use forms that look like
 ## Steps
 
 - [x] 1. Assets: copy the official Google G into `src/assets/brands/`; copy 3 photos to `.seed`, then convert to WebP in `public/mock/auth/`. (check: files exist; the G SVG matches Google's download byte for byte)
-- [ ] 2. Tokens and primitive changes: Input label, error and hint; Button loading; 3 icons. (check: `/design-system` pixel-identical; `npm run check`)
+- [x] 2. Tokens and primitive changes: Input label, error and hint; Button loading; 3 icons. (check: `/design-system` pixel-identical; `npm run check`)
 - [ ] 3. New primitives: Checkbox, TextLink, Divider, Alert, AuthLayout, AuthCard, GoogleButton. (check: `npm run check`)
 - [ ] 4. `auth-form.ts` validation and fake submit. (check: a script that tests empty submit, bad email, a weak password, a mismatch, unchecked terms, then a valid submit: loading state, alert, 0 network requests, no navigation; and that the toggles work)
 - [ ] 5. Pages `/sign-in` and `/create-account`; header account icon → `/sign-in` (home included). (check: `npm run check`, `npm run build`)

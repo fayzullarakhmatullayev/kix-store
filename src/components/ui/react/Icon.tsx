@@ -1,6 +1,9 @@
 /** React twin of Icon.astro: same names (../icons.ts), same classes. */
 import {
 	ArrowLeft,
+	Check,
+	CircleExclamationPoint,
+	LoaderCircle,
 	ArrowRight,
 	Bookmark,
 	ChevronDown,
@@ -64,6 +67,9 @@ const icons: Record<IconName, LucideIcon> = {
 	'arrow-left': ArrowLeft,
 	'arrow-right': ArrowRight,
 	lock: Lock,
+	check: Check,
+	loader: LoaderCircle,
+	alert: CircleExclamationPoint,
 };
 
 export interface IconProps {
