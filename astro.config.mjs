@@ -9,7 +9,12 @@ import wixHostingAdapter from "@wix/astro-wix-hosting-adapter";
 
 // https://astro.build/config
 export default defineConfig({
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Pre-bundle island deps up front: discovering them on first load re-optimizes, reloads,
+    // and leaves two React copies ("Cannot read properties of null (reading 'useState')").
+    optimizeDeps: { include: ["lucide-react"] },
+  },
   integrations: [wix(), wixPages(), react()],
   security: { checkOrigin: false },
   adapter: wixHostingAdapter(),

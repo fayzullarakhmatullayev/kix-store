@@ -166,6 +166,96 @@
    One block per primitive in src/components/ui/. Base rule first, then variants and
    states (a variant declared before its base loses at equal specificity). */
 @layer components {
+  /* Type styles (the sheet's scale). Headlines are condensed bold. */
+  .type-display,
+  .type-h1,
+  .type-h2,
+  .type-h3 {
+    font-weight: var(--font-weight-bold);
+    font-stretch: var(--font-stretch-condensed);
+  }
+  .type-display {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    text-transform: uppercase;
+  }
+  .type-h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+  .type-h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+  .type-h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  .type-subhead {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    font-weight: var(--font-weight-medium);
+    font-stretch: var(--font-stretch-condensed);
+  }
+  .type-lede {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-text-secondary);
+  }
+  .type-small {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
+  .type-caption {
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    color: var(--color-text-secondary);
+  }
+  .type-specimen {
+    font-size: var(--text-specimen);
+    line-height: var(--text-specimen--line-height);
+    font-weight: var(--font-weight-black);
+    font-stretch: var(--font-stretch-condensed);
+    letter-spacing: -0.02em;
+  }
+  .type-family {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: var(--font-weight-bold);
+    font-stretch: var(--font-stretch-condensed);
+  }
+  .type-scale-name {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: var(--font-weight-semibold);
+    font-stretch: var(--font-stretch-condensed);
+  }
+  .type-scale-value {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
+
+  /* Color dot (shows a token) */
+  .color-dot {
+    display: block;
+    border-radius: var(--radius-pill);
+  }
+  .color-dot--light {
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .color-name {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: var(--font-weight-medium);
+  }
+  .color-hex {
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    color: var(--color-text-secondary);
+  }
+
   /* Icon (Lucide; 24px, thin stroke) */
   .icon {
     width: var(--size-icon);

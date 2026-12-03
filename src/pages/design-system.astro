@@ -14,6 +14,7 @@ import SiteHeader, { type NavLink } from '../components/ui/SiteHeader.astro';
 import type { IconName } from '../components/ui/icons';
 import type { ProductTone } from '../components/ui/variants';
 import { mockProducts, sampleRatings } from '../data/mock';
+import TwinsDemo from '../components/ui/react/TwinsDemo';
 
 import ColorSwatch, { type SwatchOption } from '../components/ui/ColorSwatch.astro';
 import SizeSelector from '../components/ui/SizeSelector.astro';
@@ -50,6 +51,28 @@ const navLinks: NavLink[] = [
 const sports = ['All', 'Running', 'Basketball', 'Skate', 'Training', 'Lifestyle'].map((s) => ({ value: s.toLowerCase(), label: s }));
 const sizes =['7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '12'];
 
+const brandColors = [
+	{ name: 'Primary', token: 'primary', hex: '#E10600' },
+	{ name: 'Black', token: 'ink', hex: '#111111' },
+	{ name: 'Background', token: 'background', hex: '#F7F1E9', light: true },
+	{ name: 'Surface', token: 'surface', hex: '#EDE3DB', light: true },
+	{ name: 'Text Secondary', token: 'text-secondary', hex: '#6B7280' },
+	{ name: 'Success', token: 'success', hex: '#2F6B3A' },
+	{ name: 'Warning', token: 'warning', hex: '#F6A21A' },
+	{ name: 'Info', token: 'info', hex: '#2563EB' },
+	{ name: 'Sale', token: 'sale', hex: '#FF6B6B' },
+	{ name: 'Border', token: 'border', hex: '#E5E7EB', light: true },
+];
+const typeScale: Array<[string, string]> = [
+	['Display', '56/64'],
+	['H1', '40/48'],
+	['H2', '32/40'],
+	['H3', '24/32'],
+	['Body', '16/24'],
+	['Small', '14/20'],
+	['Caption', '12/16'],
+];
+
 const sheetIcons: IconName[] = [
 	'search', 'user', 'bag', 'heart', 'menu',
 	'grid', 'chevron-left', 'chevron-right', 'chevron-up', 'chevron-down',
@@ -60,7 +83,53 @@ const sheetIcons: IconName[] = [
 
 <Layout title="Design system · Kix" noindex>
 	<main class="ds">
+		<h1 class="visually-hidden">Kix design system</h1>
 		<div class="ds__row ds__row--1">
+			<section class="panel ds-panel" aria-labelledby="ds-colors">
+				<header class="ds-panel__head">
+					<h2 id="ds-colors" class="panel__title">Brand Colors</h2>
+					<p class="panel__subtitle">Core palette and semantic colors used across the app.</p>
+				</header>
+				<ul class="ds-colors">
+					{
+						brandColors.map((c) => (
+							<li class="ds-color">
+								<span class:list={['color-dot ds-color__dot', c.light && 'color-dot--light']} style={`background-color: var(--color-${c.token})`} />
+								<span class="color-name">{c.name}</span>
+								<span class="color-hex">{c.hex}</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="panel ds-panel" aria-labelledby="ds-type">
+				<header class="ds-panel__head">
+					<h2 id="ds-type" class="panel__title">Typography</h2>
+					<p class="panel__subtitle">Clean, bold and minimal type scale.</p>
+				</header>
+				<div class="ds-type">
+					<div>
+						<p class="type-specimen" aria-hidden="true">Aa</p>
+						<p class="type-family">Archivo</p>
+						<p class="type-h3 mt-10">New Release</p>
+						<p class="type-subhead">Kix Court 1 Retro</p>
+						<p class="type-lede mt-2">Court heritage, cut high.</p>
+						<p class="type-small mt-3">Full-grain leather and a padded collar carry the classic shape into every day.</p>
+					</div>
+					<dl class="ds-type__scale">
+						{
+							typeScale.map(([name, value]) => (
+								<>
+									<dt class="type-scale-name">{name}</dt>
+									<dd class="type-scale-value">{value}</dd>
+								</>
+							))
+						}
+					</dl>
+				</div>
+			</section>
+
 			<section class="panel ds-panel" aria-labelledby="ds-buttons">
 				<header class="ds-panel__head">
 					<h2 id="ds-buttons" class="panel__title">Buttons</h2>
@@ -177,5 +246,27 @@ const sheetIcons: IconName[] = [
 				</div>
 			</section>
 		</div>
+		<section class="panel ds-panel" aria-labelledby="ds-twins">
+			<header class="ds-panel__head">
+				<h2 id="ds-twins" class="panel__title">React Twins</h2>
+				<p class="panel__subtitle">The same primitives as React components for islands (left: Astro, right: React, hydrated on view).</p>
+			</header>
+			<div class="ds-twins">
+				<div class="ds-stack" data-astro-side>
+					<Button icon="bag" chevron block>Add to Cart</Button>
+					<div class="ds-icon-row">
+						<IconButton icon="heart" label="Add to wishlist" pressed={false} />
+						<IconButton icon="share" label="Share" />
+						<IconButton icon="bookmark" label="Save design" pressed={false} />
+						<IconButton icon="bag" label="Add to cart" variant="solid" />
+					</div>
+					<ColorSwatch name="astro-twin-color" options={swatches} value="team-red" />
+					<SizeSelector name="astro-twin-size" options={sizes.map((s) => ({ value: s }))} value="8" />
+					<QuantityStepper />
+					<ThumbnailStrip name="astro-twin-view" items={views} />
+				</div>
+				<TwinsDemo client:visible swatches={swatches} sizes={sizes} views={views} />
+			</div>
+		</section>
 	</main>
 </Layout>

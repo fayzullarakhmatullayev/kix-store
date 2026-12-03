@@ -66,6 +66,7 @@
 .ds-stack {
   display: grid;
   gap: 0.875rem;
+  align-content: start;
 }
 .ds-icon-row {
   display: grid;
