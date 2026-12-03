@@ -9,11 +9,13 @@ interface Props {
 	text: string[];
 	/** 1 photo, or 2 overlapping photos (first back-left, second front-right). */
 	photos: Array<{ src: string; alt: string }>;
+	/** Which photo's studio background tints the panel (default: the first). */
+	backdrop?: number;
 	class?: string;
 }
 
-const { headline, text, photos, class: className } = Astro.props;
-const [first] = photos;
+const { headline, text, photos, backdrop = 0, class: className } = Astro.props;
+const first = photos[backdrop] ?? photos[0];
 ---
 
 <div class:list={['auth', photos.length > 1 && 'auth--pair', className]}>

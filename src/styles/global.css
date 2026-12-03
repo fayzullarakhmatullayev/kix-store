@@ -757,7 +757,7 @@
     padding: 4rem 5rem 0;
   }
   .auth__headline {
-    max-width: 12ch;
+    max-width: 14ch;
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
     font-weight: var(--font-weight-bold);
@@ -765,7 +765,7 @@
     text-transform: uppercase;
   }
   .auth--pair .auth__headline {
-    max-width: 16ch;
+    max-width: 17ch;
   }
   .auth__text {
     max-width: 28rem;
@@ -788,19 +788,21 @@
     mask-image: radial-gradient(closest-side, black 62%, transparent 100%);
   }
   .auth__photo--1 {
-    left: 2%;
-    bottom: -6%;
-    width: 86%;
+    left: 8%;
+    bottom: -12%;
+    width: 76%;
   }
   .auth--pair .auth__photo--1 {
     left: 6%;
-    bottom: 22%;
-    width: 62%;
+    bottom: 16%;
+    width: 54%;
+    /* its studio background differs from the panel's: fade it out sooner */
+    mask-image: radial-gradient(closest-side, black 42%, transparent 80%);
   }
   .auth--pair .auth__photo--2 {
-    right: 2%;
-    bottom: -8%;
-    width: 64%;
+    right: 4%;
+    bottom: -12%;
+    width: 58%;
   }
   .auth__main {
     display: grid;
@@ -827,6 +829,10 @@
   }
   .auth--pair .auth-card {
     width: min(100%, 33.25rem);
+  }
+  .auth-card .btn--primary {
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
   }
   .auth-card__title {
     margin-bottom: 1.5rem;
@@ -866,8 +872,15 @@
       bottom: -12%;
       width: 64%;
     }
-    .auth--pair .auth__photo--2 {
+    /* Pair: show the photo whose background matches the backdrop */
+    .auth--pair .auth__photo--1 {
       display: none;
+    }
+    .auth--pair .auth__photo--2 {
+      left: auto;
+      right: -14%;
+      bottom: -12%;
+      width: 64%;
     }
     .auth__main {
       padding: 2rem 1rem 3rem;

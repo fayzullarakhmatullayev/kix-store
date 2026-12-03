@@ -1,6 +1,6 @@
 # 03 · Sign in and create account (UI only)
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -111,7 +111,7 @@ A shopper can open `/sign-in` and `/create-account` and use forms that look like
 - [x] 3. New primitives: Checkbox, TextLink, Divider, Alert, AuthLayout, AuthCard, GoogleButton. (check: `npm run check`)
 - [x] 4. `auth-form.ts` validation and fake submit. (check: a script that tests empty submit, bad email, a weak password, a mismatch, unchecked terms, then a valid submit: loading state, alert, 0 network requests, no navigation; and that the toggles work)
 - [x] 5. Pages `/sign-in` and `/create-account`; header account icon → `/sign-in` (home included). (check: `npm run check`, `npm run build`)
-- [ ] 6. Compare at 1440 and 390 with both designs, list the differences, fix, repeat. (check: screenshots, 0 overflow, keyboard pass through each form)
+- [x] 6. Compare at 1440 and 390 with both designs, list the differences, fix, repeat. (check: screenshots, 0 overflow, keyboard pass through each form)
 
 ## Files
 
@@ -143,4 +143,34 @@ A shopper can open `/sign-in` and `/create-account` and use forms that look like
 
 ## Result
 
-Filled at close-out.
+Shipped (not released, as planned): `/sign-in` and `/create-account`, built from design-system components. Every check passed at 1440 and 390:
+- inline validation, with focus on the first invalid field;
+- the loading state, then the honest "not connected yet. Nothing was sent." alert;
+- the password toggles;
+- Continue with Google, using the official G;
+- a logical keyboard order;
+- no navigation and 0 form requests (only the Wix integration's page-load beacons to `frog.wix.com`, which carry no form data).
+
+`/design-system` and `/` are pixel-identical to before.
+
+How it differed from the plan:
+- **Dev fix, committed separately:** the `/design-system` React twins island had stopped hydrating in dev (two Reacts) after Vite re-optimized React in separate passes. `vite.optimizeDeps.include` now lists React's entry points (`react`, `react-dom`, `react-dom/client`, `react/jsx-runtime`, `react/jsx-dev-runtime`) as well as `lucide-react`. Production was never affected.
+- **Google G:** it comes from Google's official `signin-assets.zip` ("Light / no text / square"). The file is unaltered except that the button-frame paths were removed and the viewBox cropped to the G's own mask area. It's the current gradient G.
+- `Input` only gets the new wrapper (label, hint, error) when a page asks for it, so bare fields keep their markup.
+- Nav links moved to `src/data/navigation.ts`, and the header's account icon defaults to `/sign-in`.
+- **Create-account panel:** the backdrop comes from the second photo (Black / Sail, sand), because the burgundy photo's pink background made the panel pink. The burgundy photo fades out sooner, and phones show only the Black / Sail shoe.
+- The main buttons are uppercase and bold inside the auth card, as in the designs.
+
+Remaining differences from the designs (on purpose):
+- Catalog studio photos instead of shoes on a pedestal, with a faint halo around the burgundy shoe on desktop.
+- No dividers between the header's nav items (only the sign-in design has them).
+- Controls at design-system sizes (48px), not the designs' 58–75px.
+- Added switch links under each card.
+
+Values estimated from the images: card widths, spacing, photo placement, and the new colors and shadow.
+
+Lessons:
+- After any island regression, check `/design-system`'s twins island. Pre-bundle React's entry points, not just the island's packages.
+- When a network check must ignore known Wix beacons, filter them by host so that real form requests still count.
+
+One-pass prompt: "Build plan 03's auth pages UI-only; pre-bundle React entry points; Google G from Google's signin-assets.zip with the frame removed; backdrop from the photo whose background matches the design."
