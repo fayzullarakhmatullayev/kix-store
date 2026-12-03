@@ -1,0 +1,63 @@
+/**
+ * The Kix icon set: Lucide icons named after what they mean in the UI.
+ * Add an icon here before using it; the React twins use the same names (react/icons.ts).
+ */
+import {
+	Bookmark,
+	ChevronDown,
+	ChevronLeft,
+	ChevronRight,
+	ChevronUp,
+	Eye,
+	EyeOff,
+	Gift,
+	Heart,
+	ImageOff,
+	LayoutGrid,
+	Menu,
+	Minus,
+	PackageCheck,
+	Plus,
+	Rotate3d,
+	RotateCw,
+	Search,
+	Share,
+	ShieldCheck,
+	ShoppingBag,
+	SquarePen,
+	Star,
+	Truck,
+	User,
+	X,
+} from '@lucide/astro';
+
+export const icons = {
+	search: Search,
+	user: User,
+	bag: ShoppingBag,
+	heart: Heart,
+	menu: Menu,
+	grid: LayoutGrid,
+	'chevron-left': ChevronLeft,
+	'chevron-right': ChevronRight,
+	'chevron-up': ChevronUp,
+	'chevron-down': ChevronDown,
+	plus: Plus,
+	minus: Minus,
+	close: X,
+	edit: SquarePen,
+	'package-check': PackageCheck,
+	truck: Truck,
+	shield: ShieldCheck,
+	returns: RotateCw,
+	gift: Gift,
+	star: Star,
+	share: Share,
+	bookmark: Bookmark,
+	eye: Eye,
+	'eye-off': EyeOff,
+	'rotate-3d': Rotate3d,
+	'image-off': ImageOff,
+} as const;
+
+export type IconName = keyof typeof icons;

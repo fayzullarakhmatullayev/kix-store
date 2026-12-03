@@ -1,0 +1,13 @@
+---
+import { badgeClass, cornerBadgeClass, type BadgeVariant, type CornerBadgeVariant } from './variants';
+
+type Props =
+	| { variant?: BadgeVariant; corner?: false; class?: string }
+	/** Small badge pinned in a product tile's corner ("NEW", "16% OFF"). */
+	| { variant: CornerBadgeVariant; corner: true; class?: string };
+
+const { variant, corner = false, class: className } = Astro.props;
+const classes = corner ? cornerBadgeClass(variant as CornerBadgeVariant) : badgeClass(variant as BadgeVariant | undefined);
+---
+
+<span class:list={[classes, className]}><slot /></span>

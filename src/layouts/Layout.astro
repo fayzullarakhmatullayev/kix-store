@@ -1,22 +1,30 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import '../styles/site.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Keep internal pages (the design system reference) out of search engines. */
+	noindex?: boolean;
+}
+
+const { title = 'Kix', description, noindex = false } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Wix Astro Basics</title>
+		{description && <meta name="description" content={description} />}
+		{noindex && <meta name="robots" content="noindex, nofollow" />}
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

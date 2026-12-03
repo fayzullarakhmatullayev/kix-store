@@ -1,0 +1,154 @@
+/* Page layout only: sizes and grids. No colors, fonts, radii or motion (those live in global.css). */
+
+/* ─── /design-system: the sheet's grid (panel widths measured from the sheet) ─────────── */
+.ds {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.ds__row {
+  display: grid;
+  gap: 0.5rem;
+}
+.ds__row--1 {
+  grid-template-columns: 450fr 353fr 358fr 303fr;
+}
+.ds__row--2 {
+  grid-template-columns: 606fr 870fr;
+}
+.ds__row--3 {
+  grid-template-columns: 566fr 332fr 300fr 268fr;
+}
+.ds-panel {
+  padding: 1.5rem;
+  min-width: 0;
+}
+.ds-panel__head {
+  margin-bottom: 1.5rem;
+}
+
+/* Brand colors */
+.ds-colors {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 1.25rem;
+  column-gap: 0.5rem;
+}
+.ds-color {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+.ds-color__dot {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Typography */
+.ds-type {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+}
+.ds-type__scale {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 2rem;
+  row-gap: 0.375rem;
+  align-content: start;
+}
+
+/* Buttons */
+.ds-stack {
+  display: grid;
+  gap: 0.875rem;
+}
+.ds-icon-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+.ds-icon-row > * {
+  width: 100%;
+}
+.ds-state-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+/* Inputs */
+.ds-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.25rem;
+}
+
+/* Navigation */
+.ds-chip-row {
+  margin-top: 2.25rem;
+}
+
+/* Product cards */
+.ds-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+/* Badges */
+.ds-badges {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+}
+
+/* Icons */
+.ds-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1.5rem);
+  justify-content: space-between;
+  row-gap: 1.25rem;
+}
+
+/* Twins check */
+.ds-twins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Phone: stack panels in the sheet's reading order */
+@media (max-width: 1023px) {
+  .ds {
+    padding: 1rem;
+  }
+  .ds__row--1,
+  .ds__row--2,
+  .ds__row--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 639px) {
+  .ds__row--1,
+  .ds__row--2,
+  .ds__row--3,
+  .ds-twins {
+    grid-template-columns: 1fr;
+  }
+  .ds-panel {
+    padding: 1.25rem;
+  }
+  .ds-cards {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1.5rem;
+  }
+  .ds-badges {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -21,7 +21,7 @@ Every later page (home, explore, product, cart, sign in, create account) can be 
 
 - **Tailwind v4** (`tailwindcss` 4.3.x + `@tailwindcss/vite`), approved by the user. The kit's components are Tailwind v4, so one `@theme` token set can serve both.
 - **Lucide icons** (`@lucide/astro` for Astro, `lucide-react` for islands, both 1.87.x), approved by the user. 24px, stroke 1.75 (the sheet's icons are thinner than Lucide's default of 2).
-- **Archivo variable, self-hosted** (`@fontsource-variable/archivo`, `wdth.css` for the width axis 62–125), approved by the user. It replaces Helvetica Now, which needs a paid license. Headlines, labels, buttons, nav and prices use `font-stretch: 75%` (condensed) and body copy uses 100%. Google Fonts is not used.
+- **Archivo variable, self-hosted** (`@fontsource-variable/archivo`, `wdth.css` for the width axis 62–125), approved by the user. It replaces Helvetica Now, which needs a paid license. Headlines, labels, buttons, nav and prices use `font-stretch: 85%` (condensed; 75% read too narrow against the sheet) and body copy uses 100%. Google Fonts is not used.
 - **Rating** primitive is built, approved by the user. On `/design-system` it shows only in a demo labeled "Sample". `ProductCard` renders stars only when it gets a `rating` prop, and no data source provides one yet.
 - **Images:** the demo uses photos from the folder you provided, `kix-assets/kix-catalog/products/<slug>/photos/<color>.png`, matched by file name. Four card photos and one thumbnail photo are copied to `public/mock/products/`. They ship with the site until products are in Wix, and then we ask whether to delete them. AGENTS.md gets the line "Images: kix-assets/kix-catalog folder".
 - **Demo cards use Kix products, not the sheet's products:** Court 1 Retro (Team Red / White, $229, rating sample), Summit High (Forest / Gum, $139), Sandlot Suede (Wheat, "NEW" ribbon, $119), Nightshift High (Black / Crimson, shown with a sample compare-at price for the discount badge). Sale and NEW states on the demo page are mock data marked as samples, never shown on live pages.
@@ -105,8 +105,8 @@ No new events, secrets or services.
 ## Steps
 
 - [x] 1. Install `tailwindcss`, `@tailwindcss/vite`, `@lucide/astro`, `lucide-react`, `@fontsource-variable/archivo`; add the vite plugin in `astro.config.mjs`. (check: `npm run check` and `npm run build` pass)
-- [ ] 2. Write `global.css` tokens, base styles (body background, font, antialiasing, the preflight fixes from Known gotchas) and `site.css`. Wire both into `Layout.astro` with the title and noindex prop. (check: dev page shows the off-white background in Archivo)
-- [ ] 3. Write `variants.ts`, `Icon`, `Wordmark`, `Button`, `IconButton`, `StateChip`, `Badge`. (check: rendered on `/design-system` inside a real `<button>` and an `<a>`; states toggle; `npm run check`)
+- [x] 2. Write `global.css` tokens, base styles (body background, font, antialiasing, the preflight fixes from Known gotchas) and `site.css`. Wire both into `Layout.astro` with the title and noindex prop. (check: dev page shows the off-white background in Archivo)
+- [x] 3. Write `variants.ts`, `Icon`, `Wordmark`, `Button`, `IconButton`, `StateChip`, `Badge`. (check: rendered on `/design-system` inside a real `<button>` and an `<a>`; states toggle; `npm run check`)
 - [ ] 4. Write `Input`, `Select`, `QuantityStepper`. (check: password toggles, stepper stays ≥ 1, keyboard focus is visible)
 - [ ] 5. Write `SiteHeader`, `Breadcrumb`, `FilterChips`. (check: at 390px the menu dialog opens and closes with Esc)
 - [ ] 6. Convert the 5 demo photos to 800px WebP into `public/mock/products/<slug>/<color>.webp`; write `storefront-types.ts`, `mock.ts`, `Rating`, `ProductCard`. (check: types compile; discount computes to the expected %)

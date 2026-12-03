@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import IconButton from '../components/ui/IconButton.astro';
+import type { IconName } from '../components/ui/icons';
+
+const sheetIcons: IconName[] = [
+	'search', 'user', 'bag', 'heart', 'menu',
+	'grid', 'chevron-left', 'chevron-right', 'chevron-up', 'chevron-down',
+	'plus', 'minus', 'close', 'edit', 'package-check',
+	'truck', 'shield', 'returns', 'gift', 'star',
+];
+---
+
+<Layout title="Design system · Kix" noindex>
+	<main class="ds">
+		<div class="ds__row ds__row--1">
+			<section class="panel ds-panel" aria-labelledby="ds-buttons">
+				<header class="ds-panel__head">
+					<h2 id="ds-buttons" class="panel__title">Buttons</h2>
+					<p class="panel__subtitle">Primary, secondary and icon buttons.</p>
+				</header>
+				<div class="ds-stack">
+					<Button icon="bag" chevron block>Add to Cart</Button>
+					<Button variant="secondary" chevron block href="#">Shop Now</Button>
+					<div class="ds-icon-row">
+						<IconButton icon="heart" label="Add to wishlist" pressed={false} />
+						<IconButton icon="share" label="Share" />
+						<IconButton icon="bookmark" label="Save design" pressed={false} />
+						<IconButton icon="bag" label="Add to cart" variant="solid" />
+					</div>
+					<div class="ds-state-row">
+						<Button size="sm">Default</Button>
+						<Button size="sm" state="hover">Hover</Button>
+						<Button size="sm" state="pressed">Pressed</Button>
+						<Button size="sm" state="disabled">Disabled</Button>
+					</div>
+					<Button variant="secondary" icon="bookmark" chevron block>Save Design</Button>
+				</div>
+			</section>
+		</div>
+
+		<div class="ds__row ds__row--3">
+			<section class="panel ds-panel" aria-labelledby="ds-badges">
+				<header class="ds-panel__head">
+					<h2 id="ds-badges" class="panel__title">Badges</h2>
+					<p class="panel__subtitle">Product, sale and status badges.</p>
+				</header>
+				<div class="ds-badges">
+					<span><Badge variant="new">New release</Badge></span>
+					<span><Badge variant="sale">16% off</Badge></span>
+					<span><Badge variant="info">Bestseller</Badge></span>
+					<span><Badge variant="neutral">Limited</Badge></span>
+					<span><Badge variant="success">In stock</Badge></span>
+					<span><Badge variant="custom">Customizable</Badge></span>
+				</div>
+			</section>
+
+			<section class="panel ds-panel" aria-labelledby="ds-icons">
+				<header class="ds-panel__head">
+					<h2 id="ds-icons" class="panel__title">Icons</h2>
+					<p class="panel__subtitle">Minimal line icons (24px)</p>
+				</header>
+				<div class="ds-icons">
+					{sheetIcons.map((name) => <Icon name={name} label={name} />)}
+				</div>
+			</section>
+		</div>
+	</main>
+</Layout>

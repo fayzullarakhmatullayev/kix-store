@@ -1,0 +1,16 @@
+---
+/**
+ * PLACEHOLDER Kix wordmark, set in type until a real logo asset exists (AGENTS.md › Brand).
+ * Replace the inner text with the asset; keep the link and the accessible name.
+ */
+interface Props {
+	href?: string;
+	class?: string;
+}
+
+const { href = '/', class: className } = Astro.props;
+---
+
+<a href={href} class:list={['wordmark', className]} aria-label="Kix home" data-placeholder="wordmark">
+	<span aria-hidden="true">KIX</span>
+</a>

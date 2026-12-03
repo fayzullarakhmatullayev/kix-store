@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+import { iconButtonClass, type IconButtonSize, type IconButtonVariant } from './variants';
+
+type Props = Omit<HTMLAttributes<'button'>, 'class'> & {
+	icon: IconName;
+	/** Required: an icon-only control needs an accessible name. */
+	label: string;
+	variant?: IconButtonVariant;
+	size?: IconButtonSize;
+	href?: string;
+	/** Toggle buttons (wishlist, save) pass their pressed state. */
+	pressed?: boolean;
+	class?: string;
+};
+
+const { icon, label, variant = 'outline', size = 'md', href, pressed, type = 'button', class: className, ...rest } = Astro.props;
+const classes = [iconButtonClass({ variant, size }), className];
+const iconSize = size === 'sm' ? 'sm' : 'md';
+---
+
+{
+	href ? (
+		<a href={href} class:list={classes} aria-label={label} {...(rest as HTMLAttributes<'a'>)}>
+			<Icon name={icon} size={iconSize} />
+		</a>
+	) : (
+		<button type={type} class:list={classes} aria-label={label} aria-pressed={pressed === undefined ? undefined : pressed ? 'true' : 'false'} {...rest}>
+			<Icon name={icon} size={iconSize} />
+		</button>
+	)
+}

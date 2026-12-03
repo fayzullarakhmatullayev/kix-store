@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+import { buttonClass, type ButtonSize, type ButtonVariant, type ForcedState } from './variants';
+
+type Props = Omit<HTMLAttributes<'button'>, 'class'> & {
+	variant?: ButtonVariant;
+	size?: ButtonSize;
+	/** Renders an <a> instead of a <button>. */
+	href?: string;
+	/** Leading icon. */
+	icon?: IconName;
+	/** Trailing chevron pinned to the right edge (the sheet's "Add to Cart ›"). */
+	chevron?: boolean;
+	/** Full width. */
+	block?: boolean;
+	/** Force a state for documentation; real hover/press/disabled work without it. */
+	state?: ForcedState;
+	/** Layout classes only. */
+	class?: string;
+};
+
+const {
+	variant = 'primary',
+	size = 'md',
+	href,
+	icon,
+	chevron = false,
+	block = false,
+	state,
+	disabled,
+	type = 'button',
+	class: className,
+	...rest
+} = Astro.props;
+
+const classes = [buttonClass({ variant, size, block, chevron, state }), className];
+const isDisabled = disabled || state === 'disabled';
+---
+
+{
+	href ? (
+		<a href={isDisabled ? undefined : href} class:list={classes} aria-disabled={isDisabled ? 'true' : undefined} {...(rest as HTMLAttributes<'a'>)}>
+			{icon && <Icon name={icon} />}
+			<span class="btn__label"><slot /></span>
+			{chevron && <Icon name="chevron-right" class="btn__chevron" />}
+		</a>
+	) : (
+		<button type={type} class:list={classes} disabled={isDisabled} {...rest}>
+			{icon && <Icon name={icon} />}
+			<span class="btn__label"><slot /></span>
+			{chevron && <Icon name="chevron-right" class="btn__chevron" />}
+		</button>
+	)
+}
