@@ -1,0 +1,22 @@
+---
+/** A short benefit or policy: icon, title, one line. Only state real policies. */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+	icon: IconName;
+	title: string;
+	text: string;
+	class?: string;
+}
+
+const { icon, title, text, class: className } = Astro.props;
+---
+
+<div class:list={['feature-tile', className]}>
+	<Icon name={icon} class="feature-tile__icon" />
+	<div>
+		<p class="feature-tile__title">{title}</p>
+		<p class="feature-tile__text">{text}</p>
+	</div>
+</div>

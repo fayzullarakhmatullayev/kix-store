@@ -1,0 +1,18 @@
+---
+import type { Category } from '../../data/storefront-types';
+
+interface Props {
+	category: Category;
+	href?: string;
+	class?: string;
+}
+
+const { category, href = `/category/${category.slug}`, class: className } = Astro.props;
+---
+
+<a href={href} class:list={['category-tile', className]}>
+	<span class="category-tile__media">
+		{category.imageUrl && <img src={category.imageUrl} alt="" width="600" height="600" loading="lazy" decoding="async" class="category-tile__img" />}
+	</span>
+	<span class="category-tile__label">{category.name}</span>
+</a>

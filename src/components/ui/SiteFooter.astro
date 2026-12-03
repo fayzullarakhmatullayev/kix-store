@@ -1,0 +1,40 @@
+---
+import Wordmark from './Wordmark.astro';
+
+export interface FooterColumn {
+	title: string;
+	links: Array<{ label: string; href: string }>;
+}
+
+interface Props {
+	columns: FooterColumn[];
+	/** Shown under the wordmark. */
+	legal: string;
+	class?: string;
+}
+
+const { columns, legal, class: className } = Astro.props;
+---
+
+<footer class:list={['site-footer', className]}>
+	<div class="site-footer__brand">
+		<Wordmark />
+		<p class="site-footer__legal">{legal}</p>
+	</div>
+	{
+		columns.map((col) => (
+			<nav class="site-footer__col" aria-label={col.title}>
+				<p class="site-footer__heading">{col.title}</p>
+				<ul class="site-footer__links">
+					{col.links.map((l) => (
+						<li>
+							<a href={l.href} class="site-footer__link">
+								{l.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		))
+	}
+</footer>

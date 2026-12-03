@@ -1,0 +1,26 @@
+---
+interface Props {
+	title: string;
+	/** Optional link on the right ("View All"). */
+	action?: { label: string; href: string };
+	/** Heading level and size: 'h2' (section, 32/40) or 'h3' (sub-section, 24/32). */
+	level?: 'h2' | 'h3';
+	id?: string;
+	class?: string;
+}
+
+const { title, action, level = 'h2', id, class: className } = Astro.props;
+const Heading = level;
+---
+
+<div class:list={['section-header', className]}>
+	<Heading id={id} class:list={['section-header__title', level === 'h3' && 'section-header__title--sm']}>{title}</Heading>
+	{
+		action && (
+			<a href={action.href} class="section-header__action">
+				{action.label}
+				<span class="visually-hidden"> {title}</span>
+			</a>
+		)
+	}
+</div>
