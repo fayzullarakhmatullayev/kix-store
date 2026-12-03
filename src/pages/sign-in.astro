@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Alert from '../components/ui/Alert.astro';
+import AuthCard from '../components/ui/AuthCard.astro';
+import AuthLayout from '../components/ui/AuthLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import Divider from '../components/ui/Divider.astro';
+import GoogleButton from '../components/ui/GoogleButton.astro';
+import Input from '../components/ui/Input.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { navLinks } from '../data/navigation';
+---
+
+<Layout title="Sign in · Kix" surface="white" noindex>
+	<SiteHeader links={navLinks} variant="bar" />
+	<main>
+		<AuthLayout
+			headline="Sneakers move culture forward"
+			text={['Same passion.', 'A more personal experience.']}
+			photos={[{ src: '/mock/auth/kix-court-1-retro-team-red-white.webp', alt: 'Kix Court 1 Retro in Team Red / White' }]}
+		>
+			<AuthCard title="Sign in" id="sign-in-title">
+				<!-- UI only (plan 03): nothing is sent. Field names match @wix/astro's /api/auth/login. -->
+				<form class="auth-form" novalidate data-auth-form data-not-connected="Sign-in isn't connected yet. Nothing was sent.">
+					<Alert hidden />
+					<Input
+						id="si-email"
+						name="email"
+						type="email"
+						label="Email"
+						showLabel
+						placeholder="Enter your email"
+						autocomplete="email"
+						inputmode="email"
+						data-rule="required email"
+						data-label="email"
+					/>
+					<Input
+						id="si-password"
+						name="password"
+						type="password"
+						label="Password"
+						showLabel
+						placeholder="Enter your password"
+						autocomplete="current-password"
+						data-rule="required"
+						data-label="password"
+					/>
+					<div class="auth-form__options">
+						<Checkbox id="si-remember" name="remember" checked>Remember me</Checkbox>
+						<TextLink href="/forgot-password">Forgot password?</TextLink>
+					</div>
+					<Button type="submit" block loading={false} class="auth-form__submit">Sign in</Button>
+					<Divider label="or" />
+					<GoogleButton data-google />
+				</form>
+			</AuthCard>
+			<p class="auth-switch">New to Kix? <TextLink href="/create-account" tone="ink">Create account</TextLink></p>
+		</AuthLayout>
+	</main>
+</Layout>
+
+<script>
+	import { initAuthForm } from '../scripts/auth-form';
+	document.querySelectorAll<HTMLFormElement>('form[data-auth-form]').forEach(initAuthForm);
+</script>

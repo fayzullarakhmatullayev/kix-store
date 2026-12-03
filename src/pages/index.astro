@@ -6,18 +6,12 @@ import ProductCard from '../components/ui/ProductCard.astro';
 import PromoCarousel from '../components/ui/PromoCarousel.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import SiteFooter, { type FooterColumn, type FooterSocial } from '../components/ui/SiteFooter.astro';
-import SiteHeader, { type NavLink } from '../components/ui/SiteHeader.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import { navLinks } from '../data/navigation';
 import { getHomeData } from '../data/home';
 
 const { hero, categories, newArrivals, banner, popular } = await getHomeData();
 
-const navLinks: NavLink[] = [
-	{ label: 'Men', href: '/category/men' },
-	{ label: 'Women', href: '/category/women' },
-	{ label: 'Kids', href: '/category/kids' },
-	{ label: 'Customize', href: '/customize' },
-	{ label: 'Membership', href: '/membership' },
-];
 
 // Kix's confirmed member policies (plan 02).
 const perks = [

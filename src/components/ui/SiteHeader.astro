@@ -18,7 +18,7 @@ interface Props {
 	class?: string;
 }
 
-const { links, variant = 'card', cartHref = '/cart', accountHref = '/account', class: className } = Astro.props;
+const { links, variant = 'card', cartHref = '/cart', accountHref = '/sign-in', class: className } = Astro.props;
 const menuId = `nav-${Math.random().toString(36).slice(2, 9)}`;
 ---
 

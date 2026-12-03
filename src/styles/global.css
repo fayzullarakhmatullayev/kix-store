@@ -810,6 +810,12 @@
     background-color: var(--color-auth-side);
   }
 
+  .auth-switch {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
+
   /* Auth card */
   .auth-card {
     width: min(100%, 32rem);

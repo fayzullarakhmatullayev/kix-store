@@ -280,3 +280,33 @@
     padding-inline: 0;
   }
 }
+
+/* ─── Sign in / create account forms (designs ×0.75 vertical) ───────────────────────── */
+.auth-form {
+  display: grid;
+  gap: 1.25rem;
+}
+.auth-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.auth-form__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.auth-form__submit {
+  margin-top: 0.25rem;
+}
+.auth-switch {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .auth-form__row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

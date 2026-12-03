@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Alert from '../components/ui/Alert.astro';
+import AuthCard from '../components/ui/AuthCard.astro';
+import AuthLayout from '../components/ui/AuthLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import Divider from '../components/ui/Divider.astro';
+import GoogleButton from '../components/ui/GoogleButton.astro';
+import Input from '../components/ui/Input.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { navLinks } from '../data/navigation';
+---
+
+<Layout title="Create account · Kix" surface="white" noindex>
+	<SiteHeader links={navLinks} variant="bar" />
+	<main>
+		<AuthLayout
+			headline="Join a bigger sneaker culture"
+			text={['Create an account to track orders, save your favorites, and get early access to new releases.']}
+			photos={[
+				{ src: '/mock/auth/kix-strap-high-lx-burgundy-sail.webp', alt: 'Kix Strap High LX in Burgundy / Sail' },
+				{ src: '/mock/auth/kix-court-1-retro-black-sail.webp', alt: 'Kix Court 1 Retro in Black / Sail' },
+			]}
+		>
+			<AuthCard title="Create account" id="create-account-title">
+				<!-- UI only (plan 03): nothing is sent. Wix signup takes email + password; names are saved
+				     afterwards with updateMember (AGENTS.md › Accounts). -->
+				<form class="auth-form" novalidate data-auth-form data-not-connected="Account creation isn't connected yet. Nothing was sent.">
+					<Alert hidden />
+					<div class="auth-form__row">
+						<Input
+							id="ca-first-name"
+							name="firstName"
+							label="First name"
+							placeholder="First name"
+							autocomplete="given-name"
+							error=""
+							data-rule="required max:50"
+							data-label="first name"
+						/>
+						<Input
+							id="ca-last-name"
+							name="lastName"
+							label="Last name"
+							placeholder="Last name"
+							autocomplete="family-name"
+							error=""
+							data-rule="required max:50"
+							data-label="last name"
+						/>
+					</div>
+					<Input
+						id="ca-email"
+						name="email"
+						type="email"
+						label="Email address"
+						placeholder="Email address"
+						autocomplete="email"
+						inputmode="email"
+						error=""
+						data-rule="required email"
+						data-label="email address"
+					/>
+					<Input
+						id="ca-password"
+						name="password"
+						type="password"
+						label="Password"
+						placeholder="Password"
+						autocomplete="new-password"
+						hint="Use at least 8 characters, with a letter and a number."
+						data-rule="required password-strength"
+						data-label="password"
+						data-msg-required="Create a password."
+					/>
+					<Input
+						id="ca-confirm"
+						name="confirmPassword"
+						type="password"
+						label="Confirm password"
+						placeholder="Confirm password"
+						autocomplete="new-password"
+						error=""
+						data-rule="required match:ca-password"
+						data-msg-required="Confirm your password."
+					/>
+					<Checkbox id="ca-terms" name="terms" validates data-rule="checked" data-msg-checked="Agree to the Terms of Service and Privacy Policy to continue.">
+						I agree to the <TextLink href="/terms" size="body" tone="ink">Terms of Service</TextLink> and <TextLink href="/privacy" size="body" tone="ink">Privacy Policy</TextLink>.
+					</Checkbox>
+					<Button type="submit" block loading={false} class="auth-form__submit">Create account</Button>
+					<Divider label="or" />
+					<GoogleButton data-google />
+				</form>
+			</AuthCard>
+			<p class="auth-switch">Already a member? <TextLink href="/sign-in" tone="ink">Sign in</TextLink></p>
+		</AuthLayout>
+	</main>
+</Layout>
+
+<script>
+	import { initAuthForm } from '../scripts/auth-form';
+	document.querySelectorAll<HTMLFormElement>('form[data-auth-form]').forEach(initAuthForm);
+</script>
