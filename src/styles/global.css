@@ -423,6 +423,7 @@
     flex: 0 0 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100%;
     align-items: center;
     height: var(--size-hero);
     overflow: hidden;
@@ -438,8 +439,12 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Only the photo's top-left corner (plain studio background), enlarged and blurred:
+       the slide takes the photo's background color without the shoe smearing into it. */
+    object-position: left center;
+    transform-origin: left center;
+    scale: 8;
     filter: blur(var(--blur-backdrop));
-    scale: 1.25;
   }
   .promo-slide__copy {
     padding-inline: 4rem 1rem;
@@ -454,7 +459,8 @@
   }
   .promo-slide__title {
     margin-top: 0.5rem;
-    max-width: 10ch;
+    max-width: 12ch;
+    text-wrap: balance;
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
     font-weight: var(--font-weight-bold);
@@ -482,7 +488,8 @@
     aspect-ratio: var(--ratio-square);
     margin-right: 6%;
     object-fit: cover;
-    mask-image: radial-gradient(closest-side, black 72%, transparent 100%);
+    scale: 1.3;
+    mask-image: linear-gradient(to right, transparent, black 30%, black 75%, transparent);
   }
   .promo__controls {
     position: absolute;
@@ -533,6 +540,7 @@
     .promo-slide,
     .promo--banner .promo-slide {
       grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
       align-items: start;
       height: auto;
     }
@@ -542,6 +550,8 @@
       width: 100%;
       height: auto;
       margin-right: 0;
+      scale: 1;
+      mask-image: linear-gradient(to bottom, black 80%, transparent);
     }
     .promo-slide__copy {
       padding: 0 1.25rem 4.5rem;
