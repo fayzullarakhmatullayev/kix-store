@@ -8,13 +8,15 @@ interface Props {
 	description?: string;
 	/** Keep internal pages (the design system reference) out of search engines. */
 	noindex?: boolean;
+	/** Page background: the warm default, or white (home design). */
+	surface?: 'default' | 'white';
 }
 
-const { title = 'Kix', description, noindex = false } = Astro.props;
+const { title = 'Kix', description, noindex = false, surface = 'default' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[surface === 'white' && 'surface-white']}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

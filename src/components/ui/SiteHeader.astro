@@ -11,16 +11,18 @@ export interface NavLink {
 
 interface Props {
 	links: NavLink[];
+	/** 'card': bordered, rounded (design system sheet). 'bar': full-width white bar (page header). */
+	variant?: 'card' | 'bar';
 	cartHref?: string;
 	accountHref?: string;
 	class?: string;
 }
 
-const { links, cartHref = '/cart', accountHref = '/account', class: className } = Astro.props;
+const { links, variant = 'card', cartHref = '/cart', accountHref = '/account', class: className } = Astro.props;
 const menuId = `nav-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
-<header class:list={['site-header', className]}>
+<header class:list={['site-header', variant === 'bar' && 'site-header--bar', className]}>
 	<Wordmark />
 	<nav class="site-header__nav" aria-label="Main">
 		<ul class="site-header__links">

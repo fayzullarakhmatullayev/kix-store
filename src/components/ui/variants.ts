@@ -32,7 +32,7 @@ export function buttonClass({ variant = 'primary', size = 'md', block, chevron, 
 	);
 }
 
-export type IconButtonVariant = 'outline' | 'solid';
+export type IconButtonVariant = 'outline' | 'solid' | 'round';
 export type IconButtonSize = 'md' | 'sm';
 
 export function iconButtonClass({
@@ -65,3 +65,5 @@ export const fieldClass = 'field';
 export const panelClass = 'panel';
 
 export type ProductTone = 'sand' | 'mint' | 'peach' | 'rose';
+export type ProductCardLayout = 'stacked' | 'inline';
+export type ProductCardRatio = 'tile' | 'wide' | 'square';

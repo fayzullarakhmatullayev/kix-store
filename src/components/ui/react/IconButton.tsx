@@ -16,7 +16,7 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
 export function IconButton({ icon, label, variant = 'outline', size = 'md', pressed, type = 'button', className, ...rest }: IconButtonProps) {
 	return (
 		<button type={type} className={cx(iconButtonClass({ variant, size }), className)} aria-label={label} aria-pressed={pressed} {...rest}>
-			<Icon name={icon} size={size === 'sm' ? 'sm' : 'md'} />
+			<Icon name={icon} size={size === 'sm' || variant === 'round' ? 'sm' : 'md'} />
 		</button>
 	);
 }

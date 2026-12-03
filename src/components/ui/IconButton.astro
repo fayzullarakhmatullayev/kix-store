@@ -18,7 +18,7 @@ type Props = Omit<HTMLAttributes<'button'>, 'class'> & {
 
 const { icon, label, variant = 'outline', size = 'md', href, pressed, type = 'button', class: className, ...rest } = Astro.props;
 const classes = [iconButtonClass({ variant, size }), className];
-const iconSize = size === 'sm' ? 'sm' : 'md';
+const iconSize = size === 'sm' || variant === 'round' ? 'sm' : 'md';
 ---
 
 {

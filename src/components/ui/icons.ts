@@ -3,6 +3,8 @@
  * Add an icon here before using it; the React twins use the same names (react/icons.ts).
  */
 import {
+	ArrowLeft,
+	ArrowRight,
 	Bookmark,
 	ChevronDown,
 	ChevronLeft,
@@ -13,6 +15,7 @@ import {
 	Gift,
 	Heart,
 	ImageOff,
+	Lock,
 	LayoutGrid,
 	Menu,
 	Minus,
@@ -58,6 +61,9 @@ export const icons = {
 	'eye-off': EyeOff,
 	'rotate-3d': Rotate3d,
 	'image-off': ImageOff,
+	'arrow-left': ArrowLeft,
+	'arrow-right': ArrowRight,
+	lock: Lock,
 } as const;
 
 export type IconName = keyof typeof icons;

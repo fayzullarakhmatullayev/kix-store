@@ -1,5 +1,7 @@
 /** React twin of Icon.astro: same names (../icons.ts), same classes. */
 import {
+	ArrowLeft,
+	ArrowRight,
 	Bookmark,
 	ChevronDown,
 	ChevronLeft,
@@ -10,6 +12,7 @@ import {
 	Gift,
 	Heart,
 	ImageOff,
+	Lock,
 	LayoutGrid,
 	Menu,
 	Minus,
@@ -58,6 +61,9 @@ const icons: Record<IconName, LucideIcon> = {
 	'eye-off': EyeOff,
 	'rotate-3d': Rotate3d,
 	'image-off': ImageOff,
+	'arrow-left': ArrowLeft,
+	'arrow-right': ArrowRight,
+	lock: Lock,
 };
 
 export interface IconProps {

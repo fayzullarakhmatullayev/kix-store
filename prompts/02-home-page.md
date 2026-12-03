@@ -108,7 +108,7 @@ A shopper landing on `/` sees the Kix storefront home: header, a new-release her
 ## Steps
 
 - [x] 1. Data: copy the `Category` and `Breadcrumb` types, convert the images to WebP in `public/mock/`, extend `mock.ts`, and write `home.ts` with `getHomeData()`. (check: `npm run check`; a script prints counts 3/5/3/2/4)
-- [ ] 2. Tokens and primitive changes: `SiteHeader` bar, `IconButton` round, `ProductCard` layout and ratio, icons, `Layout` surface. (check: `/design-system` is unchanged at 1440, by screenshot)
+- [x] 2. Tokens and primitive changes: `SiteHeader` bar, `IconButton` round, `ProductCard` layout and ratio, icons, `Layout` surface. (check: `/design-system` is unchanged at 1440, by screenshot)
 - [ ] 3. New primitives: `SectionHeader`, `CategoryTile`, `FeatureTile`, `SiteFooter`. (check: `npm run check`)
 - [ ] 4. `PromoCarousel` and `PromoSlide` with the scroll-snap track, arrows, dots and labels. (check: arrows and dots move the slides and update `aria-current`; keyboard works; no autoplay)
 - [ ] 5. Compose `index.astro` and the home grids in `site.css`; remove the starter files. (check: `npm run check`, `npm run build`)
