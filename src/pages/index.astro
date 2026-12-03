@@ -26,13 +26,8 @@ const perks = [
 	{ icon: 'lock', title: 'Exclusive Access', text: 'Early drops & member-only releases' },
 ] as const;
 
-// Placeholders until Kix has social accounts: generic icons, no brand marks (AGENTS.md › Brand).
-const socialPlaceholders: FooterSocial[] = [
-	{ icon: 'camera', label: 'Photos' },
-	{ icon: 'at-sign', label: 'Posts' },
-	{ icon: 'circle-play', label: 'Videos' },
-	{ icon: 'thumbs-up', label: 'Community' },
-];
+// Placeholders until Kix has social accounts: add an href to each to make it a real link.
+const socialPlaceholders: FooterSocial[] = [{ brand: 'instagram' }, { brand: 'x' }, { brand: 'youtube' }, { brand: 'facebook' }];
 
 const footerColumns: FooterColumn[] = [
 	{

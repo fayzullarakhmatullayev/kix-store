@@ -1,0 +1,27 @@
+---
+import { brandIcons, type BrandName } from './brandIcons';
+
+interface Props {
+	brand: BrandName;
+	/** 'md' = 24px, 'sm' = 16px (matches Icon). */
+	size?: 'md' | 'sm';
+	/** Accessible name; defaults to the brand's official name. Pass '' when visible text names it. */
+	label?: string;
+	class?: string;
+}
+
+const { brand, size = 'md', label, class: className } = Astro.props;
+const icon = brandIcons[brand];
+const name = label ?? icon.title;
+---
+
+<svg
+	viewBox="0 0 24 24"
+	class:list={['brand-icon', size === 'sm' && 'brand-icon--sm', className]}
+	fill="currentColor"
+	role={name ? 'img' : undefined}
+	aria-label={name || undefined}
+	aria-hidden={name ? undefined : 'true'}
+>
+	<path d={icon.path} />
+</svg>

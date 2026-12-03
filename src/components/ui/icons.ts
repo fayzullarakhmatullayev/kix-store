@@ -4,10 +4,6 @@
  */
 import {
 	ArrowLeft,
-	AtSign,
-	Camera,
-	CirclePlay,
-	ThumbsUp,
 	ArrowRight,
 	Bookmark,
 	ChevronDown,
@@ -68,10 +64,6 @@ export const icons = {
 	'arrow-left': ArrowLeft,
 	'arrow-right': ArrowRight,
 	lock: Lock,
-	camera: Camera,
-	'at-sign': AtSign,
-	'circle-play': CirclePlay,
-	'thumbs-up': ThumbsUp,
 } as const;
 
 export type IconName = keyof typeof icons;

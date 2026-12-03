@@ -1,9 +1,9 @@
 ---
-import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
 import IconButton from './IconButton.astro';
 import Input from './Input.astro';
 import Wordmark from './Wordmark.astro';
-import type { IconName } from './icons';
+import { brandIcons, type BrandName } from './brandIcons';
 
 export interface FooterColumn {
 	title: string;
@@ -15,10 +15,9 @@ export interface FooterNewsletter {
 	text: string;
 }
 
-/** A social profile. Without an href it renders as a non-interactive "coming soon" placeholder. */
+/** A social profile (official logo). Without an href it renders as a non-interactive "coming soon" placeholder. */
 export interface FooterSocial {
-	icon: IconName;
-	label: string;
+	brand: BrandName;
 	href?: string;
 }
 
@@ -81,13 +80,13 @@ const noteId = `nl-${Math.random().toString(36).slice(2, 9)}`;
 						{social.map((s) => (
 							<li>
 								{s.href ? (
-									<a href={s.href} class="site-footer__social-link" aria-label={s.label}>
-										<Icon name={s.icon} size="sm" />
+									<a href={s.href} class="site-footer__social-link" aria-label={`Kix on ${brandIcons[s.brand].title}`}>
+										<BrandIcon brand={s.brand} size="sm" label="" />
 									</a>
 								) : (
 									<span class="site-footer__social-link is-placeholder" data-placeholder="social" title="Coming soon">
-										<Icon name={s.icon} size="sm" />
-										<span class="visually-hidden">{s.label} (coming soon)</span>
+										<BrandIcon brand={s.brand} size="sm" label="" />
+										<span class="visually-hidden">{brandIcons[s.brand].title} (coming soon)</span>
 									</span>
 								)}
 							</li>

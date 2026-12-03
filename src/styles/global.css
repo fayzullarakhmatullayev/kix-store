@@ -614,6 +614,17 @@
     height: var(--size-icon-sm);
   }
 
+  /* Brand icon (third-party logos, single color) */
+  .brand-icon {
+    width: var(--size-icon);
+    height: var(--size-icon);
+    flex: none;
+  }
+  .brand-icon--sm {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+
   /* Wordmark (placeholder) */
   .wordmark {
     display: inline-flex;

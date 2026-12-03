@@ -1,10 +1,6 @@
 /** React twin of Icon.astro: same names (../icons.ts), same classes. */
 import {
 	ArrowLeft,
-	AtSign,
-	Camera,
-	CirclePlay,
-	ThumbsUp,
 	ArrowRight,
 	Bookmark,
 	ChevronDown,
@@ -68,10 +64,6 @@ const icons: Record<IconName, LucideIcon> = {
 	'arrow-left': ArrowLeft,
 	'arrow-right': ArrowRight,
 	lock: Lock,
-	camera: Camera,
-	'at-sign': AtSign,
-	'circle-play': CirclePlay,
-	'thumbs-up': ThumbsUp,
 };
 
 export interface IconProps {
