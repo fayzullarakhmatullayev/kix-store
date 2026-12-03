@@ -9,7 +9,7 @@ interface Props {
 const { title, id, class: className } = Astro.props;
 ---
 
-<section class:list={['auth-card', className]} aria-labelledby={id}>
+<section class:list={['auth-card', className]} aria-labelledby={id} data-auth-card>
 	<h1 id={id} class="auth-card__title">{title}</h1>
 	<slot />
 </section>

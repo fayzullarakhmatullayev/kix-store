@@ -1,21 +1,23 @@
 ---
 /**
  * "Continue with Google" with Google's official G (src/assets/brands/google-g.svg, from Google's
- * sign-in branding assets, unaltered). Loadable: a script toggles `is-loading`.
+ * sign-in branding assets, unaltered). With `href` it's a link (Wix Members:
+ * /api/auth/login?idp=google&returnToUrl=…); a script toggles `is-loading` on click.
  */
 import googleG from '../../assets/brands/google-g.svg';
 import Button from './Button.astro';
 
 interface Props {
 	label?: string;
+	href?: string;
 	class?: string;
 	[key: `data-${string}`]: string | boolean | undefined;
 }
 
-const { label = 'Continue with Google', class: className, ...rest } = Astro.props;
+const { label = 'Continue with Google', href, class: className, ...rest } = Astro.props;
 ---
 
-<Button variant="secondary" block loading={false} class:list={['google-btn', className]} {...rest}>
+<Button variant="secondary" block loading={false} href={href} class:list={['google-btn', className]} {...rest}>
 	<img slot="icon" src={googleG.src} width="20" height="20" alt="" />
 	{label}
 </Button>

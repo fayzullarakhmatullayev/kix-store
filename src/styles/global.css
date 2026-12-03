@@ -812,6 +812,14 @@
     background-color: var(--color-auth-side);
   }
 
+  .auth-form__lede {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-text-body);
+  }
+  button.text-link {
+    cursor: pointer;
+  }
   .auth-switch {
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);

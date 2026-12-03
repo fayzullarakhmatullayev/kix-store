@@ -304,6 +304,9 @@
   margin-top: 1.5rem;
   text-align: center;
 }
+.auth-form__back {
+  justify-self: center;
+}
 @media (max-width: 767px) {
   .auth-form__row {
     grid-template-columns: 1fr;

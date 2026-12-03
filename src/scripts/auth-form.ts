@@ -1,19 +1,29 @@
 /**
- * Sign in / create account form controller (UI only, plan 03).
+ * Sign in / create account form controller (plans 03–04).
  *
+ * Validation (plan 03), unchanged:
  * - Rules come from `data-rule` on each control (space-separated):
  *   required · email · password-strength · match:<input id> · checked · max:<n>
  *   Messages can be overridden with `data-msg-<rule>`; `data-label` names the field in messages.
  * - Errors show on blur once a field is touched, and for every field on submit (focus moves to
  *   the first invalid one). Fixing a field clears its error as the shopper types.
- * - A valid submit (or the Google button) shows the loading state, then an honest alert from the
- *   form's `data-not-connected` text. Nothing is sent: no fetch, no navigation.
- *   Wiring to @wix/astro's /api/auth/* routes replaces `pretendSubmit` in a later plan.
+ *
+ * Wix Members (plan 04): a valid submit goes through the wix-headless-kit member store
+ * (src/wix/members/member-store.ts → @wix/astro's /api/auth/* routes). Never call the auth
+ * routes or the SDK directly from here.
+ * - SUCCESS: the store navigates through Wix and /api/auth/callback back to `returnTo`; keep loading.
+ * - EMAIL_VERIFICATION_REQUIRED: swap to the code step (form[data-verify-form]); verifyEmail(code).
+ * - OWNER_APPROVAL_REQUIRED: an info alert.
+ * - FAILURE: Wix's message in the error alert (with a way forward for known codes).
+ * Sign up stores first/last name in sessionStorage; /account saves them after the first sign-in
+ * (Wix's signup takes credentials only).
  */
+import { getMemberState, login, register, subscribeMember, verifyEmail } from '../wix/members/member-store';
+import type { LoginResult } from '../wix/members/auth';
 
 type Control = HTMLInputElement;
 
-const FAKE_DELAY_MS = 900;
+export const PENDING_NAME_KEY = 'kix.pendingName';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function messageFor(control: Control, rule: string, arg?: string): string {
@@ -69,29 +79,40 @@ function showError(control: Control, message: string) {
 	if (hint) hint.hidden = Boolean(message) || (control.value !== '' && !message);
 }
 
-function setLoading(button: HTMLButtonElement | null, loading: boolean) {
-	if (!button) return;
-	button.classList.toggle('is-loading', loading);
-	button.disabled = loading;
-	if (loading) button.setAttribute('aria-busy', 'true');
-	else button.removeAttribute('aria-busy');
+function setLoading(el: HTMLElement | null, loading: boolean) {
+	if (!el) return;
+	el.classList.toggle('is-loading', loading);
+	if (el instanceof HTMLButtonElement) el.disabled = loading;
+	if (loading) el.setAttribute('aria-busy', 'true');
+	else el.removeAttribute('aria-busy');
 }
 
-export function initAuthForm(form: HTMLFormElement) {
+/** Show the form's alert. `html` only ever comes from this file's own constants, never from Wix or the user. */
+function showAlert(form: HTMLFormElement, variant: 'error' | 'info', text: string, html?: string) {
+	const alert = form.querySelector<HTMLElement>('[data-alert]');
+	const body = alert?.querySelector<HTMLElement>('[data-alert-text]');
+	if (!alert || !body) return;
+	alert.classList.toggle('alert--error', variant === 'error');
+	alert.classList.toggle('alert--info', variant === 'info');
+	body.textContent = text;
+	if (html) body.insertAdjacentHTML('beforeend', ` ${html}`);
+	alert.hidden = false;
+}
+
+function hideAlert(form: HTMLFormElement) {
+	const alert = form.querySelector<HTMLElement>('[data-alert]');
+	if (alert) alert.hidden = true;
+}
+
+/** Validation wiring shared by the credentials form and the code form. Returns a submit-time validator. */
+function wireValidation(form: HTMLFormElement): () => boolean {
 	const controls = [...form.querySelectorAll<Control>('[data-rule]')];
 	const touched = new Set<Control>();
-	const alert = form.querySelector<HTMLElement>('[data-alert]');
-	const alertText = alert?.querySelector<HTMLElement>('[data-alert-text]');
-	const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-	const google = form.querySelector<HTMLButtonElement>('[data-google]');
-	let busy = false;
-
 	const check = (c: Control) => {
 		const message = validate(c, form);
 		showError(c, message);
 		return message === '';
 	};
-	// Controls that depend on this one (confirm password ← password).
 	const dependents = (c: Control) => controls.filter((d) => (d.dataset.rule ?? '').includes(`match:${c.id}`));
 
 	for (const c of controls) {
@@ -105,43 +126,122 @@ export function initAuthForm(form: HTMLFormElement) {
 			if (touched.has(c) || c.getAttribute('aria-invalid') === 'true') check(c);
 			for (const d of dependents(c)) if (touched.has(d)) check(d);
 		});
-	}
-
-	// Stand-in for the real request: loading, then an honest "not connected" alert.
-	const pretendSubmit = (button: HTMLButtonElement | null) => {
-		busy = true;
-		if (alert) alert.hidden = true;
-		setLoading(button, true);
-		window.setTimeout(() => {
-			setLoading(button, false);
-			busy = false;
-			if (alert && alertText) {
-				alertText.textContent = form.dataset.notConnected ?? 'This isn’t connected yet. Nothing was sent.';
-				alert.hidden = false;
-			}
-		}, FAKE_DELAY_MS);
-	};
-
-	form.addEventListener('submit', (e) => {
-		e.preventDefault();
-		if (busy) return;
-		controls.forEach((c) => touched.add(c));
-		const invalid = controls.filter((c) => !check(c));
-		if (invalid.length) {
-			if (alert) alert.hidden = true;
-			invalid[0].focus();
-			return;
-		}
-		pretendSubmit(submit);
-	});
-
-	google?.addEventListener('click', () => {
-		if (!busy) pretendSubmit(google);
-	});
-
-	// Hints start visible on empty fields.
-	controls.forEach((c) => {
 		const hint = document.getElementById(`${c.id}-hint`);
 		if (hint) hint.hidden = c.value !== '';
+	}
+
+	return () => {
+		controls.forEach((c) => touched.add(c));
+		const invalid = controls.filter((c) => !check(c));
+		if (invalid.length) invalid[0].focus();
+		return invalid.length === 0;
+	};
+}
+
+const value = (form: HTMLFormElement, name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? '';
+
+export function initAuthForm(form: HTMLFormElement) {
+	const mode = form.dataset.authMode === 'sign-up' ? 'sign-up' : 'sign-in';
+	const returnTo = form.dataset.returnTo || '/account';
+	const card = form.closest<HTMLElement>('[data-auth-card]') ?? form.parentElement!;
+	const verifyForm = card.querySelector<HTMLFormElement>('form[data-verify-form]');
+	const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+	const google = form.querySelector<HTMLElement>('[data-google]');
+	const validateForm = wireValidation(form);
+	let busy = false;
+
+	/** One place that turns a Wix result into UI. `target` is the form the result belongs to. */
+	const handle = (result: LoginResult, target: HTMLFormElement, button: HTMLElement | null) => {
+		if (result.state === 'SUCCESS') return; // navigating through Wix; keep the spinner
+		busy = false;
+		setLoading(button, false);
+		if (result.state === 'EMAIL_VERIFICATION_REQUIRED') return showVerify();
+		if (result.state === 'OWNER_APPROVAL_REQUIRED') {
+			return showAlert(target, 'info', 'Your account is waiting for approval. You can sign in once it’s approved.');
+		}
+		const code = result.errorCode;
+		if (code === 'resetPassword') {
+			return showAlert(target, 'error', result.error ?? 'You need to reset your password before signing in.', '<a class="text-link text-link--body" href="/forgot-password">Reset password</a>');
+		}
+		if (code === 'emailAlreadyExists') {
+			return showAlert(target, 'error', result.error ?? 'An account with this email already exists.', '<a class="text-link text-link--body" href="/sign-in">Sign in instead</a>');
+		}
+		showAlert(target, 'error', result.error ?? 'Something went wrong. Try again.');
+	};
+
+	const fail = (target: HTMLFormElement, button: HTMLElement | null) => {
+		busy = false;
+		setLoading(button, false);
+		showAlert(target, 'error', 'We couldn’t reach Kix right now. Check your connection and try again.');
+	};
+
+	function showVerify() {
+		if (!verifyForm) return showAlert(form, 'info', 'Check your email for a verification code.');
+		const email = value(form, 'email');
+		const slot = verifyForm.querySelector<HTMLElement>('[data-verify-email]');
+		if (slot) slot.textContent = email;
+		hideAlert(verifyForm);
+		form.hidden = true;
+		verifyForm.hidden = false;
+		verifyForm.querySelector<HTMLInputElement>('input')?.focus();
+	}
+
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (busy) return;
+		hideAlert(form);
+		if (!validateForm()) return;
+		busy = true;
+		setLoading(submit, true);
+		const email = value(form, 'email');
+		const password = (form.elements.namedItem('password') as HTMLInputElement).value;
+		try {
+			if (mode === 'sign-up') {
+				const firstName = value(form, 'firstName');
+				const lastName = value(form, 'lastName');
+				if (firstName || lastName) sessionStorage.setItem(PENDING_NAME_KEY, JSON.stringify({ firstName, lastName }));
+				handle(await register(email, password, undefined, { returnTo }), form, submit);
+			} else {
+				handle(await login(email, password, { returnTo }), form, submit);
+			}
+		} catch {
+			fail(form, submit);
+		}
+	});
+
+	// Google: a plain link to /api/auth/login?idp=google (the browser navigates); just show it's working.
+	google?.addEventListener('click', () => setLoading(google, true));
+	// Coming back with the browser's back button restores the page from cache: reset the spinner.
+	window.addEventListener('pageshow', () => setLoading(google, false));
+
+	if (verifyForm) {
+		const validateCode = wireValidation(verifyForm);
+		const verifyButton = verifyForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+		verifyForm.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (busy) return;
+			hideAlert(verifyForm);
+			if (!validateCode()) return;
+			busy = true;
+			setLoading(verifyButton, true);
+			try {
+				handle(await verifyEmail(value(verifyForm, 'code')), verifyForm, verifyButton);
+			} catch {
+				fail(verifyForm, verifyButton);
+			}
+		});
+		verifyForm.querySelector('[data-verify-back]')?.addEventListener('click', () => {
+			verifyForm.hidden = true;
+			form.hidden = false;
+			(form.elements.namedItem('email') as HTMLInputElement | null)?.focus();
+		});
+	}
+
+	// Already signed in? Say so instead of letting Wix answer ALREADY_LOGGED_IN.
+	subscribeMember(() => {
+		const { loading, loggedIn } = getMemberState();
+		if (!loading && loggedIn && !busy) {
+			showAlert(form, 'info', 'You’re already signed in.', '<a class="text-link text-link--body" href="/account">Go to your account</a>');
+		}
 	});
 }

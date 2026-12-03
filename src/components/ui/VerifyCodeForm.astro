@@ -1,0 +1,34 @@
+---
+/**
+ * Email-verification step for Wix Members (EMAIL_VERIFICATION_REQUIRED). Hidden until the auth
+ * form script (src/scripts/auth-form.ts) swaps it in; the code goes to verifyEmail(code).
+ */
+import Alert from './Alert.astro';
+import Button from './Button.astro';
+import Input from './Input.astro';
+
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<form class="auth-form" novalidate hidden data-verify-form>
+	<Alert hidden />
+	<p class="auth-form__lede">We sent a verification code to <strong data-verify-email></strong>. Enter it to finish.</p>
+	<Input
+		id={`${id}-code`}
+		name="code"
+		label="Verification code"
+		showLabel
+		placeholder="Enter the code"
+		autocomplete="one-time-code"
+		inputmode="numeric"
+		data-rule="required"
+		data-label="verification code"
+		data-msg-required="Enter the code from the email."
+	/>
+	<Button type="submit" block loading={false} class="auth-form__submit">Verify</Button>
+	<button type="button" class="text-link text-link--small auth-form__back" data-verify-back>Use a different email</button>
+</form>

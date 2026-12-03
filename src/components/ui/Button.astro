@@ -50,8 +50,10 @@ const hasIconSlot = Astro.slots.has('icon');
 	href ? (
 		<a href={isDisabled ? undefined : href} class:list={classes} aria-disabled={isDisabled ? 'true' : undefined} {...(rest as HTMLAttributes<'a'>)}>
 			{icon && <Icon name={icon} />}
+			{hasIconSlot && <span class="btn__icon"><slot name="icon" /></span>}
 			<span class="btn__label"><slot /></span>
 			{chevron && <Icon name="chevron-right" class="btn__chevron" />}
+			{loading !== undefined && <Icon name="loader" class="btn__spinner" />}
 		</a>
 	) : (
 		<button type={type} class:list={classes} disabled={isDisabled} aria-busy={loading ? 'true' : undefined} {...rest}>

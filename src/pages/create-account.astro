@@ -10,7 +10,13 @@ import GoogleButton from '../components/ui/GoogleButton.astro';
 import Input from '../components/ui/Input.astro';
 import SiteHeader from '../components/ui/SiteHeader.astro';
 import TextLink from '../components/ui/TextLink.astro';
+import VerifyCodeForm from '../components/ui/VerifyCodeForm.astro';
+import { googleSignInHref, safeReturnTo } from '../data/auth';
 import { navLinks } from '../data/navigation';
+
+const returnTo = safeReturnTo(Astro.url);
+// A POST here only happens without JavaScript: the fields are ignored, the page asks for JS.
+const noScriptPost = Astro.request.method === 'POST';
 ---
 
 <Layout title="Create account · Kix" surface="white" noindex>
@@ -26,10 +32,12 @@ import { navLinks } from '../data/navigation';
 			]}
 		>
 			<AuthCard title="Create account" id="create-account-title">
-				<!-- UI only (plan 03): nothing is sent. Wix signup takes email + password; names are saved
-				     afterwards with updateMember (AGENTS.md › Accounts). -->
-				<form class="auth-form" novalidate data-auth-form data-not-connected="Account creation isn't connected yet. Nothing was sent.">
-					<Alert hidden />
+				<!-- Wix Members (plan 04): auth-form.ts → the kit's member store → /api/auth/signup. Wix signup
+				     takes email + password; names are saved on /account after the first sign-in. -->
+				<form class="auth-form" method="post" action="/create-account" novalidate data-auth-form data-auth-mode="sign-up" data-return-to={returnTo}>
+					<!-- Without JS the form posts back to this page, which ignores the fields (never a GET with the
+					     password in the URL). @wix/astro 2.75.5 rejects form posts that carry failureUrl (400). -->
+					<Alert variant="info" hidden={!noScriptPost}>To create an account, turn on JavaScript and try again.</Alert>
 					<div class="auth-form__row">
 						<Input
 							id="ca-first-name"
@@ -92,8 +100,9 @@ import { navLinks } from '../data/navigation';
 					</Checkbox>
 					<Button type="submit" block loading={false} class="auth-form__submit">Create account</Button>
 					<Divider label="or" />
-					<GoogleButton data-google />
+					<GoogleButton data-google href={googleSignInHref(returnTo)} />
 				</form>
+				<VerifyCodeForm id="ca" />
 			</AuthCard>
 			<p class="auth-switch">Already a member? <TextLink href="/sign-in" tone="ink">Sign in</TextLink></p>
 		</AuthLayout>
