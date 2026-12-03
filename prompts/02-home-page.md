@@ -110,7 +110,7 @@ A shopper landing on `/` sees the Kix storefront home: header, a new-release her
 - [x] 1. Data: copy the `Category` and `Breadcrumb` types, convert the images to WebP in `public/mock/`, extend `mock.ts`, and write `home.ts` with `getHomeData()`. (check: `npm run check`; a script prints counts 3/5/3/2/4)
 - [x] 2. Tokens and primitive changes: `SiteHeader` bar, `IconButton` round, `ProductCard` layout and ratio, icons, `Layout` surface. (check: `/design-system` is unchanged at 1440, by screenshot)
 - [x] 3. New primitives: `SectionHeader`, `CategoryTile`, `FeatureTile`, `SiteFooter`. (check: `npm run check`)
-- [ ] 4. `PromoCarousel` and `PromoSlide` with the scroll-snap track, arrows, dots and labels. (check: arrows and dots move the slides and update `aria-current`; keyboard works; no autoplay)
+- [x] 4. `PromoCarousel` and `PromoSlide` with the scroll-snap track, arrows, dots and labels. (check: arrows and dots move the slides and update `aria-current`; keyboard works; no autoplay)
 - [ ] 5. Compose `index.astro` and the home grids in `site.css`; remove the starter files. (check: `npm run check`, `npm run build`)
 - [ ] 6. Compare at 1440 and 390 against the design, list the differences, fix, repeat. (check: screenshots, 0 horizontal overflow, clean console apart from the known Wix dev noise)
 - [ ] 7. Release: `npm run release -- --version-type minor --comment "Home page (plan 02)"`, then open the live URL and screenshot it. (check: live page returns 200 and shows the hero)

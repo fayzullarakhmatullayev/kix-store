@@ -1,0 +1,82 @@
+---
+/**
+ * Promo carousel (home hero, collection banner). Scroll-snap track, so phones swipe natively;
+ * arrows and dots scroll it. Never auto-advances. Off-screen slides are inert.
+ */
+import IconButton from './IconButton.astro';
+import PromoSlide, { type PromoSlideContent } from './PromoSlide.astro';
+
+interface Props {
+	slides: PromoSlideContent[];
+	/** Accessible name ("New releases"). */
+	label: string;
+	/** 'hero' 480px tall, dots left and arrows right; 'banner' 352px, dots right. */
+	size?: 'hero' | 'banner';
+	/** Load the first slide's image eagerly (above the fold). */
+	eager?: boolean;
+	class?: string;
+}
+
+const { slides, label, size = 'hero', eager = false, class: className } = Astro.props;
+const multiple = slides.length > 1;
+const showArrows = multiple && size === 'hero';
+---
+
+<section class:list={['promo', `promo--${size}`, className]} aria-roledescription="carousel" aria-label={label} data-carousel>
+	<div class="promo__track" data-track>
+		{slides.map((slide, i) => <PromoSlide slide={slide} index={i} total={slides.length} eager={eager && i === 0} />)}
+	</div>
+	{
+		multiple && (
+			<div class="promo__controls">
+				<div class="promo__dots">
+					{slides.map((slide, i) => (
+						<button type="button" class="promo__dot" aria-label={`Show slide ${i + 1} of ${slides.length}`} aria-controls={slide.id} aria-current={i === 0 ? 'true' : undefined} data-dot={i} />
+					))}
+				</div>
+				{showArrows && (
+					<div class="promo__arrows">
+						<IconButton icon="arrow-left" label="Previous slide" variant="round" data-prev />
+						<IconButton icon="arrow-right" label="Next slide" variant="round" data-next />
+					</div>
+				)}
+			</div>
+		)
+	}
+</section>
+
+<script>
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+		const track = root.querySelector<HTMLElement>('[data-track]')!;
+		const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+		const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+		let current = 0;
+
+		const setCurrent = (i: number) => {
+			current = i;
+			dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+			slides.forEach((s, j) => (s.inert = j !== i));
+		};
+		const go = (i: number) => {
+			const n = (i + slides.length) % slides.length;
+			track.scrollTo({ left: slides[n].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+			setCurrent(n);
+		};
+
+		setCurrent(0);
+		dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+		root.querySelector('[data-prev]')?.addEventListener('click', () => go(current - 1));
+		root.querySelector('[data-next]')?.addEventListener('click', () => go(current + 1));
+
+		// Swipes and scrolls: the slide most in view becomes current.
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) if (e.isIntersecting) setCurrent(slides.indexOf(e.target as HTMLElement));
+			},
+			{ root: track, threshold: 0.6 },
+		);
+		slides.forEach((s) => io.observe(s));
+	});
+</script>

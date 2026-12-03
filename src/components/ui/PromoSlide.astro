@@ -1,0 +1,44 @@
+---
+import Button from './Button.astro';
+
+export interface PromoSlideContent {
+	id: string;
+	eyebrow: string;
+	title: string;
+	text: string;
+	cta: { label: string; href: string };
+	imageUrl: string;
+	imageAlt: string;
+}
+
+interface Props {
+	slide: PromoSlideContent;
+	index: number;
+	total: number;
+	/** The first hero slide is the page's largest image: load it first. */
+	eager?: boolean;
+}
+
+const { slide, index, total, eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<div class="promo-slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${total}`} id={slide.id} data-slide>
+	<img class="promo-slide__backdrop" src={slide.imageUrl} alt="" aria-hidden="true" width="1024" height="1024" loading={loading} decoding="async" />
+	<div class="promo-slide__copy">
+		<p class="promo-slide__eyebrow">{slide.eyebrow}</p>
+		<h2 class="promo-slide__title">{slide.title}</h2>
+		<p class="promo-slide__text">{slide.text}</p>
+		<Button href={slide.cta.href} class="promo-slide__cta">{slide.cta.label}</Button>
+	</div>
+	<img
+		class="promo-slide__photo"
+		src={slide.imageUrl}
+		alt={slide.imageAlt}
+		width="1024"
+		height="1024"
+		loading={loading}
+		fetchpriority={eager ? 'high' : undefined}
+		decoding="async"
+	/>
+</div>
