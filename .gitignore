@@ -26,3 +26,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+kix-assets
+
+# seed inputs (AGENTS.md): catalog export, source photos
+.seed/

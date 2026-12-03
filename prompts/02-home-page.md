@@ -4,7 +4,7 @@ Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
-**Request:** "Build the complete home page from the attached design, the whole landing page from the header and hero down to the footer, using only our design system components. Use placeholder data shaped like the store data types the wix headless kit skill ships so we can swap in real Wix data later. Match the design at desktop and phone width, then release it." (attached: `kix-assets/prompt-assets/wix-home.png`, 774×2032)
+**Request:** "Build the complete home page from the attached design, the whole landing page from the header and hero down to the footer, using only our design system components. Use placeholder data shaped like the store data types the wix headless kit skill ships so we can swap in real Wix data later. Match the design at desktop and phone width, then release it." (attached: copied to `prompts/designs/home.png`, 774×2032)
 
 ## Goal
 
@@ -42,14 +42,14 @@ A shopper landing on `/` sees the Kix storefront home: header, a new-release her
 - **Categories (5):** Lifestyle, Running, Basketball, Skate, Training (the catalog's sport subcategories, design order), with the catalog's category images.
 - **Page background is white** (`--color-card`), matching the design. `Layout` gets a `surface="white"` prop that sets a body class. The off-white stays the default elsewhere.
 - **Header:** `SiteHeader` gets `variant="bar"`: white, no border or radius, 72px tall, nav centered. Links: Men → `/category/men`, Women → `/category/women`, Kids → `/category/kids`, Customize → `/customize`, Membership → `/membership`; bag → `/cart`, account → `/account`. No link is active on home.
-- **Images:** from the recorded source, `kix-assets/kix-catalog`, converted to WebP in `public/mock/`: products 800px, hero and banner photos 1024px, categories 600px. The hero's first slide image loads eagerly with `fetchpriority="high"`, and everything else lazily.
+- **Images:** from the recorded source, `.seed/kix-catalog`, converted to WebP in `public/mock/`: products 800px, hero and banner photos 1024px, categories 600px. The hero's first slide image loads eagerly with `fetchpriority="high"`, and everything else lazily.
 - **Starter files removed:** `src/components/Hero.astro`, `src/components/Welcome.astro` and `src/assets/{astro,background,wix}.svg` (Wix template code, no data).
 - **New primitives are not added to `/design-system`** in this plan (follow-up).
 
 ## Context
 
-- Design: `kix-assets/prompt-assets/wix-home.png`. Measurements are in design px; at 1440 a vertical value is ×1.17 and a horizontal value is ×1.86. All values are estimates from the image.
-- Read: AGENTS.md; plan 01 Result; `src/components/ui/*`; `src/data/*`; the kit's `storefront/app/wix/storefront/types.ts` (`Category`, `Breadcrumb`) and `catalog.ts` (`fetchCategories`, `fetchCategoryBySlug`, `fetchProductsByCategory`); `kix-assets/kix-catalog/catalog.json` and each `product.json`; the Wix CLI `release` docs (`node_modules/@wix/cli/agents/instructions.md`). `wix whoami` shows you're logged in. The site has Stores Catalog V3 with template demo products.
+- Design: `prompts/designs/home.png`. Measurements are in design px; at 1440 a vertical value is ×1.17 and a horizontal value is ×1.86. All values are estimates from the image.
+- Read: AGENTS.md; plan 01 Result; `src/components/ui/*`; `src/data/*`; the kit's `storefront/app/wix/storefront/types.ts` (`Category`, `Breadcrumb`) and `catalog.ts` (`fetchCategories`, `fetchCategoryBySlug`, `fetchProductsByCategory`); `.seed/kix-catalog/catalog.json` and each `product.json`; the Wix CLI `release` docs (`node_modules/@wix/cli/agents/instructions.md`). `wix whoami` shows you're logged in. The site has Stores Catalog V3 with template demo products.
 - Skills: `wix-headless-kit` and `wix-headless-templates` (DTO shapes, data layer), read only.
 - Builds on plan 01 (design system).
 

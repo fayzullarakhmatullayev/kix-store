@@ -4,7 +4,7 @@ Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
-**Request:** "Buid the design system exactly as shown in the attached image." (attached: the design system sheet, same file as `kix-assets/prompt-assets/wix-design-system.png`, 1536×1024)
+**Request:** "Buid the design system exactly as shown in the attached image." (attached: the design system sheet, copied to `prompts/designs/design-system.png`, 1536×1024)
 
 ## Goal
 
@@ -23,7 +23,7 @@ Every later page (home, explore, product, cart, sign in, create account) can be 
 - **Lucide icons** (`@lucide/astro` for Astro, `lucide-react` for islands, both 1.87.x), approved by the user. 24px, stroke 1.75 (the sheet's icons are thinner than Lucide's default of 2).
 - **Archivo variable, self-hosted** (`@fontsource-variable/archivo`, `wdth.css` for the width axis 62–125), approved by the user. It replaces Helvetica Now, which needs a paid license. Headlines, labels, buttons, nav and prices use `font-stretch: 75%` (condensed; measured against the sheet's "Add to Cart" and panel titles) and body copy uses 100%. Google Fonts is not used.
 - **Rating** primitive is built, approved by the user. On `/design-system` it shows only in a demo labeled "Sample". `ProductCard` renders stars only when it gets a `rating` prop, and no data source provides one yet.
-- **Images:** the demo uses photos from the folder you provided, `kix-assets/kix-catalog/products/<slug>/photos/<color>.png`, matched by file name. Four card photos and one thumbnail photo are copied to `public/mock/products/`. They ship with the site until products are in Wix, and then we ask whether to delete them. AGENTS.md gets the line "Images: kix-assets/kix-catalog folder".
+- **Images:** the demo uses photos from the folder you provided, `.seed/kix-catalog/products/<slug>/photos/<color>.png` (copied from your `kix-assets` folder), matched by file name. Four card photos and one thumbnail photo are copied to `public/mock/products/`. They ship with the site until products are in Wix, and then we ask whether to delete them. AGENTS.md records the image source.
 - **Demo cards use Kix products, not the sheet's products:** Court 1 Retro (Team Red / White, $229, rating sample), Summit High (Forest / Gum, $139), Sandlot Suede (Wheat, "NEW" ribbon, $119), Nightshift High (Black / Crimson, shown with a sample compare-at price for the discount badge). Sale and NEW states on the demo page are mock data marked as samples, never shown on live pages.
 - **Discount badge** ("16% OFF") is computed from `price` and `compareAtPrice`, so it is never invented.
 - **Thumbnails:** the catalog has one photo per colorway, with no Front/Back/Top/Bottom views. The demo strip shows Side (real photo), then Front/Back/Top/Bottom as marked placeholders, then 3D View (the photo with a 3D icon chip). `ThumbnailStrip` takes any list, so real views slot in later.
@@ -39,7 +39,7 @@ Every later page (home, explore, product, cart, sign in, create account) can be 
 
 - Design: the sheet in the request. Canvas 1536px wide; built at 1440 → **scale 0.9375**. Pixel sizes below are sheet px × 0.9375, rounded to a 2/4px grid, and are **estimates from the image**. Hex values come from Pillow pixel sampling and are exact for fills, approximate for anti-aliased text.
 - Installed: astro 5.18.2, @astrojs/react 4.4.2, react 18.3.1, @wix/astro 2.75.5, vite 6 (Tailwind's vite plugin supports ^5–^8). Node 26.13.1 (Wix CLI requirement met).
-- Read: AGENTS.md; `prompts/TEMPLATE.md`; `astro.config.mjs`; `src/layouts/Layout.astro`; kit `storefront/project/src/styles/global.css`, `package.json` and `astro.config.mjs` (Tailwind wiring); kit `storefront/app/wix/storefront/types.ts` (`ProductSummary`); `kix-assets/kix-catalog/README.md` and `product.json`.
+- Read: AGENTS.md; `prompts/TEMPLATE.md`; `astro.config.mjs`; `src/layouts/Layout.astro`; kit `storefront/project/src/styles/global.css`, `package.json` and `astro.config.mjs` (Tailwind wiring); kit `storefront/app/wix/storefront/types.ts` (`ProductSummary`); `.seed/kix-catalog/README.md` and `product.json`.
 - Skills: `wix-headless-templates` (storefront design and theme contract, read only). Docs to read during build: Tailwind v4 install for Astro, Astro 5 styling, Lucide Astro.
 - No earlier plans.
 

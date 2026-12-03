@@ -2,7 +2,7 @@
 
 /* ─── Kix design system ──────────────────────────────────────────────────────────────────
    The only place colors, fonts, radii, sizes and motion values live (AGENTS.md).
-   Source: the design system sheet (kix-assets/prompt-assets/wix-design-system.png), plan 01.
+   Source: the design system sheet (prompts/designs/design-system.png), plan 01.
    Labeled sheet values are exact; values marked "est." were measured from the 1536px image
    at a 0.9375 scale to the 1440px layout, or pixel-sampled.
    Tailwind's default palette, type scale, radii and fonts are cleared so only these exist. */

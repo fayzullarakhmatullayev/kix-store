@@ -1,6 +1,6 @@
 /**
  * Mock storefront data, shaped exactly like the kit's DTOs (storefront-types.ts) so wiring a
- * page to Wix is a swap. Names, prices, slugs and swatches come from kix-assets/kix-catalog.
+ * page to Wix is a swap. Names, prices, slugs and swatches come from the Kix catalog export (.seed/kix-catalog).
  * Values marked SAMPLE are not real (no ribbon, sale or review data exists yet) and may only
  * be shown on /design-system to demonstrate a state.
  */
@@ -79,7 +79,7 @@ export const sampleRatings: Record<string, number> = {
 const catalogProduct = (slug: string, name: string, price: string, photo: string, swatches: string[]) =>
 	product({ id: `mock-${slug}`, slug, name, price, imageUrl: `/mock/products/${slug}/${photo}.webp`, swatches });
 
-/** Real Kix catalog products (kix-assets/kix-catalog), keyed by slug. */
+/** Real Kix catalog products (.seed/kix-catalog), keyed by slug. */
 export const mockProductsBySlug: Record<string, ProductSummary> = Object.fromEntries(
 	[
 		catalogProduct('kix-court-1-retro', 'Kix Court 1 Retro', '$229', 'team-red-white', ['#B3202A', '#1F1F1F']),
