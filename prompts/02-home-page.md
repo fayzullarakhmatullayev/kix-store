@@ -1,6 +1,6 @@
 # 02 · Home page
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -113,7 +113,7 @@ A shopper landing on `/` sees the Kix storefront home: header, a new-release her
 - [x] 4. `PromoCarousel` and `PromoSlide` with the scroll-snap track, arrows, dots and labels. (check: arrows and dots move the slides and update `aria-current`; keyboard works; no autoplay)
 - [x] 5. Compose `index.astro` and the home grids in `site.css`; remove the starter files. (check: `npm run check`, `npm run build`)
 - [x] 6. Compare at 1440 and 390 against the design, list the differences, fix, repeat. (check: screenshots, 0 horizontal overflow, clean console apart from the known Wix dev noise)
-- [ ] 7. Release: `npm run release -- --version-type minor --comment "Home page (plan 02)"`, then open the live URL and screenshot it. (check: live page returns 200 and shows the hero)
+- [x] 7. Release: `npm run release -- --version-type minor --comment "Home page (plan 02)"`, then open the live URL and screenshot it. (check: live page returns 200 and shows the hero)
 
 ## Files
 
@@ -148,4 +148,31 @@ A shopper landing on `/` sees the Kix storefront home: header, a new-release her
 
 ## Result
 
-Filled at close-out.
+Shipped and released (minor version, "Home page (plan 02)") to https://headless-wcvksftfojm-fayzullarakhmatull-1412.wix-site-host.com. The live page returns 200 and matches the local build at 1440 and 390.
+
+- `getHomeData()` (`src/data/home.ts`) returns kit-shaped `Category` and `ProductSummary` DTOs from the catalog mock (3 hero slides, 5 categories, 3 new arrivals, 2 banner slides, 4 popular). Its doc comment has the swap to the kit's `fetchCategories` / `fetchCategoryBySlug` / `fetchProductsByCategory`.
+- New primitives: `SectionHeader`, `CategoryTile`, `FeatureTile`, `SiteFooter`, `PromoCarousel` and `PromoSlide`. New variants: `SiteHeader` bar, `IconButton` round, `ProductCard` inline/wide/square, `Layout` white surface. 11 new tokens. `/design-system` stays pixel-identical.
+- Starter files removed (`Hero`, `Welcome`, three SVGs).
+
+How it differed from the plan:
+- 7 mock products, not 9: the page uses exactly 7.
+- Slide backdrop: blurring the whole photo smeared the shoe's colors (red and black blobs). It now enlarges only the photo's left-edge middle (plain studio background) 8× before blurring. The photo is zoomed 1.3× with left and right edge fades, so it blends with no visible edge.
+- `.promo-slide` needs `grid-template-rows: 100%`. Without it, the auto row grew past the fixed 480px height, which cropped the shoe and pushed the copy under the dots. Phones reset it to `auto auto`.
+- Headline measure is 12ch with `text-wrap: balance` (10ch wrapped "Built for what's next" to 3 lines).
+
+Remaining differences from the design (on purpose):
+- No star ratings: there's no review source.
+- 3 hero dots and 2 banner dots instead of 4: one per real slide.
+- No newsletter or social icons (your decision).
+- Slide colors come from Kix photography, not the design's pale tones.
+- Kix wordmark placeholder, Kix product names and copy.
+
+Values estimated from the image: every gap, the hero and banner heights, the new token colors, and the tile ratios.
+
+Lessons:
+- When a design's components are drawn smaller than its canvas implies, measure the scale from known components (button height, nav size), not from the canvas width.
+- To match a photo's studio background, blur an enlarged edge crop of the photo, never the whole photo.
+- A grid with a fixed height and auto rows can overflow; set `grid-template-rows`.
+- The live site logs the same Wix app-ID 404 as dev; it comes from the `@wix/astro` integration.
+
+One-pass prompt: "Build plan 02's home page; components at design-system sizes, widths fill 1440; slide backdrops from an enlarged blurred edge crop; fixed slide row height."
