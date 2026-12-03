@@ -1,0 +1,16 @@
+---
+/** White surface card (account sections and other page panels); optional h2 title. */
+interface Props {
+	title?: string;
+	id?: string;
+	class?: string;
+	[key: `data-${string}`]: string | boolean | undefined;
+}
+
+const { title, id, class: className, ...rest } = Astro.props;
+---
+
+<section class:list={['card', className]} aria-labelledby={title ? id : undefined} {...rest}>
+	{title && <h2 id={id} class="card__title">{title}</h2>}
+	<slot />
+</section>

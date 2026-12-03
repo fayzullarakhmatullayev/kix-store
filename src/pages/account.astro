@@ -1,9 +1,76 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import AccountPage from "../components/members/AccountPage";
+/**
+ * Account (plan 04). Replaces the kit's shell with our UI system. The member state is browser
+ * state (the kit's member store): the server renders the loading skeleton for everyone, and
+ * src/scripts/account-page.ts shows the visitor prompt or the member's profile.
+ */
+import Layout from '../layouts/Layout.astro';
+import Alert from '../components/ui/Alert.astro';
+import Avatar from '../components/ui/Avatar.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Input from '../components/ui/Input.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import Skeleton from '../components/ui/Skeleton.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { navLinks } from '../data/navigation';
 ---
 
-<SiteLayout>
-  <h1 class="mb-8 text-2xl font-semibold tracking-tight">My account</h1>
-  <AccountPage client:only="react" />
-</SiteLayout>
+<Layout title="Account · Kix" surface="white" noindex>
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="account-page" data-account-page>
+		<h1 class="account-page__title">Account</h1>
+
+		<div data-account-state="loading">
+			<Card><Skeleton lines={3} label="Loading your account" /></Card>
+		</div>
+
+		<div data-account-state="visitor" hidden>
+			<Card title="Sign in to see your account" id="account-visitor-title">
+				<p class="card__text">Your profile and details live here once you’re signed in.</p>
+				<div class="account-page__actions">
+					<Button href="/sign-in?returnTo=%2Faccount">Sign in</Button>
+					<TextLink href="/create-account" tone="ink">Create account</TextLink>
+				</div>
+			</Card>
+		</div>
+
+		<div class="account-page__stack" data-account-state="member" hidden>
+			<Card>
+				<div class="account-profile">
+					<Avatar size="lg" />
+					<div>
+						<p class="account-profile__name" data-member-name></p>
+						<p class="account-profile__meta" data-member-email></p>
+						<p class="account-profile__meta" data-member-since></p>
+					</div>
+				</div>
+			</Card>
+
+			<Card title="Your name" id="account-name-title">
+				<form class="auth-form" method="post" action="/account" novalidate data-name-form>
+					<Alert hidden />
+					<div class="auth-form__row">
+						<Input id="ac-first-name" name="firstName" label="First name" showLabel autocomplete="given-name" data-rule="required max:50" data-label="first name" />
+						<Input id="ac-last-name" name="lastName" label="Last name" showLabel autocomplete="family-name" data-rule="required max:50" data-label="last name" />
+					</div>
+					<Button type="submit" loading={false} class="account-page__save">Save</Button>
+				</form>
+			</Card>
+
+			<Button variant="secondary" loading={false} class="account-page__signout" data-signout>Sign out</Button>
+		</div>
+
+		<div class="account-page__stack" data-account-state="noprofile" hidden>
+			<Card>
+				<Alert variant="info">You’re signed in. Profile details unavailable.</Alert>
+			</Card>
+			<Button variant="secondary" loading={false} class="account-page__signout" data-signout>Sign out</Button>
+		</div>
+	</main>
+</Layout>
+
+<script>
+	import { initAccountPage } from '../scripts/account-page';
+	document.querySelectorAll<HTMLElement>('[data-account-page]').forEach(initAccountPage);
+</script>

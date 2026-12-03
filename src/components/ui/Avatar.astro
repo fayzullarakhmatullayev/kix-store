@@ -1,0 +1,19 @@
+---
+/**
+ * Member avatar: photo when there is one, else the first letter of the name. Scripts can fill it
+ * later through [data-avatar-img] / [data-avatar-initial].
+ */
+interface Props {
+	name?: string;
+	photoUrl?: string;
+	size?: 'sm' | 'lg';
+	class?: string;
+}
+
+const { name = '', photoUrl = '', size = 'sm', class: className } = Astro.props;
+---
+
+<span class:list={['avatar', `avatar--${size}`, className]} aria-hidden="true">
+	<img class="avatar__img" src={photoUrl || undefined} alt="" hidden={!photoUrl} data-avatar-img />
+	<span class="avatar__initial" hidden={Boolean(photoUrl)} data-avatar-initial>{name.charAt(0).toUpperCase()}</span>
+</span>

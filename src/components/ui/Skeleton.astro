@@ -1,0 +1,14 @@
+---
+/** Loading placeholder bars; `lines` sets how many, the last one shorter. */
+interface Props {
+	lines?: number;
+	label?: string;
+	class?: string;
+}
+
+const { lines = 3, label = 'Loading', class: className } = Astro.props;
+---
+
+<div class:list={['skeleton', className]} role="status" aria-label={label}>
+	{Array.from({ length: lines }, (_, i) => <span class:list={['skeleton__line', i === lines - 1 && 'skeleton__line--short']} />)}
+</div>

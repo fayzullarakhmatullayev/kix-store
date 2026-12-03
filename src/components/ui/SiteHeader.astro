@@ -1,4 +1,5 @@
 ---
+import AccountMenu from './AccountMenu.astro';
 import Icon from './Icon.astro';
 import IconButton from './IconButton.astro';
 import Wordmark from './Wordmark.astro';
@@ -39,7 +40,7 @@ const menuId = `nav-${Math.random().toString(36).slice(2, 9)}`;
 	</nav>
 	<div class="site-header__actions">
 		<a href={cartHref} class="site-header__action" aria-label="Bag"><Icon name="bag" /></a>
-		<a href={accountHref} class="site-header__action" aria-label="Account"><Icon name="user" /></a>
+		<AccountMenu signInHref={accountHref} />
 		<button type="button" class="site-header__action site-header__menu" aria-label="Menu" aria-haspopup="dialog" aria-controls={menuId} data-menu-open>
 			<Icon name="menu" />
 		</button>

@@ -95,7 +95,7 @@ browser (our Astro pages + vanilla scripts)
 - [x] 3. Reconcile kit files: `/login` redirects to `/sign-in?returnTo=`; replace the kit's `/account`. (check: `npm run check`, `npm run build`; `/design-system` and `/` pixel-identical)
 - [x] 4. Real sign in and create account: wire the store, add the verification step, the Google link and `returnTo`. (check, on localhost: wrong credentials → FAILURE message; signup → the CAPTCHA message while reCAPTCHA is on; Google link → 302 to Wix; no console errors)
 - [x] 5. Forgot password: page and `recovery.ts`, with the endpoint as fallback only if needed. (check: a reset request for a throwaway address → 200 or a documented error; confirmation text shown)
-- [ ] 6. `AccountMenu`, `/account`, `/api/account/name`. (check: visitor states at 1440 and 390; the endpoint answers 401 to a visitor and 400 to bad input)
+- [x] 6. `AccountMenu`, `/account`, `/api/account/name`. (check: visitor states at 1440 and 390; the endpoint answers 401 to a visitor and 400 to bad input)
 - [ ] 7. Screenshots at 1440/390, `npm run check`, `npm run build`, then release and check the live URL. (check: live `/sign-in`, `/account` and the header menu return 200 and render)
 
 ## Files
