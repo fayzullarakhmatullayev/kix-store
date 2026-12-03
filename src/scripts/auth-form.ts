@@ -79,7 +79,7 @@ function showError(control: Control, message: string) {
 	if (hint) hint.hidden = Boolean(message) || (control.value !== '' && !message);
 }
 
-function setLoading(el: HTMLElement | null, loading: boolean) {
+export function setLoading(el: HTMLElement | null, loading: boolean) {
 	if (!el) return;
 	el.classList.toggle('is-loading', loading);
 	if (el instanceof HTMLButtonElement) el.disabled = loading;
@@ -88,7 +88,7 @@ function setLoading(el: HTMLElement | null, loading: boolean) {
 }
 
 /** Show the form's alert. `html` only ever comes from this file's own constants, never from Wix or the user. */
-function showAlert(form: HTMLFormElement, variant: 'error' | 'info', text: string, html?: string) {
+export function showAlert(form: HTMLFormElement, variant: 'error' | 'info', text: string, html?: string) {
 	const alert = form.querySelector<HTMLElement>('[data-alert]');
 	const body = alert?.querySelector<HTMLElement>('[data-alert-text]');
 	if (!alert || !body) return;
@@ -99,13 +99,13 @@ function showAlert(form: HTMLFormElement, variant: 'error' | 'info', text: strin
 	alert.hidden = false;
 }
 
-function hideAlert(form: HTMLFormElement) {
+export function hideAlert(form: HTMLFormElement) {
 	const alert = form.querySelector<HTMLElement>('[data-alert]');
 	if (alert) alert.hidden = true;
 }
 
 /** Validation wiring shared by the credentials form and the code form. Returns a submit-time validator. */
-function wireValidation(form: HTMLFormElement): () => boolean {
+export function wireValidation(form: HTMLFormElement): () => boolean {
 	const controls = [...form.querySelectorAll<Control>('[data-rule]')];
 	const touched = new Set<Control>();
 	const check = (c: Control) => {
