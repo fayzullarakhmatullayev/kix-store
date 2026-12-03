@@ -1,11 +1,10 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import LoginForm from "../components/members/LoginForm";
+/**
+ * The kit's login route, kept so its links (RequireAuth → /login?returnTo=) still work.
+ * Kix's sign-in page is /sign-in (plan 03/04): redirect there, passing returnTo through only
+ * when it's a same-site path (no open redirect).
+ */
+const returnTo = Astro.url.searchParams.get('returnTo');
+const safe = returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : null;
+return Astro.redirect(safe ? `/sign-in?returnTo=${encodeURIComponent(safe)}` : '/sign-in', 302);
 ---
-
-<SiteLayout>
-  <section class="mx-auto max-w-md">
-    <h1 class="mb-6 text-2xl font-semibold">Welcome</h1>
-    <LoginForm client:only="react" />
-  </section>
-</SiteLayout>

@@ -92,7 +92,7 @@ browser (our Astro pages + vanilla scripts)
 
 - [x] 1. `deploy.mjs members --stack astro`, add `@wix/identity`, run one `install.mjs`. (check: list of written files; `package.json` diff shows only the 2 deps; `npm run check`)
 - [x] 2. Install the Members Area app: `seed-members.mjs`. (check: its result JSON)
-- [ ] 3. Reconcile kit files: `/login` redirects to `/sign-in?returnTo=`; replace the kit's `/account`. (check: `npm run check`, `npm run build`; `/design-system` and `/` pixel-identical)
+- [x] 3. Reconcile kit files: `/login` redirects to `/sign-in?returnTo=`; replace the kit's `/account`. (check: `npm run check`, `npm run build`; `/design-system` and `/` pixel-identical)
 - [ ] 4. Real sign in and create account: wire the store, add the verification step, the Google link and `returnTo`. (check, on localhost: wrong credentials → FAILURE message; signup → the CAPTCHA message while reCAPTCHA is on; Google link → 302 to Wix; no console errors)
 - [ ] 5. Forgot password: page and `recovery.ts`, with the endpoint as fallback only if needed. (check: a reset request for a throwaway address → 200 or a documented error; confirmation text shown)
 - [ ] 6. `AccountMenu`, `/account`, `/api/account/name`. (check: visitor states at 1440 and 390; the endpoint answers 401 to a visitor and 400 to bad input)
