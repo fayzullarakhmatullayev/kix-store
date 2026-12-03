@@ -1,6 +1,6 @@
 # 04 · Wix Members: real sign in, create account, verification, forgot password, account
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -96,7 +96,7 @@ browser (our Astro pages + vanilla scripts)
 - [x] 4. Real sign in and create account: wire the store, add the verification step, the Google link and `returnTo`. (check, on localhost: wrong credentials → FAILURE message; signup → the CAPTCHA message while reCAPTCHA is on; Google link → 302 to Wix; no console errors)
 - [x] 5. Forgot password: page and `recovery.ts`, with the endpoint as fallback only if needed. (check: a reset request for a throwaway address → 200 or a documented error; confirmation text shown)
 - [x] 6. `AccountMenu`, `/account`, `/api/account/name`. (check: visitor states at 1440 and 390; the endpoint answers 401 to a visitor and 400 to bad input)
-- [ ] 7. Screenshots at 1440/390, `npm run check`, `npm run build`, then release and check the live URL. (check: live `/sign-in`, `/account` and the header menu return 200 and render)
+- [x] 7. Screenshots at 1440/390, `npm run check`, `npm run build`, then release and check the live URL. (check: live `/sign-in`, `/account` and the header menu return 200 and render)
 
 ## Files
 
@@ -134,4 +134,37 @@ browser (our Astro pages + vanilla scripts)
 
 ## Result
 
-Filled at close-out.
+Released (minor, "Wix Members: sign in, create account, Google, verification, reset, account (plan 04)") to https://headless-wcvksftfojm-fayzullarakhmatull-1412.wix-site-host.com.
+
+Live checks:
+- `/`, `/sign-in`, `/create-account`, `/forgot-password` and `/account` return 200; `/login?returnTo=/account` redirects (302) to `/sign-in?returnTo=%2Faccount`.
+- A wrong password shows Wix's "Wrong email or password." and keeps the email.
+- Signup shows "This site requires a CAPTCHA to sign up." while reCAPTCHA is on.
+- Google redirects (302) to Wix's OAuth authorize page on the site.
+- Forgot password shows the same confirmation for an unknown email.
+- `/account` shows the visitor prompt at 1440 and 390 with no member flash.
+- `/api/account/name` answers 401 to a visitor.
+
+Member rendering (profile card, pending-name save, the header menu's keyboard, name edit) was tested on localhost with stubbed browser responses only. A real member round trip needs the dashboard settings below and a real inbox.
+
+How it differed from the plan:
+- **No-JS form posts:** the forms no longer fall back to Wix's routes. `@wix/astro` 2.75.5 answers 400 `INVALID_REQUEST` to a form-encoded post that carries `failureUrl` (JSON with `failureUrl` → 303, form without it → 422), so without JavaScript the forms post to their own page, which ignores the fields and asks for JavaScript. Before this fix, a script that failed to load let the browser fall back to a GET with the password in the URL (it happened once in dev, when Vite answered `504 Outdated Optimize Dep` for `@wix/members`).
+- **`optimizeDeps.include`** now also lists `@wix/sdk`, `@wix/members` and `@wix/identity`. The `/design-system` twins island broke again on the long-running dev server, from a stale pre-bundle cache after several config edits. It works after a clean restart (`node_modules/.vite` cleared): cold, and after the auth pages load the Wix packages.
+- **Forgot password** needed no endpoint. Send Recovery Email accepts the visitor call. Wix answers 404 "Identity not found" (`-19999`) for an unknown email, which `recovery.ts` treats as sent so the page never reveals which emails have accounts.
+- **New primitives:** `Card`, `Avatar`, `Skeleton`, `AccountMenu`, `VerifyCodeForm`. New tokens: `--size-avatar-sm/lg`, `--size-menu`, `--duration-pulse`.
+- **`/api/account/name`** also rejects cross-site and non-JSON requests, because the project sets `checkOrigin: false` and the Wix session cookie is `SameSite=None`.
+- **"Remember me"** stays UI only: Wix's session cookie decides how long a member stays signed in.
+
+Kit issues found (offered as feedback to Wix):
+1. The members playbook names `/api/auth/reset-password`, which no `@wix/astro` release ships (2.75.5 and 3.1.3 checked).
+2. `install/templates.mjs` exits 0 and prints nothing when the sibling templates folder exists.
+3. `@wix/astro` 2.75.5's auth routes reject form posts with `failureUrl`.
+4. The shipped members code has no reCAPTCHA path, and new sites have reCAPTCHA on.
+
+Lessons:
+- Probe signup with `Accept: application/json` (without it the route treats curl as a form post).
+- Restart the dev server with `node_modules/.vite` cleared after adding packages that islands or page scripts import.
+- Give every auth form `method="post"` and an action that can't leak credentials.
+- Never show recovery errors that reveal whether an account exists.
+
+One-pass prompt: "Build plan 04: kit members deploy + Members Area app; drive member-store from our pages; recovery via @wix/identity treating identity-not-found as sent; name via a same-origin, caller-checked elevated endpoint; forms POST to themselves without JS."
