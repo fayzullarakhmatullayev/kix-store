@@ -1,19 +1,42 @@
 ---
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import Input from './Input.astro';
 import Wordmark from './Wordmark.astro';
+import type { IconName } from './icons';
 
 export interface FooterColumn {
 	title: string;
 	links: Array<{ label: string; href: string }>;
 }
 
+export interface FooterNewsletter {
+	title: string;
+	text: string;
+}
+
+/** A social profile. Without an href it renders as a non-interactive "coming soon" placeholder. */
+export interface FooterSocial {
+	icon: IconName;
+	label: string;
+	href?: string;
+}
+
 interface Props {
 	columns: FooterColumn[];
 	/** Shown under the wordmark. */
 	legal: string;
+	/**
+	 * PLACEHOLDER newsletter form: nothing is sent. Submitting shows a "not open yet" note.
+	 * Wire it to Wix (contact + marketing consent) in its own plan.
+	 */
+	newsletter?: FooterNewsletter;
+	social?: FooterSocial[];
 	class?: string;
 }
 
-const { columns, legal, class: className } = Astro.props;
+const { columns, legal, newsletter, social = [], class: className } = Astro.props;
+const noteId = `nl-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
 <footer class:list={['site-footer', className]}>
@@ -37,4 +60,52 @@ const { columns, legal, class: className } = Astro.props;
 			</nav>
 		))
 	}
+	{
+		(newsletter || social.length > 0) && (
+			<div class="site-footer__aside">
+				{newsletter && (
+					<form class="site-footer__newsletter" novalidate data-placeholder="newsletter" data-newsletter aria-describedby={noteId}>
+						<p class="site-footer__heading">{newsletter.title}</p>
+						<p class="site-footer__legal site-footer__intro">{newsletter.text}</p>
+						<div class="site-footer__form-row">
+							<Input type="email" name="email" label="Email address" placeholder="Email address" autocomplete="email" />
+							<IconButton icon="arrow-right" label="Sign up" variant="solid" type="submit" />
+						</div>
+						<p id={noteId} class="site-footer__note" aria-live="polite" hidden>
+							Newsletter signup isn't open yet. Nothing was sent.
+						</p>
+					</form>
+				)}
+				{social.length > 0 && (
+					<ul class="site-footer__social" aria-label="Social">
+						{social.map((s) => (
+							<li>
+								{s.href ? (
+									<a href={s.href} class="site-footer__social-link" aria-label={s.label}>
+										<Icon name={s.icon} size="sm" />
+									</a>
+								) : (
+									<span class="site-footer__social-link is-placeholder" data-placeholder="social" title="Coming soon">
+										<Icon name={s.icon} size="sm" />
+										<span class="visually-hidden">{s.label} (coming soon)</span>
+									</span>
+								)}
+							</li>
+						))}
+					</ul>
+				)}
+			</div>
+		)
+	}
 </footer>
+
+<script>
+	// Placeholder: never sends. Replace with a real submit when the newsletter is wired.
+	document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const note = form.querySelector<HTMLElement>('[aria-live]');
+			if (note) note.hidden = false;
+		});
+	});
+</script>

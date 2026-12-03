@@ -5,7 +5,7 @@ import FeatureTile from '../components/ui/FeatureTile.astro';
 import ProductCard from '../components/ui/ProductCard.astro';
 import PromoCarousel from '../components/ui/PromoCarousel.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
-import SiteFooter, { type FooterColumn } from '../components/ui/SiteFooter.astro';
+import SiteFooter, { type FooterColumn, type FooterSocial } from '../components/ui/SiteFooter.astro';
 import SiteHeader, { type NavLink } from '../components/ui/SiteHeader.astro';
 import { getHomeData } from '../data/home';
 
@@ -25,6 +25,14 @@ const perks = [
 	{ icon: 'returns', title: 'Easy Returns', text: '30-day return policy' },
 	{ icon: 'lock', title: 'Exclusive Access', text: 'Early drops & member-only releases' },
 ] as const;
+
+// Placeholders until Kix has social accounts: generic icons, no brand marks (AGENTS.md › Brand).
+const socialPlaceholders: FooterSocial[] = [
+	{ icon: 'camera', label: 'Photos' },
+	{ icon: 'at-sign', label: 'Posts' },
+	{ icon: 'circle-play', label: 'Videos' },
+	{ icon: 'thumbs-up', label: 'Community' },
+];
 
 const footerColumns: FooterColumn[] = [
 	{
@@ -102,6 +110,11 @@ const footerColumns: FooterColumn[] = [
 		</section>
 	</main>
 	<div class="home-gutter home-footer">
-		<SiteFooter columns={footerColumns} legal="© 2026 Kix. All rights reserved." />
+		<SiteFooter
+			columns={footerColumns}
+			legal="© 2026 Kix. All rights reserved."
+			newsletter={{ title: 'Join Our Newsletter', text: 'Be the first to know about new releases.' }}
+			social={socialPlaceholders}
+		/>
 	</div>
 </Layout>
