@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { fieldClass } from './variants';
+
+type Props = Omit<HTMLAttributes<'input'>, 'class' | 'type'> & {
+	type?: 'text' | 'email' | 'password' | 'search' | 'tel';
+	/** Accessible name. Shown only to screen readers: the sheet's fields rely on placeholders. */
+	label: string;
+	class?: string;
+};
+
+const { type = 'text', label, class: className, id, ...rest } = Astro.props;
+const inputId = id ?? `in-${Math.random().toString(36).slice(2, 9)}`;
+const isSearch = type === 'search';
+const isPassword = type === 'password';
+---
+
+<div class:list={[fieldClass, isSearch && 'field--leading', isPassword && 'field--trailing', className]} data-field>
+	<label for={inputId} class="visually-hidden">{label}</label>
+	{isSearch && <Icon name="search" class="field__leading" />}
+	<input id={inputId} type={type} class="field__input" {...rest} />
+	{
+		isPassword && (
+			<button type="button" class="field__trailing" aria-label="Show password" aria-controls={inputId} aria-pressed="false" data-password-toggle>
+				<Icon name="eye" class="field__eye" />
+				<Icon name="eye-off" class="field__eye-off" />
+			</button>
+		)
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-password-toggle]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const input = document.getElementById(btn.getAttribute('aria-controls') ?? '') as HTMLInputElement | null;
+			if (!input) return;
+			const show = input.type === 'password';
+			input.type = show ? 'text' : 'password';
+			btn.setAttribute('aria-pressed', String(show));
+			btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+		});
+	});
+</script>

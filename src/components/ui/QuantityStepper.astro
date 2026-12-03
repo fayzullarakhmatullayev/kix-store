@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { stepperClass } from './variants';
+
+interface Props {
+	name?: string;
+	value?: number;
+	min?: number;
+	max?: number;
+	label?: string;
+	class?: string;
+}
+
+const { name = 'quantity', value = 1, min = 1, max = 99, label = 'Quantity', class: className } = Astro.props;
+---
+
+<div class:list={[stepperClass, className]} role="group" aria-label={label} data-stepper>
+	<button type="button" class="stepper__btn" aria-label="Decrease quantity" data-step="-1" disabled={value <= min}>
+		<Icon name="minus" />
+	</button>
+	<input
+		class="stepper__value"
+		type="number"
+		inputmode="numeric"
+		name={name}
+		value={value}
+		min={min}
+		max={max}
+		aria-label={label}
+	/>
+	<button type="button" class="stepper__btn" aria-label="Increase quantity" data-step="1" disabled={value >= max}>
+		<Icon name="plus" />
+	</button>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((root) => {
+		const input = root.querySelector<HTMLInputElement>('.stepper__value')!;
+		const [dec, inc] = root.querySelectorAll<HTMLButtonElement>('[data-step]');
+		const min = Number(input.min);
+		const max = Number(input.max);
+		const set = (n: number) => {
+			const v = Math.min(max, Math.max(min, Number.isFinite(n) ? Math.round(n) : min));
+			input.value = String(v);
+			dec.disabled = v <= min;
+			inc.disabled = v >= max;
+			input.dispatchEvent(new Event('change', { bubbles: true }));
+		};
+		root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+			b.addEventListener('click', () => set(Number(input.value) + Number(b.dataset.step))),
+		);
+		input.addEventListener('blur', () => set(Number(input.value)));
+	});
+</script>

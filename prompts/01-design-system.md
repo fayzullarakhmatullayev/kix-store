@@ -107,7 +107,7 @@ No new events, secrets or services.
 - [x] 1. Install `tailwindcss`, `@tailwindcss/vite`, `@lucide/astro`, `lucide-react`, `@fontsource-variable/archivo`; add the vite plugin in `astro.config.mjs`. (check: `npm run check` and `npm run build` pass)
 - [x] 2. Write `global.css` tokens, base styles (body background, font, antialiasing, the preflight fixes from Known gotchas) and `site.css`. Wire both into `Layout.astro` with the title and noindex prop. (check: dev page shows the off-white background in Archivo)
 - [x] 3. Write `variants.ts`, `Icon`, `Wordmark`, `Button`, `IconButton`, `StateChip`, `Badge`. (check: rendered on `/design-system` inside a real `<button>` and an `<a>`; states toggle; `npm run check`)
-- [ ] 4. Write `Input`, `Select`, `QuantityStepper`. (check: password toggles, stepper stays ≥ 1, keyboard focus is visible)
+- [x] 4. Write `Input`, `Select`, `QuantityStepper`. (check: password toggles, stepper stays ≥ 1, keyboard focus is visible)
 - [ ] 5. Write `SiteHeader`, `Breadcrumb`, `FilterChips`. (check: at 390px the menu dialog opens and closes with Esc)
 - [ ] 6. Convert the 5 demo photos to 800px WebP into `public/mock/products/<slug>/<color>.webp`; write `storefront-types.ts`, `mock.ts`, `Rating`, `ProductCard`. (check: types compile; discount computes to the expected %)
 - [ ] 7. Write `Thumbnail(Strip)`, `ColorSwatch`, `SizeSelector`. (check: radio keyboard arrows work)

@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { fieldClass } from './variants';
+
+type Props = Omit<HTMLAttributes<'select'>, 'class'> & {
+	label: string;
+	/** Text of the empty first option ("Size"). */
+	placeholder?: string;
+	options: Array<{ value: string; label: string; disabled?: boolean }>;
+	class?: string;
+};
+
+const { label, placeholder, options, class: className, id, ...rest } = Astro.props;
+const selectId = id ?? `sel-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class:list={[fieldClass, 'field--select', className]}>
+	<label for={selectId} class="visually-hidden">{label}</label>
+	<select id={selectId} class="field__input field__select" {...rest}>
+		{placeholder && <option value="" selected>{placeholder}</option>}
+		{options.map((o) => <option value={o.value} disabled={o.disabled}>{o.label}</option>)}
+	</select>
+	<Icon name="chevron-down" class="field__chevron" />
+</div>
