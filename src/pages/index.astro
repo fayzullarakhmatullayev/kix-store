@@ -1,8 +1,107 @@
 ---
-import Hero from '../components/Hero.astro';
 import Layout from '../layouts/Layout.astro';
+import CategoryTile from '../components/ui/CategoryTile.astro';
+import FeatureTile from '../components/ui/FeatureTile.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import PromoCarousel from '../components/ui/PromoCarousel.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SiteFooter, { type FooterColumn } from '../components/ui/SiteFooter.astro';
+import SiteHeader, { type NavLink } from '../components/ui/SiteHeader.astro';
+import { getHomeData } from '../data/home';
+
+const { hero, categories, newArrivals, banner, popular } = await getHomeData();
+
+const navLinks: NavLink[] = [
+	{ label: 'Men', href: '/category/men' },
+	{ label: 'Women', href: '/category/women' },
+	{ label: 'Kids', href: '/category/kids' },
+	{ label: 'Customize', href: '/customize' },
+	{ label: 'Membership', href: '/membership' },
+];
+
+// Kix's confirmed member policies (plan 02).
+const perks = [
+	{ icon: 'truck', title: 'Free Shipping', text: 'On orders over $100' },
+	{ icon: 'returns', title: 'Easy Returns', text: '30-day return policy' },
+	{ icon: 'lock', title: 'Exclusive Access', text: 'Early drops & member-only releases' },
+] as const;
+
+const footerColumns: FooterColumn[] = [
+	{
+		title: 'Shop',
+		links: [
+			{ label: 'Men', href: '/category/men' },
+			{ label: 'Women', href: '/category/women' },
+			{ label: 'Kids', href: '/category/kids' },
+			{ label: 'Customize', href: '/customize' },
+			{ label: 'Sale', href: '/category/sale' },
+		],
+	},
+	{
+		title: 'Support',
+		links: [
+			{ label: 'Help Center', href: '/help' },
+			{ label: 'Shipping', href: '/help/shipping' },
+			{ label: 'Returns', href: '/help/returns' },
+			{ label: 'Order Status', href: '/account/orders' },
+			{ label: 'Size Guide', href: '/help/size-guide' },
+		],
+	},
+	{
+		title: 'Company',
+		links: [
+			{ label: 'About Kix', href: '/about' },
+			{ label: 'Sustainability', href: '/sustainability' },
+			{ label: 'Careers', href: '/careers' },
+			{ label: 'Investors', href: '/investors' },
+			{ label: 'News', href: '/news' },
+		],
+	},
+];
 ---
 
-<Layout>
-	<Hero />
+<Layout title="Kix · Sneakers you design" description="Spin every Kix sneaker in 3D, recolor each part, and make it yours." surface="white">
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="home">
+		<h1 class="visually-hidden">Kix sneakers</h1>
+
+		<div class="home-gutter">
+			<PromoCarousel slides={hero} label="New releases" size="hero" eager />
+		</div>
+
+		<section class="home-section home-section--categories" aria-labelledby="home-categories">
+			<SectionHeader id="home-categories" title="Shop by Category" action={{ label: 'View All', href: '/category/sports' }} class="home-section__head" />
+			<div class="home-grid home-grid--categories">
+				{categories.map((c) => <CategoryTile category={c} />)}
+			</div>
+		</section>
+
+		<section class="home-section home-section--new" aria-labelledby="home-new">
+			<SectionHeader id="home-new" title="New Arrivals" action={{ label: 'View All', href: '/category/new-arrivals' }} class="home-section__head" />
+			<div class="home-grid home-grid--new">
+				{newArrivals.map((p) => <ProductCard product={p} layout="inline" ratio="wide" />)}
+			</div>
+		</section>
+
+		<div class="home-gutter home-banner">
+			<PromoCarousel slides={banner} label="Collections" size="banner" />
+		</div>
+
+		<section class="home-section home-section--popular" aria-labelledby="home-popular">
+			<SectionHeader id="home-popular" title="Popular Right Now" action={{ label: 'View All', href: '/category/popular' }} class="home-section__head" />
+			<div class="home-grid home-grid--popular">
+				{popular.map((p) => <ProductCard product={p} ratio="square" />)}
+			</div>
+		</section>
+
+		<section class="home-section home-section--perks" aria-labelledby="home-perks">
+			<SectionHeader id="home-perks" title="Members Get More" level="h3" class="home-section__head" />
+			<div class="home-grid home-grid--perks">
+				{perks.map((p) => <FeatureTile icon={p.icon} title={p.title} text={p.text} />)}
+			</div>
+		</section>
+	</main>
+	<div class="home-gutter home-footer">
+		<SiteFooter columns={footerColumns} legal="© 2026 Kix. All rights reserved." />
+	</div>
 </Layout>
