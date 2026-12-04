@@ -9,3 +9,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 03  | [Sign in and create account (UI only)](03-sign-in-create-account.md) | done |
 | 04  | [Wix Members: auth, verification, reset, account](04-members-auth.md) | done |
 | 05  | [PostHog base setup](05-posthog-base.md) | approved |
+| 05  | [Data plan, Kix catalog in Wix Stores, storefront data layer](05-store-data.md) | approved |
