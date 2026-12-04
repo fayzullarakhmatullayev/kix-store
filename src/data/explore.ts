@@ -28,7 +28,7 @@ export interface ExploreData {
 	/** The sidebar list: the Sports children in the store's order. */
 	sports: Category[];
 	products: ProductSummary[];
-	/** Matching products for the selection; null when Wix didn't count them. */
+	/** Matching products for the selection; null when unknown. */
 	total: number | null;
 	facets: Facet[];
 	priceRange: PriceRange | null;
@@ -96,7 +96,8 @@ export async function getExploreData(params: URLSearchParams, category: Category
 		categories,
 		sports: sportCategories(categories),
 		products: result?.products ?? [],
-		total: result?.total ?? null,
+		// Wix's count ignores the search term: a selection that fits on one page counts its products.
+		total: result ? (result.hasMore ? result.total : result.products.length) : null,
 		facets: facetData.facets,
 		priceRange: facetData.priceRange,
 		selection,

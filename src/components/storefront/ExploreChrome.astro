@@ -1,0 +1,48 @@
+---
+/**
+ * The explore page body shared by /shop and /category/<slug>: header, the ExploreView island
+ * with the server's first page, and the footer. Pages fetch; this renders.
+ */
+import SiteFooter from '../ui/SiteFooter.astro';
+import SiteHeader from '../ui/SiteHeader.astro';
+import ExploreView from './ExploreView';
+import { footer } from '../../data/footer';
+import { navLinks } from '../../data/navigation';
+import { EXPLORE_PAGE_SIZE, type ExploreData } from '../../data/explore';
+import type { Category } from '../../wix/storefront/types';
+
+interface Props {
+	data: ExploreData;
+	category: Category | null;
+}
+
+const { data, category } = Astro.props;
+const { selection } = data;
+const links = navLinks.map((l) => ({ ...l, active: !!category && l.href === `/category/${category.slug}` }));
+---
+
+<SiteHeader links={links} variant="bar" />
+<main>
+	<ExploreView
+		client:load
+		category={category && { id: category.id, slug: category.slug, name: category.name }}
+		sports={data.sports}
+		initialProducts={data.failed ? undefined : data.products}
+		initialTotal={data.total}
+		initialCategories={data.categories}
+		initialFacets={data.facets}
+		initialPriceRange={data.priceRange}
+		initialSelection={{
+			sort: selection.sort,
+			minPrice: selection.minPrice,
+			maxPrice: selection.maxPrice,
+			search: selection.search,
+			choiceIds: selection.facetSelections.flatMap((f) => f.choiceIds),
+		}}
+		serverFailed={data.failed}
+		pageSize={EXPLORE_PAGE_SIZE}
+	/>
+</main>
+<div class="home-gutter page-footer">
+	<SiteFooter {...footer} />
+</div>

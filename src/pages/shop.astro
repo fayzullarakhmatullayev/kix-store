@@ -1,0 +1,13 @@
+---
+// All sneakers (plan 07). The kit's shop skeleton: products and categories fetched server-side
+// (filtered by the address, so a shared link renders filtered) and handed to one island.
+import Layout from '../layouts/Layout.astro';
+import ExploreChrome from '../components/storefront/ExploreChrome.astro';
+import { getExploreData } from '../data/explore';
+
+const data = await getExploreData(Astro.url.searchParams, null);
+---
+
+<Layout title="Shop all sneakers · Kix" description="Every Kix sneaker. Filter by sport, price and color, then spin it in 3D and make it yours." surface="white">
+	<ExploreChrome data={data} category={null} />
+</Layout>

@@ -1,0 +1,41 @@
+---
+// One category (plan 07). A category is a Wix ITEM PAGE like a product: its own URL, its SEO
+// owner-editable in the dashboard, registered in the sitemap. The kit's category skeleton: same
+// SEO machinery as the PDP with the category identifiers, and a real 404 for a missing slug.
+import Layout from '../../layouts/Layout.astro';
+import ExploreChrome from '../../components/storefront/ExploreChrome.astro';
+import { getExploreData } from '../../data/explore';
+import { fetchCategoryBySlug } from '../../wix/storefront/catalog';
+import { WIX_APPS } from '@wix/essentials';
+import { SEO } from '@wix/seo/components';
+import { loadSEOTagsServiceConfig } from '@wix/seo/services';
+import { seoTags } from '@wix/seo';
+
+export const wixMetadata = {
+	appDefId: WIX_APPS.checkoutAndOrders.id,
+	pageIdentifier: WIX_APPS.checkoutAndOrders.categoryPageMetadata.pageIdentifier,
+	identifiers: { slug: WIX_APPS.checkoutAndOrders.categoryPageMetadata.identifiers.collection },
+};
+
+const slug = Astro.params.slug!;
+const forwardedUrl = Astro.request.headers.get('x-wix-forwarded-url');
+const pageUrl = forwardedUrl && URL.canParse(forwardedUrl) && /^https?:$/.test(new URL(forwardedUrl).protocol) ? forwardedUrl : Astro.url.href;
+
+const category = await fetchCategoryBySlug(slug);
+// A missing or hidden category is a real 404, never a fallback to all products.
+if (!category) {
+	return new Response(null, { status: 404 });
+}
+
+// A sub-category is its own SEO item type (the owner's settings differ per type).
+const itemType = category.parentId ? seoTags.ItemType.STORES_SUB_CATEGORY : seoTags.ItemType.STORES_CATEGORY;
+const [data, seoTagsServiceConfig] = await Promise.all([
+	getExploreData(Astro.url.searchParams, category),
+	loadSEOTagsServiceConfig({ pageUrl, itemType, itemData: { slug } }).catch(() => null),
+]);
+---
+
+<Layout title={`${category.name} sneakers · Kix`} description={category.description || undefined} surface="white" seoTags={!!seoTagsServiceConfig}>
+	{seoTagsServiceConfig && <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />}
+	<ExploreChrome data={data} category={category} />
+</Layout>

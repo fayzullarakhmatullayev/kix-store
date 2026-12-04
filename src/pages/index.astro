@@ -6,9 +6,10 @@ import FeatureTile from '../components/ui/FeatureTile.astro';
 import ProductCard from '../components/ui/ProductCard.astro';
 import PromoCarousel from '../components/ui/PromoCarousel.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
-import SiteFooter, { type FooterColumn, type FooterSocial } from '../components/ui/SiteFooter.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
 import SiteHeader from '../components/ui/SiteHeader.astro';
 import { navLinks } from '../data/navigation';
+import { footer } from '../data/footer';
 import { getHomeData } from '../data/home';
 
 const { hero, categories, newArrivals, banner, popular } = await getHomeData();
@@ -23,41 +24,6 @@ const perks = [
 	{ icon: 'lock', title: 'Exclusive Access', text: 'Early drops & member-only releases' },
 ] as const;
 
-// Placeholders until Kix has social accounts: add an href to each to make it a real link.
-const socialPlaceholders: FooterSocial[] = [{ brand: 'instagram' }, { brand: 'x' }, { brand: 'youtube' }, { brand: 'facebook' }];
-
-const footerColumns: FooterColumn[] = [
-	{
-		title: 'Shop',
-		links: [
-			{ label: 'Men', href: '/category/men' },
-			{ label: 'Women', href: '/category/women' },
-			{ label: 'Kids', href: '/category/kids' },
-			{ label: 'Customize', href: '/customize' },
-			{ label: 'Sale', href: '/category/sale' },
-		],
-	},
-	{
-		title: 'Support',
-		links: [
-			{ label: 'Help Center', href: '/help' },
-			{ label: 'Shipping', href: '/help/shipping' },
-			{ label: 'Returns', href: '/help/returns' },
-			{ label: 'Order Status', href: '/account/orders' },
-			{ label: 'Size Guide', href: '/help/size-guide' },
-		],
-	},
-	{
-		title: 'Company',
-		links: [
-			{ label: 'About Kix', href: '/about' },
-			{ label: 'Sustainability', href: '/sustainability' },
-			{ label: 'Careers', href: '/careers' },
-			{ label: 'Investors', href: '/investors' },
-			{ label: 'News', href: '/news' },
-		],
-	},
-];
 ---
 
 <Layout title="Kix · Sneakers you design" description="Spin every Kix sneaker in 3D, recolor each part, and make it yours." surface="white">
@@ -126,11 +92,6 @@ const footerColumns: FooterColumn[] = [
 		</section>
 	</main>
 	<div class="home-gutter home-footer">
-		<SiteFooter
-			columns={footerColumns}
-			legal="© 2026 Kix. All rights reserved."
-			newsletter={{ title: 'Join Our Newsletter', text: 'Be the first to know about new releases.' }}
-			social={socialPlaceholders}
-		/>
+		<SiteFooter {...footer} />
 	</div>
 </Layout>
