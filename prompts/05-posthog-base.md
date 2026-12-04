@@ -55,8 +55,8 @@ Every Kix page loads PostHog once, records pageviews, and sends a small typed se
 ## Steps
 
 - [ ] 1. Authorize PostHog MCP; read the US project's token; put it in `.env.local` and `wix env set` (check: `npm run wix env pull` shows the key).
-- [ ] 2. `npm install posthog-js@1.457.6 --save-exact`; confirm `defaults` value, `mask_personal_data_properties`, `before_send`, `transport` and `$user_state` in the installed source (check: `npm ls posthog-js`).
-- [ ] 3. `envField`s + optimizeDeps in `astro.config.mjs` (check: `npm run check`).
+- [x] 2. `npm install posthog-js@1.457.6 --save-exact`; confirm `defaults` value, `mask_personal_data_properties`, `before_send`, `transport` and `$user_state` in the installed source (check: `npm ls posthog-js`).
+- [x] 3. `envField`s + optimizeDeps in `astro.config.mjs` (check: `npm run check`).
 - [ ] 4. `analytics.ts` + `Analytics.astro` in `Layout.astro` (check: dev page sends `$pageview` to `us.i.posthog.com`, one init only).
 - [ ] 5. Wire catalog events in `auth-form.ts`, `forgot-form.ts`, `account-menu.ts`, `account-page.ts`; identify/reset listener; `ph-no-capture` on member-data elements (check: sign in → `signed_in` + identified person with member id only; sign out → `signed_out` then new anonymous id).
 - [ ] 6. `npm run check`, `npm run build`; grep `dist/` for the Wix client secret (must be absent).

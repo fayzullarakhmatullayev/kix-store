@@ -1,5 +1,6 @@
 /** Header account menu (plan 04): renders from the kit's member store; menu keyboard behaviour. */
 import { getMemberState, logout, subscribeMember } from '../wix/members/member-store';
+import { resetAnalytics, track } from './analytics';
 
 export function fillAvatar(root: ParentNode, name: string, photoUrl: string) {
 	const img = root.querySelector<HTMLImageElement>('[data-avatar-img]');
@@ -67,6 +68,8 @@ export function initAccountMenu(root: HTMLElement) {
 	});
 	panel.querySelector('[data-account-signout]')?.addEventListener('click', () => {
 		close();
+		track('signed_out', { from: 'menu' }, { beacon: true });
+		resetAnalytics();
 		void logout('/');
 	});
 

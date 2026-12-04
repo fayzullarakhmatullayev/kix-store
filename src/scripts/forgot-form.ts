@@ -3,6 +3,7 @@
  * The confirmation never says whether an account exists.
  */
 import { sendPasswordReset } from '../wix/members/recovery';
+import { track } from './analytics';
 import { hideAlert, setLoading, showAlert, wireValidation } from './auth-form';
 
 export function initForgotForm(form: HTMLFormElement) {
@@ -21,6 +22,7 @@ export function initForgotForm(form: HTMLFormElement) {
 		const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
 		try {
 			await sendPasswordReset(email, `${window.location.origin}/sign-in`);
+			track('password_reset_requested', {});
 			const slot = done?.querySelector<HTMLElement>('[data-reset-email]');
 			if (slot) slot.textContent = email;
 			form.hidden = true;

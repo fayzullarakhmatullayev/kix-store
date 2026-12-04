@@ -17,12 +17,12 @@ const { signInHref = '/sign-in' } = Astro.props;
 
 <div class="account-menu" data-account-menu>
 	<a href={signInHref} class="site-header__action" aria-label="Sign in" data-account-signin><Icon name="user" /></a>
-	<button type="button" class="account-menu__trigger" aria-haspopup="menu" aria-expanded="false" hidden data-account-trigger>
+	<button type="button" class="account-menu__trigger ph-no-capture" aria-haspopup="menu" aria-expanded="false" hidden data-account-trigger>
 		<Avatar size="sm" />
 		<span class="visually-hidden">Account menu</span>
 	</button>
 	<div class="account-menu__panel" role="menu" aria-label="Account" hidden data-account-panel>
-		<div class="account-menu__who">
+		<div class="account-menu__who ph-no-capture">
 			<p class="account-menu__name" data-account-name></p>
 			<p class="account-menu__email" data-account-email></p>
 		</div>

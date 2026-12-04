@@ -19,6 +19,7 @@
  * (Wix's signup takes credentials only).
  */
 import { getMemberState, login, register, subscribeMember, verifyEmail } from '../wix/members/member-store';
+import { clearPendingAuth, trackAfterAuth } from './analytics';
 import type { LoginResult } from '../wix/members/auth';
 
 type Control = HTMLInputElement;
@@ -156,6 +157,7 @@ export function initAuthForm(form: HTMLFormElement) {
 		busy = false;
 		setLoading(button, false);
 		if (result.state === 'EMAIL_VERIFICATION_REQUIRED') return showVerify();
+		clearPendingAuth();
 		if (result.state === 'OWNER_APPROVAL_REQUIRED') {
 			return showAlert(target, 'info', 'Your account is waiting for approval. You can sign in once it’s approved.');
 		}
@@ -200,8 +202,10 @@ export function initAuthForm(form: HTMLFormElement) {
 				const firstName = value(form, 'firstName');
 				const lastName = value(form, 'lastName');
 				if (firstName || lastName) sessionStorage.setItem(PENDING_NAME_KEY, JSON.stringify({ firstName, lastName }));
+				trackAfterAuth({ name: 'signed_up', props: { method: 'email' } });
 				handle(await register(email, password, undefined, { returnTo }), form, submit);
 			} else {
+				trackAfterAuth({ name: 'signed_in', props: { method: 'email' } });
 				handle(await login(email, password, { returnTo }), form, submit);
 			}
 		} catch {
@@ -210,7 +214,10 @@ export function initAuthForm(form: HTMLFormElement) {
 	});
 
 	// Google: a plain link to /api/auth/login?idp=google (the browser navigates); just show it's working.
-	google?.addEventListener('click', () => setLoading(google, true));
+	google?.addEventListener('click', () => {
+		trackAfterAuth({ name: mode === 'sign-up' ? 'signed_up' : 'signed_in', props: { method: 'google' } });
+		setLoading(google, true);
+	});
 	// Coming back with the browser's back button restores the page from cache: reset the spinner.
 	window.addEventListener('pageshow', () => setLoading(google, false));
 
@@ -225,6 +232,10 @@ export function initAuthForm(form: HTMLFormElement) {
 			busy = true;
 			setLoading(verifyButton, true);
 			try {
+				trackAfterAuth(
+					{ name: mode === 'sign-up' ? 'signed_up' : 'signed_in', props: { method: 'email' } },
+					{ name: 'email_verified', props: {} },
+				);
 				handle(await verifyEmail(value(verifyForm, 'code')), verifyForm, verifyButton);
 			} catch {
 				fail(verifyForm, verifyButton);

@@ -6,6 +6,7 @@
 import { getMemberState, logout, refreshMember, subscribeMember } from '../wix/members/member-store';
 import { PENDING_NAME_KEY, hideAlert, setLoading, showAlert, wireValidation } from './auth-form';
 import { fillAvatar } from './account-menu';
+import { resetAnalytics, track } from './analytics';
 
 type State = 'loading' | 'visitor' | 'member' | 'noprofile';
 
@@ -98,6 +99,8 @@ export function initAccountPage(root: HTMLElement) {
 	root.querySelectorAll<HTMLButtonElement>('[data-signout]').forEach((b) =>
 		b.addEventListener('click', () => {
 			setLoading(b, true);
+			track('signed_out', { from: 'account' }, { beacon: true });
+			resetAnalytics();
 			void logout('/');
 		}),
 	);

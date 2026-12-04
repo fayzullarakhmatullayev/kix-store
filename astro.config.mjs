@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import wix from "@wix/astro";
 import wixPages from "@wix/astro-pages";
 import tailwindcss from "@tailwindcss/vite";
@@ -13,7 +13,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     // Pre-bundle island deps up front: discovering them on first load re-optimizes, reloads,
     // and leaves two React copies ("Cannot read properties of null (reading 'useState')").
-    optimizeDeps: { include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "lucide-react", "@wix/sdk", "@wix/members", "@wix/identity"] },
+    optimizeDeps: { include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "lucide-react", "@wix/sdk", "@wix/members", "@wix/identity", "posthog-js"] },
   },
   integrations: [wix(), wixPages(), react()],
   security: { checkOrigin: false },
@@ -24,4 +24,13 @@ export default defineConfig({
   },
 
   output: "server",
+
+  // PostHog (plan 05). The project token is public by design (it ships in the bundle); it still
+  // lives in env, set with `wix env set`, not in source.
+  env: {
+    schema: {
+      PUBLIC_POSTHOG_KEY: envField.string({ context: "client", access: "public", optional: true }),
+      PUBLIC_POSTHOG_HOST: envField.string({ context: "client", access: "public", default: "https://us.i.posthog.com" }),
+    },
+  },
 });

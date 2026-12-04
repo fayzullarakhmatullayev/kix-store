@@ -2,6 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import '../styles/site.css';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
 	title?: string;
@@ -25,6 +26,7 @@ const { title = 'Kix', description, noindex = false, surface = 'default' } = Ast
 		{description && <meta name="description" content={description} />}
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 		<title>{title}</title>
+		<Analytics />
 	</head>
 	<body>
 		<slot />
