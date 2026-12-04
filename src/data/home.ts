@@ -41,16 +41,9 @@ export interface HomeData {
 	popular: ProductSummary[];
 }
 
+// Court 1 Retro's photos are placeholders flagged as close to a real brand's high-top (catalog
+// README, plan 06): it is not the first slide until replacement photos exist.
 const hero: HomeSlide[] = [
-	{
-		id: 'hero-court-1-retro',
-		eyebrow: 'New Release',
-		title: 'Kix Court 1 Retro',
-		text: 'Court heritage, cut high.',
-		cta: { label: 'Shop Now', href: '/products/kix-court-1-retro' },
-		imageUrl: '/mock/hero/kix-court-1-retro-team-red-white.webp',
-		imageAlt: 'Kix Court 1 Retro in Team Red / White',
-	},
 	{
 		id: 'hero-summit-high',
 		eyebrow: 'New Release',
@@ -68,6 +61,15 @@ const hero: HomeSlide[] = [
 		cta: { label: 'Shop Now', href: '/products/kix-strap-high-lx' },
 		imageUrl: '/mock/hero/kix-strap-high-lx-berry-pink-foam.webp',
 		imageAlt: 'Kix Strap High LX in Berry / Pink Foam',
+	},
+	{
+		id: 'hero-court-1-retro',
+		eyebrow: 'New Release',
+		title: 'Kix Court 1 Retro',
+		text: 'Court heritage, cut high.',
+		cta: { label: 'Shop Now', href: '/products/kix-court-1-retro' },
+		imageUrl: '/mock/hero/kix-court-1-retro-team-red-white.webp',
+		imageAlt: 'Kix Court 1 Retro in Team Red / White',
 	},
 ];
 
