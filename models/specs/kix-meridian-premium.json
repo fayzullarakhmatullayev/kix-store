@@ -1,0 +1,68 @@
+{
+  "slug": "kix-meridian-premium",
+  "madeFromColor": "White / Sage",
+  "rotateYDegrees": 180,
+  "zones": [
+    "sole",
+    "laces",
+    "upper",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "sole",
+      "label": "Cupsole"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "laces",
+      "label": "Laces and eyestay"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "upper",
+      "label": "Quarter panel"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Heel tab and collar"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "upper",
+      "label": "Heel panel"
+    },
+    {
+      "node": "tripo_part_5",
+      "zone": "upper",
+      "label": "Side panel"
+    },
+    {
+      "node": "tripo_part_6",
+      "zone": "upper",
+      "label": "Toe cap"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Sail / Black",
+      "zones": {
+        "accent": "#1C1C1C",
+        "laces": "#EDE6D6",
+        "sole": "#EDE6D6",
+        "upper": "#EDE6D6"
+      }
+    },
+    {
+      "color": "White / Sage",
+      "zones": {
+        "accent": "#A9C2A4",
+        "laces": "#F5F5F2",
+        "sole": "#F5F5F2",
+        "upper": "#F5F5F2"
+      }
+    }
+  ]
+}

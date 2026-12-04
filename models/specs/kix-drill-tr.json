@@ -1,0 +1,50 @@
+{
+  "slug": "kix-drill-tr",
+  "madeFromColor": "Stone",
+  "rotateYDegrees": 0,
+  "zones": [
+    "upper",
+    "sole",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Upper, cage and laces"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "sole",
+      "label": "Outsole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Midsole"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Tongue top"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Black / Blaze",
+      "zones": {
+        "accent": "#F2561D",
+        "sole": "#1C1C1C",
+        "upper": "#1C1C1C"
+      }
+    },
+    {
+      "color": "Stone",
+      "zones": {
+        "accent": "#A39A8B",
+        "sole": "#8C8476",
+        "upper": "#A39A8B"
+      }
+    }
+  ]
+}

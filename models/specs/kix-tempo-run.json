@@ -1,0 +1,45 @@
+{
+  "slug": "kix-tempo-run",
+  "madeFromColor": "Silver / Sky",
+  "rotateYDegrees": 0,
+  "zones": [
+    "upper",
+    "accent",
+    "sole"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Mesh upper and laces"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "accent",
+      "label": "Outsole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "sole",
+      "label": "Midsole"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Silver / Sky",
+      "zones": {
+        "accent": "#5AA9E0",
+        "sole": "#F2F3F5",
+        "upper": "#C5CAD1"
+      }
+    },
+    {
+      "color": "Lavender Mist",
+      "zones": {
+        "accent": "#B9A8DE",
+        "sole": "#CBBFE6",
+        "upper": "#C9BBE8"
+      }
+    }
+  ]
+}

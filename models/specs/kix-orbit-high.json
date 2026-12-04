@@ -1,0 +1,60 @@
+{
+  "slug": "kix-orbit-high",
+  "madeFromColor": "Petal Pink",
+  "rotateYDegrees": 180,
+  "zones": [
+    "sole",
+    "upper",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "sole",
+      "label": "Cupsole"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "upper",
+      "label": "Upper"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Collar strap"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Ankle strap"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "accent",
+      "label": "Strap tab"
+    },
+    {
+      "node": "tripo_part_5",
+      "zone": "accent",
+      "label": "Strap tab"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Grape / Teal",
+      "zones": {
+        "accent": "#5B2A86",
+        "sole": "#5B2A86",
+        "upper": "#5B2A86"
+      }
+    },
+    {
+      "color": "Petal Pink",
+      "zones": {
+        "accent": "#E9B8C2",
+        "sole": "#EEC9D0",
+        "upper": "#E9B8C2"
+      }
+    }
+  ]
+}

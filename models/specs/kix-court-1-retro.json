@@ -1,0 +1,63 @@
+{
+  "slug": "kix-court-1-retro",
+  "madeFromColor": "Team Red / White",
+  "rotateYDegrees": -135,
+  "zones": [
+    "sole",
+    "upper",
+    "laces",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "sole",
+      "label": "Midsole and outsole"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "upper",
+      "label": "Side panels and collar"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "laces",
+      "label": "Laces"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Heel overlay"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "upper",
+      "label": "Perforated toe box"
+    },
+    {
+      "node": "tripo_part_5",
+      "zone": "accent",
+      "label": "Toe and eyestay overlay"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Team Red / White",
+      "zones": {
+        "accent": "#B3202A",
+        "laces": "#B3202A",
+        "sole": "#F4F4F2",
+        "upper": "#F4F4F2"
+      }
+    },
+    {
+      "color": "Black / Sail",
+      "zones": {
+        "accent": "#1F1F1F",
+        "laces": "#1F1F1F",
+        "sole": "#EDE6D6",
+        "upper": "#EDE6D6"
+      }
+    }
+  ]
+}

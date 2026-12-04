@@ -13,3 +13,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 07  | [Explore page (shop and category) on real Wix data](07-explore.md) | done |
 | 08  | [Product page on real Wix data](08-product-page.md) | done |
 | 09  | [PostHog across the store: events, errors, dashboard](09-posthog-store.md) | approved |
+| 10  | [3D models in Wix Media and the ProductModels collection](10-product-models.md) | done |

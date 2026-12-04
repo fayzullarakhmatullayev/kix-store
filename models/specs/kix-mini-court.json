@@ -1,0 +1,50 @@
+{
+  "slug": "kix-mini-court",
+  "madeFromColor": "Sky Blue",
+  "rotateYDegrees": -135,
+  "zones": [
+    "upper",
+    "sole",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Upper"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "sole",
+      "label": "Sole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Lower strap"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Upper strap"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Royal Purple",
+      "zones": {
+        "accent": "#4330A0",
+        "sole": "#4330A0",
+        "upper": "#4330A0"
+      }
+    },
+    {
+      "color": "Sky Blue",
+      "zones": {
+        "accent": "#6DB3E3",
+        "sole": "#6DB3E3",
+        "upper": "#6DB3E3"
+      }
+    }
+  ]
+}

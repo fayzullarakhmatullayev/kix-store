@@ -1,0 +1,60 @@
+{
+  "slug": "kix-strap-high-lx",
+  "madeFromColor": "Berry / Pink Foam",
+  "rotateYDegrees": 0,
+  "zones": [
+    "upper",
+    "sole",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Upper"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "sole",
+      "label": "Vulcanized sole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Lower strap"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Top strap"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "upper",
+      "label": "Collar pad"
+    },
+    {
+      "node": "tripo_part_5",
+      "zone": "accent",
+      "label": "Middle strap"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Berry / Pink Foam",
+      "zones": {
+        "accent": "#A3194F",
+        "sole": "#EC5FA0",
+        "upper": "#A3194F"
+      }
+    },
+    {
+      "color": "Burgundy / Sail",
+      "zones": {
+        "accent": "#EDE6D6",
+        "sole": "#EDE6D6",
+        "upper": "#6B1F2E"
+      }
+    }
+  ]
+}

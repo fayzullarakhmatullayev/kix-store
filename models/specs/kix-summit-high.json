@@ -1,0 +1,70 @@
+{
+  "slug": "kix-summit-high",
+  "madeFromColor": "Forest / Gum",
+  "rotateYDegrees": 180,
+  "zones": [
+    "upper",
+    "sole",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Suede upper"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "sole",
+      "label": "Gum sole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Strap and collar"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Ankle strap"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "accent",
+      "label": "Strap loop"
+    },
+    {
+      "node": "tripo_part_5",
+      "zone": "upper",
+      "label": "Collar lining"
+    },
+    {
+      "node": "tripo_part_6",
+      "zone": "accent",
+      "label": "Strap end"
+    },
+    {
+      "node": "tripo_part_7",
+      "zone": "accent",
+      "label": "Strap end"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Forest / Gum",
+      "zones": {
+        "accent": "#4F6B45",
+        "sole": "#B5652E",
+        "upper": "#4F6B45"
+      }
+    },
+    {
+      "color": "Navy / Gum",
+      "zones": {
+        "accent": "#262D52",
+        "sole": "#B5652E",
+        "upper": "#262D52"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "kix-pacer-2",
+  "madeFromColor": "Ocean Blue",
+  "rotateYDegrees": 0,
+  "zones": [
+    "upper",
+    "sole",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Mesh upper and laces"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "sole",
+      "label": "Outsole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Heel counter"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "sole",
+      "label": "Midsole"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "accent",
+      "label": "Pull tab"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Graphite / Volt",
+      "zones": {
+        "accent": "#4A4D52",
+        "sole": "#3A3D42",
+        "upper": "#4A4D52"
+      }
+    },
+    {
+      "color": "Ocean Blue",
+      "zones": {
+        "accent": "#4C8BA0",
+        "sole": "#4C8BA0",
+        "upper": "#4C8BA0"
+      }
+    }
+  ]
+}

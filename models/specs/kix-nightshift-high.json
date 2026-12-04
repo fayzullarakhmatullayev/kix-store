@@ -1,0 +1,52 @@
+{
+  "slug": "kix-nightshift-high",
+  "madeFromColor": "Black / White",
+  "rotateYDegrees": 180,
+  "zones": [
+    "upper",
+    "sole"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "upper",
+      "label": "Upper, collar and laces"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "sole",
+      "label": "Midsole"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "sole",
+      "label": "Forefoot outsole"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "sole",
+      "label": "Heel outsole"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "sole",
+      "label": "Arch shank"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Black / White",
+      "zones": {
+        "sole": "#F4F4F2",
+        "upper": "#151515"
+      }
+    },
+    {
+      "color": "Black / Crimson",
+      "zones": {
+        "sole": "#1C1C1C",
+        "upper": "#151515"
+      }
+    }
+  ]
+}

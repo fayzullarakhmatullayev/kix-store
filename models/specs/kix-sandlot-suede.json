@@ -1,0 +1,60 @@
+{
+  "slug": "kix-sandlot-suede",
+  "madeFromColor": "Wheat",
+  "rotateYDegrees": 0,
+  "zones": [
+    "sole",
+    "upper",
+    "accent"
+  ],
+  "parts": [
+    {
+      "node": "tripo_part_0",
+      "zone": "sole",
+      "label": "Cupsole"
+    },
+    {
+      "node": "tripo_part_1",
+      "zone": "upper",
+      "label": "Suede upper and laces"
+    },
+    {
+      "node": "tripo_part_2",
+      "zone": "accent",
+      "label": "Heel panel"
+    },
+    {
+      "node": "tripo_part_3",
+      "zone": "accent",
+      "label": "Collar"
+    },
+    {
+      "node": "tripo_part_4",
+      "zone": "accent",
+      "label": "Heel collar"
+    },
+    {
+      "node": "tripo_part_5",
+      "zone": "accent",
+      "label": "Collar lining"
+    }
+  ],
+  "presets": [
+    {
+      "color": "Wheat",
+      "zones": {
+        "accent": "#C99242",
+        "sole": "#B57A3F",
+        "upper": "#C99242"
+      }
+    },
+    {
+      "color": "Mocha",
+      "zones": {
+        "accent": "#7A5238",
+        "sole": "#6E4B34",
+        "upper": "#7A5238"
+      }
+    }
+  ]
+}
