@@ -1,6 +1,6 @@
 # 07 · Explore page (shop and category) on real Wix data
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -124,4 +124,36 @@ A shopper can browse the whole Kix catalog at `/shop`, or one category at `/cate
 
 ## Result
 
-Filled at close-out.
+Built as planned: `/shop` and `/category/<slug>` on real Wix data, with the selection in the address. The server renders it, so a shared link opens already filtered, even without scripts. Checks: `npm run check` and `npm run build` pass. The interaction script showed each control changing the grid, the count and the address; it also covered Clear filters, error with Try again, the empty category state, and the shared link. The phone sheet test, the 404 test and regressions also passed: home matches the live screenshots pixel for pixel, apart from Wix's "Built on Wix" badge, and the top of `/design-system` is unchanged.
+
+**Differed from the plan**
+
+- **Design pass:**
+  - The design's sidebar is white with a faint 2px divider, not a gray panel.
+  - Its tiles have square corners and a 48px bag button set into the right edge: ProductCard gains `flat` (Astro and React).
+  - The slider handle is 12px, not 16px.
+- **Added "All sneakers"** (→ `/shop`) at the top of the sport list. The kit's ShopView rule requires a way back to all products, which the design doesn't show.
+- **One new color token,** `--color-field-muted` `#f2f2f2` for the search field (pixel-sampled). The plan said no new colors.
+- **Extra shared files:**
+  - `ExploreChrome.astro`: header, island and footer for both pages.
+  - `productPrice.ts`: card price and badge logic, shared by the Astro card and its twin.
+  - `src/data/footer.ts`: the footer content, moved out of `index.astro`.
+  - The React `IconButton` gains `href`, and a `filter` icon was added.
+- **Kit behavior worked around in the island, not in kit files:**
+  - `useShop().loading` turns false as soon as a query *starts*: `query()` sets the page key before the answer. So a query is in flight while `total` is null and the previous products are still on screen. Dimming, the live count and the test's waits use that.
+  - `searchCatalog`'s count ignores the search term, so "4 sneakers" showed for a 1-product search. When everything fits on one page, the count is the products returned, on the server too.
+- **Duplicate SEO tags:** Wix adds its own default SEO tags (`wix-seo-tag`, e.g. "Category | Kix") to every page, the home page included. Pages therefore carry two `<title>`s; ours (`wix-seo-tags`, from `<SEO.Tags>` or Layout) comes first, and browsers use the first.
+
+**Remaining differences from the design (decisions)**
+
+- The standard header bar; in the design, the sidebar runs up beside the logo.
+- A sort select is added; ratings are omitted.
+- The design's Football category doesn't exist in our store.
+- Square tiles: the design's tiles are 245×240.
+- Estimated from the image: sidebar 18rem, gaps, the 22px swatches and their spacing, and the slider size.
+
+**Lessons**
+
+- The kit's shop store reports `loading: false` during a query. Read "in flight" from `total === null` plus an unchanged product list.
+- Wix's product count doesn't apply the search expression.
+- Wix injects default SEO tags on every page, so keep ours first in `<head>`.
