@@ -49,7 +49,7 @@ const { label, sections, sport, recommendations } = await getProductPageData(pro
 			recommendations.length > 0 && (
 				<section class="pdp-rule pdp-recs" aria-labelledby="pdp-recs">
 					<SectionHeader id="pdp-recs" title="You Might Also Like" level="h3" action={sport ? { label: 'View All', href: `/category/${sport.slug}` } : undefined} class="pdp-recs__head" />
-					<div class="pdp-recs__grid">
+					<div class="pdp-recs__grid" data-track-list="recommendations">
 						{recommendations.map((p) => (
 							<ProductCard product={p} ratio="landscape" flat sizes="(min-width: 1024px) 22vw, 50vw" />
 						))}

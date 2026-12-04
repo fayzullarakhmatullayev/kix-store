@@ -37,6 +37,7 @@ export function ProductCard({
 	const price = cardPrice(product);
 	return (
 		<article
+			data-product-id={product.id}
 			className={cx(
 				'product-card',
 				layout === 'inline' && 'product-card--inline',

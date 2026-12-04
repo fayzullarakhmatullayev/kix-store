@@ -10,6 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { SORTS, useShop } from '../../hooks/storefront/useShop';
+import { reportError, track, type EventCatalog } from '../../scripts/analytics';
 import type { CatalogSort } from '../../wix/storefront/catalog';
 import type { Category, Facet, PriceRange, ProductSummary } from '../../wix/storefront/types';
 import { Alert } from '../ui/react/Alert';
@@ -110,14 +111,50 @@ export default function ExploreView(props: ExploreViewProps) {
 	const price: [number, number] | null = priceRange
 		? [Math.min(Math.max(minPrice ?? priceRange.min, priceRange.min), priceRange.max), Math.max(Math.min(maxPrice ?? priceRange.max, priceRange.max), priceRange.min)]
 		: null;
+	// Analytics (plan 09): one event per shopper change, never the search term.
+	const categoryKey = category?.slug ?? 'all';
+	const trackFilter = (filter: EventCatalog['products_filtered']['filter'], next: Partial<Omit<EventCatalog['products_filtered'], 'filter' | 'category'>> = {}) =>
+		track('products_filtered', {
+			filter,
+			category: categoryKey,
+			colors_count: selectedChoiceIds.length,
+			has_price_range: minPrice != null || maxPrice != null,
+			sort,
+			...next,
+		});
+	// The products on screen when a search was made; the event waits for the next set to land.
+	const searchFrom = useRef<ProductSummary[] | null | undefined>(undefined);
+	useEffect(() => {
+		if (searchFrom.current === undefined || inFlight || !shop.products || shop.products === searchFrom.current || shop.error) return;
+		searchFrom.current = undefined;
+		const count = shop.hasMore && shop.total !== null ? shop.total : shop.products.length;
+		track('products_searched', { category: categoryKey, result_count: count, has_results: count > 0 });
+	}, [inFlight, shop.products, shop.error, shop.hasMore, shop.total, categoryKey]);
+	useEffect(() => {
+		if (acted && shop.error) reportError(new Error(shop.error), { area: 'explore' });
+	}, [acted, shop.error]);
+
 	const commitPrice = act(([lo, hi]: [number, number]) => {
 		if (!priceRange) return;
 		shop.setFilters({ ...shop.filters, minPrice: lo > priceRange.min ? lo : undefined, maxPrice: hi < priceRange.max ? hi : undefined });
+		trackFilter('price', { has_price_range: lo > priceRange.min || hi < priceRange.max });
 	});
-	const applySearch = act((term: string) => shop.setFilters({ ...shop.filters, search: term || undefined }));
-	const toggleColor = act((id: string) => shop.toggleChoice(id));
-	const changeSort = act((value: string) => shop.setSort(value as CatalogSort));
-	const clearFilters = act(() => shop.clearFilters());
+	const applySearch = act((term: string) => {
+		shop.setFilters({ ...shop.filters, search: term || undefined });
+		searchFrom.current = term ? shop.products : undefined;
+	});
+	const toggleColor = act((id: string) => {
+		shop.toggleChoice(id);
+		trackFilter('color', { colors_count: selectedChoiceIds.length + (selectedChoiceIds.includes(id) ? -1 : 1) });
+	});
+	const changeSort = act((value: string) => {
+		shop.setSort(value as CatalogSort);
+		trackFilter('sort', { sort: value });
+	});
+	const clearFilters = act(() => {
+		shop.clearFilters();
+		trackFilter('clear', { colors_count: 0, has_price_range: false });
+	});
 	const retry = act(() => shop.retry());
 
 	const filters = (prefix: string) => (
@@ -185,7 +222,7 @@ export default function ExploreView(props: ExploreViewProps) {
 	} else {
 		results = (
 			<>
-				<div className="explore__grid">
+				<div className="explore__grid" data-track-list="explore">
 					{products.map((p, i) => (
 						<ProductCard key={p.id} product={p} layout="inline" ratio="square" stackOnPhone flat sizes="(min-width: 1024px) 24vw, 50vw" eager={i < 3} />
 					))}

@@ -99,12 +99,16 @@ const noteId = `nl-${Math.random().toString(36).slice(2, 9)}`;
 </footer>
 
 <script>
-	// Placeholder: never sends. Replace with a real submit when the newsletter is wired.
+	import { track } from '../../scripts/analytics';
+
+	// Placeholder: never sends the address. Replace with a real submit when the newsletter is wired.
+	// Analytics counts submissions (demand for a real newsletter), with no field values.
 	document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
 		form.addEventListener('submit', (e) => {
 			e.preventDefault();
 			const note = form.querySelector<HTMLElement>('[aria-live]');
 			if (note) note.hidden = false;
+			track('newsletter_submitted', {});
 		});
 	});
 </script>

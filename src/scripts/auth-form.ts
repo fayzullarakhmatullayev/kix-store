@@ -19,7 +19,7 @@
  * (Wix's signup takes credentials only).
  */
 import { getMemberState, login, register, subscribeMember, verifyEmail } from '../wix/members/member-store';
-import { clearPendingAuth, trackAfterAuth } from './analytics';
+import { clearPendingAuth, reportError, trackAfterAuth } from './analytics';
 import type { LoginResult } from '../wix/members/auth';
 
 type Control = HTMLInputElement;
@@ -208,10 +208,16 @@ export function initAuthForm(form: HTMLFormElement) {
 				trackAfterAuth({ name: 'signed_in', props: { method: 'email' } });
 				handle(await login(email, password, { returnTo }), form, submit);
 			}
-		} catch {
+		} catch (e) {
+			reportAuthError(e);
 			fail(form, submit);
 		}
 	});
+
+	// The SDK's error can echo the request (email, code): report only its type.
+	function reportAuthError(e: unknown) {
+		reportError(new Error(`auth request failed (${e instanceof Error ? e.name : typeof e})`), { area: 'auth' });
+	}
 
 	// Google: a plain link to /api/auth/login?idp=google (the browser navigates); just show it's working.
 	google?.addEventListener('click', () => {
@@ -237,7 +243,8 @@ export function initAuthForm(form: HTMLFormElement) {
 					{ name: 'email_verified', props: {} },
 				);
 				handle(await verifyEmail(value(verifyForm, 'code')), verifyForm, verifyButton);
-			} catch {
+			} catch (e) {
+				reportAuthError(e);
 				fail(verifyForm, verifyButton);
 			}
 		});

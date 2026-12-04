@@ -9,6 +9,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { useProductDetail } from '../../hooks/storefront/useProductDetail';
+import { reportError, track } from '../../scripts/analytics';
 import { formatPrice } from '../../data/store';
 import type { ProductSections } from '../../data/product';
 import { imgAttrs, imgSrc, mediaKey } from '../../wix/media';
@@ -57,6 +58,7 @@ export default function ProductDetailView({ initial, label, sections }: ProductD
 	useEffect(() => {
 		if (colorGroup && preColor && !colorGroup.choices.some((c) => c.selected)) d.selectOption(colorGroup.id, preColor.choiceId);
 		setHydrated(true);
+		track('product_viewed', { product_id: initial.id, product_slug: initial.slug, price: initial.priceAmount ?? null, currency: 'USD', color: preColor?.name ?? null });
 		// once, on mount
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -82,9 +84,21 @@ export default function ProductDetailView({ initial, label, sections }: ProductD
 	const addToCart = async () => {
 		try {
 			await d.add();
+			track('product_added_to_cart', {
+				product_id: product.id,
+				product_slug: product.slug,
+				variant_id: d.variant?.variantId ?? null,
+				color: color?.name ?? null,
+				size: size?.name ?? null,
+				price: d.variant?.priceAmount ?? product.priceAmount ?? null,
+				currency: 'USD',
+				quantity: 1,
+			});
 			setAdded(`Added to cart · ${[size && `Size ${size.name}`, color?.name].filter(Boolean).join(', ')}`);
-		} catch {
+		} catch (e) {
 			// the hook records the message in d.error
+			track('add_to_cart_failed', { product_id: product.id });
+			reportError(e, { area: 'add_to_cart' });
 		}
 	};
 
@@ -129,7 +143,11 @@ export default function ProductDetailView({ initial, label, sections }: ProductD
 					/>
 					<div className="pdp-gallery__main tone-sand">
 						{shown && <img {...main} loading="eager" alt={color ? `${product.name} in ${color.name}` : product.name} width={640} height={640} className="pdp-gallery__img" />}
-						<IconButton icon="expand" label="Enlarge photo" variant="round" className="pdp-gallery__zoom" onClick={() => zoomRef.current?.showModal()} />
+						<IconButton icon="expand" label="Enlarge photo" variant="round" className="pdp-gallery__zoom" onClick={() => {
+								zoomRef.current?.showModal();
+								track('product_photo_zoomed', { product_id: product.id });
+							}}
+						/>
 						{gallery.length > 1 && (
 							<>
 								<IconButton icon="chevron-left" label="Previous photo" variant="round" className="pdp-gallery__prev" onClick={() => step(-1)} />
@@ -173,7 +191,11 @@ export default function ProductDetailView({ initial, label, sections }: ProductD
 								name="pdp-color"
 								label={colorGroup.name}
 								value={color?.choiceId ?? null}
-								onChange={(id) => d.selectOption(colorGroup.id, id)}
+								onChange={(id) => {
+									d.selectOption(colorGroup.id, id);
+									const name = colorGroup.choices.find((c) => c.choiceId === id)?.name;
+									if (name) track('product_color_selected', { product_id: product.id, color: name });
+								}}
 								options={colorGroup.choices.map((c) => ({ value: c.choiceId, label: c.name, hex: c.colorCode ?? '#d2d1d0', available: c.exists && c.inStock }))}
 							/>
 						</div>
@@ -184,7 +206,11 @@ export default function ProductDetailView({ initial, label, sections }: ProductD
 							name="pdp-size"
 							label={sizeGroup.name}
 							value={size?.choiceId ?? null}
-							onChange={(id) => d.selectOption(sizeGroup.id, id)}
+							onChange={(id) => {
+								d.selectOption(sizeGroup.id, id);
+								const name = sizeGroup.choices.find((c) => c.choiceId === id)?.name;
+								if (name) track('product_size_selected', { product_id: product.id, size: name });
+							}}
 							options={sizeGroup.choices.map((c) => ({ value: c.choiceId, label: c.name, available: c.exists && c.inStock }))}
 							className="pdp-pick"
 						/>

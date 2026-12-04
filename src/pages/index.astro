@@ -57,7 +57,7 @@ const perks = [
 					{newArrivals.failed ? (
 						<Alert variant="info">{unavailable}</Alert>
 					) : (
-						<div class="home-grid home-grid--new">
+						<div class="home-grid home-grid--new" data-track-list="home_new">
 							{newArrivals.items.map((p) => <ProductCard product={p} layout="inline" ratio="wide" sizes="(min-width: 768px) 33vw, 80vw" />)}
 						</div>
 					)}
@@ -76,7 +76,7 @@ const perks = [
 					{popular.failed ? (
 						<Alert variant="info">{unavailable}</Alert>
 					) : (
-						<div class="home-grid home-grid--popular">
+						<div class="home-grid home-grid--popular" data-track-list="home_popular">
 							{popular.items.map((p) => <ProductCard product={p} ratio="square" sizes="(min-width: 768px) 25vw, 50vw" />)}
 						</div>
 					)}
