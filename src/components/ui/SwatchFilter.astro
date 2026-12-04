@@ -1,0 +1,33 @@
+---
+/**
+ * Color filter: multi-select round swatches (checkboxes), small dots in rows of five. Each color
+ * is named in a tooltip and for screen readers. Hex values are product color data, not UI styling.
+ */
+import { isLightHex } from './swatch';
+import { swatchClass } from './variants';
+import type { SwatchOption } from './ColorSwatch.astro';
+
+interface Props {
+	name: string;
+	label?: string;
+	options: SwatchOption[];
+	/** Selected values. */
+	value?: string[];
+	class?: string;
+}
+
+const { name, label = 'Color', options, value = [], class: className } = Astro.props;
+---
+
+<fieldset class:list={['swatches', 'swatches--filter', className]}>
+	<legend class="visually-hidden">{label}</legend>
+	{
+		options.map((o) => (
+			<label class:list={[swatchClass, isLightHex(o.hex) && 'swatch--light']} title={o.label}>
+				<input type="checkbox" name={name} value={o.value} checked={value.includes(o.value)} class="visually-hidden" />
+				<span class="swatch__dot" style={`background-color: ${o.hex}`} />
+				<span class="visually-hidden">{o.label}</span>
+			</label>
+		))
+	}
+</fieldset>

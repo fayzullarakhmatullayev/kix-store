@@ -132,6 +132,12 @@
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
+.ds-card-demo {
+  max-width: 20rem;
+}
+.ds-twins__title {
+  margin-block: 2rem 1rem;
+}
 
 /* Phone: stack panels in the sheet's reading order */
 @media (max-width: 1023px) {

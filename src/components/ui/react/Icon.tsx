@@ -27,6 +27,7 @@ import {
 	Share,
 	ShieldCheck,
 	ShoppingBag,
+	SlidersHorizontal,
 	SquarePen,
 	Star,
 	Truck,
@@ -70,6 +71,7 @@ const icons: Record<IconName, LucideIcon> = {
 	check: Check,
 	loader: LoaderCircle,
 	alert: CircleExclamationPoint,
+	filter: SlidersHorizontal,
 };
 
 export interface IconProps {

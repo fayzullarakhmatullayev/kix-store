@@ -30,6 +30,7 @@ import {
 	Share,
 	ShieldCheck,
 	ShoppingBag,
+	SlidersHorizontal,
 	SquarePen,
 	Star,
 	Truck,
@@ -70,6 +71,7 @@ export const icons = {
 	check: Check,
 	loader: LoaderCircle,
 	alert: CircleExclamationPoint,
+	filter: SlidersHorizontal,
 } as const;
 
 export type IconName = keyof typeof icons;

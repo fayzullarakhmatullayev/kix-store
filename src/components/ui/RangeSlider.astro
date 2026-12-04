@@ -1,0 +1,59 @@
+---
+/**
+ * Two-handle range slider (price filter): two native range inputs over one track, the chosen
+ * values shown above the ends. The inline script keeps the fill and labels in step while a
+ * handle moves; a page listens for the inputs' native `change` to apply the range.
+ */
+import { formatPrice } from '../../data/store';
+
+interface Props {
+	/** Group name ("Price"). */
+	label: string;
+	min: number;
+	max: number;
+	step?: number;
+	/** Selected [low, high]; defaults to the bounds. */
+	value?: [number, number];
+	class?: string;
+}
+
+const { label, min, max, step = 1, value = [min, max], class: className } = Astro.props;
+const span = max - min || 1;
+const [lo, hi] = value;
+---
+
+<div class:list={['range', className]} role="group" aria-label={label} data-range style={`--from: ${(lo - min) / span}; --to: ${(hi - min) / span}`}>
+	<div class="range__values" aria-hidden="true">
+		<span data-range-low>{formatPrice(lo)}</span>
+		<span data-range-high>{formatPrice(hi)}</span>
+	</div>
+	<div class="range__track">
+		<span class="range__fill"></span>
+		<input type="range" class="range__input" min={min} max={max} step={step} value={lo} aria-label={`Minimum ${label.toLowerCase()}`} aria-valuetext={formatPrice(lo)} data-range-input="low" />
+		<input type="range" class="range__input" min={min} max={max} step={step} value={hi} aria-label={`Maximum ${label.toLowerCase()}`} aria-valuetext={formatPrice(hi)} data-range-input="high" />
+	</div>
+</div>
+
+<script>
+	import { formatPrice } from '../../data/store';
+
+	document.querySelectorAll<HTMLElement>('[data-range]').forEach((root) => {
+		const low = root.querySelector<HTMLInputElement>('[data-range-input="low"]')!;
+		const high = root.querySelector<HTMLInputElement>('[data-range-input="high"]')!;
+		const min = Number(low.min);
+		const span = Number(low.max) - min || 1;
+		const sync = (moved: HTMLInputElement) => {
+			// Handles can't cross: the moved one stops at the other.
+			if (Number(low.value) > Number(high.value)) moved.value = moved === low ? high.value : low.value;
+			root.style.setProperty('--from', String((Number(low.value) - min) / span));
+			root.style.setProperty('--to', String((Number(high.value) - min) / span));
+			for (const [input, attr] of [[low, 'data-range-low'], [high, 'data-range-high']] as const) {
+				const text = formatPrice(Number(input.value));
+				input.setAttribute('aria-valuetext', text);
+				root.querySelector(`[${attr}]`)!.textContent = text;
+			}
+		};
+		low.addEventListener('input', () => sync(low));
+		high.addEventListener('input', () => sync(high));
+	});
+</script>

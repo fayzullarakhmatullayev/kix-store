@@ -1,10 +1,10 @@
 ---
 import type { ProductSummary } from '../../wix/storefront/types';
 import { imgAttrs } from '../../wix/media';
-import { formatPrice } from '../../data/store';
 import Badge from './Badge.astro';
 import IconButton from './IconButton.astro';
 import Rating from './Rating.astro';
+import { cardHeightRatio, cardPrice } from './productPrice';
 import type { ProductCardLayout, ProductCardRatio, ProductTone } from './variants';
 
 interface Props {
@@ -16,6 +16,8 @@ interface Props {
 	href?: string;
 	/** 'inline' puts name and price on one row (home New Arrivals). */
 	layout?: ProductCardLayout;
+	/** With 'inline': stack name over price on phones. */
+	stackOnPhone?: boolean;
 	/** Tile shape: 'tile' 192:156 (sheet), 'wide' 214:190, 'square'. */
 	ratio?: ProductCardRatio;
 	/** The width the tile renders at (img `sizes`), so Wix serves a fitting file. */
@@ -25,25 +27,32 @@ interface Props {
 	class?: string;
 }
 
-const { product, tone = 'sand', rating, layout = 'stacked', ratio = 'tile', sizes = '(min-width: 1024px) 25vw, 50vw', href = `/products/${product.slug}`, eager = false, class: className } = Astro.props;
-// Tile height/width per ratio (tokens --ratio-product-tile, --ratio-tile-wide, --ratio-square).
-const heightRatio = { tile: 156 / 192, wide: 190 / 214, square: 1 }[ratio];
+const {
+	product,
+	tone = 'sand',
+	rating,
+	layout = 'stacked',
+	stackOnPhone = false,
+	ratio = 'tile',
+	sizes = '(min-width: 1024px) 25vw, 50vw',
+	href = `/products/${product.slug}`,
+	eager = false,
+	class: className,
+} = Astro.props;
+const heightRatio = cardHeightRatio[ratio];
 const img = imgAttrs(product.imageUrl, sizes, heightRatio);
-
-// Prices: Wix's numeric amounts formatted like the design ("$229"); the preformatted strings only
-// when a DTO has no amounts (mock data).
-const legacyAmount = (s: string | null) => (s && /^\$?\d+(\.\d+)?$/.test(s.trim()) ? Number(s.replace('$', '')) : Number.NaN);
-const now = product.priceAmount ?? legacyAmount(product.price);
-const was = product.compareAtAmount ?? legacyAmount(product.compareAtPrice);
-const discount = Number.isFinite(was) && Number.isFinite(now) && was > now ? Math.round((1 - now / was) * 100) : 0;
-const priceText = product.priceAmount != null ? formatPrice(product.priceAmount) : product.price;
-const maxText = product.maxPriceAmount != null ? formatPrice(product.maxPriceAmount) : product.maxPrice;
-const wasText = product.compareAtAmount != null ? formatPrice(product.compareAtAmount) : product.compareAtPrice;
-const ribbon = product.ribbons[0] ?? product.ribbon;
-const range = product.priceAmount != null && product.maxPriceAmount != null ? product.priceAmount !== product.maxPriceAmount : product.price !== product.maxPrice;
+const price = cardPrice(product);
 ---
 
-<article class:list={['product-card', layout === 'inline' && 'product-card--inline', ratio !== 'tile' && `product-card--${ratio}`, className]}>
+<article
+	class:list={[
+		'product-card',
+		layout === 'inline' && 'product-card--inline',
+		stackOnPhone && 'product-card--stack-sm',
+		ratio !== 'tile' && `product-card--${ratio}`,
+		className,
+	]}
+>
 	<div class:list={['product-card__media', `tone-${tone}`]}>
 		<a href={href} tabindex="-1" aria-hidden="true">
 			{
@@ -53,31 +62,34 @@ const range = product.priceAmount != null && product.maxPriceAmount != null ? pr
 			}
 		</a>
 		{
-			discount > 0 ? (
-				<Badge corner variant="discount" class="product-card__badge">{discount}% off</Badge>
-			) : ribbon ? (
-				<Badge corner variant="new" class="product-card__badge">{ribbon}</Badge>
-			) : null
+			price.badge && (
+				<Badge corner variant={price.badge.variant} class="product-card__badge">
+					{price.badge.text}
+				</Badge>
+			)
 		}
 		<IconButton icon="bag" label={`Choose a size for ${product.name}`} variant="solid" size="sm" href={href} class="product-card__quick" />
 	</div>
 	<div class="product-card__info">
-	<h3 class="product-card__name"><a href={href}>{product.name}</a></h3>
-	<p class="product-card__price">
-		{product.fromPrice && 'From '}
-		{
-			wasText ? (
-				<>
-					<span class="product-card__sale">{priceText}</span>
-					<s class="product-card__was"><span class="visually-hidden">was </span>{wasText}</s>
-				</>
-			) : range ? (
-				`${priceText} – ${maxText}`
-			) : (
-				priceText
-			)
-		}
-	</p>
+		<h3 class="product-card__name"><a href={href}>{product.name}</a></h3>
+		<p class="product-card__price">
+			{price.from && 'From '}
+			{
+				price.was ? (
+					<>
+						<span class="product-card__sale">{price.now}</span>
+						<s class="product-card__was">
+							<span class="visually-hidden">was </span>
+							{price.was}
+						</s>
+					</>
+				) : price.max ? (
+					`${price.now} – ${price.max}`
+				) : (
+					price.now
+				)
+			}
+		</p>
 	</div>
 	{typeof rating === 'number' && <Rating value={rating} class="product-card__rating" />}
 </article>

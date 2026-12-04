@@ -1,0 +1,28 @@
+---
+/**
+ * Search box with an attached square search button (explore design). A real GET form: without
+ * scripts it submits `name` to `action`, so the page can read the term from its address.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+	/** Accessible name of the input. */
+	label: string;
+	placeholder?: string;
+	name?: string;
+	value?: string;
+	action?: string;
+	class?: string;
+}
+
+const { label, placeholder = 'Search', name = 'q', value = '', action, class: className } = Astro.props;
+const inputId = `search-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<form role="search" method="get" action={action} class:list={['search-field', className]}>
+	<label for={inputId} class="visually-hidden">{label}</label>
+	<input id={inputId} type="search" name={name} value={value} placeholder={placeholder} maxlength="100" autocomplete="off" class="search-field__input" />
+	<button type="submit" class="search-field__btn" aria-label="Search">
+		<Icon name="search" />
+	</button>
+</form>

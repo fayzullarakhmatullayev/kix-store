@@ -15,6 +15,12 @@ import type { IconName } from '../components/ui/icons';
 import type { ProductTone } from '../components/ui/variants';
 import { mockProducts, sampleRatings } from '../data/mock';
 import TwinsDemo from '../components/ui/react/TwinsDemo';
+import FilterTwinsDemo from '../components/ui/react/FilterTwinsDemo';
+import Alert from '../components/ui/Alert.astro';
+import RangeSlider from '../components/ui/RangeSlider.astro';
+import SearchField from '../components/ui/SearchField.astro';
+import Skeleton from '../components/ui/Skeleton.astro';
+import SwatchFilter from '../components/ui/SwatchFilter.astro';
 
 import ColorSwatch, { type SwatchOption } from '../components/ui/ColorSwatch.astro';
 import SizeSelector from '../components/ui/SizeSelector.astro';
@@ -49,6 +55,11 @@ const navLinks: NavLink[] = [
 	{ label: 'Membership', href: '#' },
 ];
 const sports = ['All', 'Running', 'Basketball', 'Skate', 'Training', 'Lifestyle'].map((s) => ({ value: s.toLowerCase(), label: s }));
+const sportLinks = [
+	{ label: 'Lifestyle (4)', href: '#', current: true },
+	{ label: 'Running (3)', href: '#' },
+	{ label: 'Basketball (2)', href: '#' },
+]
 const sizes =['7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '12'];
 
 const brandColors = [
@@ -268,6 +279,20 @@ const sheetIcons: IconName[] = [
 					<ThumbnailStrip name="astro-twin-view" items={views} />
 				</div>
 				<TwinsDemo client:visible swatches={swatches} sizes={sizes} views={views} />
+			</div>
+			<h3 class="panel__subtitle ds-twins__title">Explore filters and cards</h3>
+			<div class="ds-twins">
+				<div class="ds-stack" data-astro-side>
+					<SearchField label="Search sneakers" placeholder="Search" action="#" />
+					<FilterChips label="Sneaker categories" links={sportLinks} />
+					<RangeSlider label="Price" min={95} max={229} value={[95, 229]} />
+					<SwatchFilter name="astro-twin-filter" options={swatches} value={['team-red']} />
+					<ProductCard product={mockProducts[1]} layout="inline" ratio="square" stackOnPhone eager class="ds-card-demo" />
+					<Skeleton lines={2} />
+					<Alert>We couldn’t load sneakers right now.</Alert>
+					<Select label="Sort by" options={[{ value: 'featured', label: 'Default order' }, { value: 'priceAsc', label: 'Price: low to high' }]} />
+				</div>
+				<FilterTwinsDemo client:visible swatches={swatches} product={mockProducts[1]} links={sportLinks} />
 			</div>
 		</section>
 	</main>
