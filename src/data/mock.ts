@@ -4,7 +4,7 @@
  * Values marked SAMPLE are not real (no ribbon, sale or review data exists yet) and may only
  * be shown on /design-system to demonstrate a state.
  */
-import type { Category, ProductSummary } from './storefront-types';
+import type { ProductSummary } from './storefront-types';
 
 function product(p: Partial<ProductSummary> & Pick<ProductSummary, 'id' | 'slug' | 'name' | 'price' | 'imageUrl'>): ProductSummary {
 	return {
@@ -73,48 +73,3 @@ export const sampleRatings: Record<string, number> = {
 	'mock-kix-sandlot-suede': 3.5,
 	'mock-kix-strap-high-lx': 4.5,
 };
-
-/* ─── Catalog mock for live pages (no SAMPLE values) ───────────────────────────────────── */
-
-const catalogProduct = (slug: string, name: string, price: string, photo: string, swatches: string[]) =>
-	product({ id: `mock-${slug}`, slug, name, price, imageUrl: `/mock/products/${slug}/${photo}.webp`, swatches });
-
-/** Real Kix catalog products (.seed/kix-catalog), keyed by slug. */
-export const mockProductsBySlug: Record<string, ProductSummary> = Object.fromEntries(
-	[
-		catalogProduct('kix-court-1-retro', 'Kix Court 1 Retro', '$229', 'team-red-white', ['#B3202A', '#1F1F1F']),
-		catalogProduct('kix-summit-high', 'Kix Summit High', '$139', 'forest-gum', ['#2F4A3A', '#1F2A44']),
-		catalogProduct('kix-strap-high-lx', 'Kix Strap High LX', '$179', 'berry-pink-foam', ['#A3194F', '#6B1F2E']),
-		catalogProduct('kix-nightshift-high', 'Kix Nightshift High', '$189', 'black-white', ['#151515', '#8E1B24']),
-		catalogProduct('kix-sandlot-suede', 'Kix Sandlot Suede', '$119', 'wheat', ['#C8955A', '#6E4B34']),
-		catalogProduct('kix-meridian-premium', 'Kix Meridian Premium', '$159', 'sail-black', ['#EDE6D6', '#A9C2A4']),
-		catalogProduct('kix-orbit-high', 'Kix Orbit High', '$119', 'grape-teal', ['#5B2A86', '#F2B5C4']),
-	].map((p) => [p.slug, p]),
-);
-
-const sportCategory = (slug: string, name: string, index: number, productCount: number): Category => ({
-	id: `mock-${slug}`,
-	slug,
-	name,
-	description: '',
-	imageUrl: `/mock/categories/${slug}.webp`,
-	parentId: 'mock-sports',
-	index,
-	productCount,
-	breadcrumbs: [],
-});
-
-/** The catalog's sport subcategories (parent: Sports), in the home design's order. */
-export const mockCategories: Category[] = [
-	sportCategory('lifestyle', 'Lifestyle', 0, 4),
-	sportCategory('running', 'Running', 1, 2),
-	sportCategory('basketball', 'Basketball', 2, 2),
-	sportCategory('skate', 'Skate', 3, 2),
-	sportCategory('training', 'Training', 4, 2),
-];
-
-/** The catalog's curated lists, by product slug. */
-export const mockCuratedLists = {
-	'new-arrivals': ['kix-court-1-retro', 'kix-summit-high', 'kix-strap-high-lx'],
-	popular: ['kix-nightshift-high', 'kix-sandlot-suede', 'kix-meridian-premium', 'kix-orbit-high'],
-} as const;

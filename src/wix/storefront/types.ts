@@ -18,6 +18,14 @@ export interface ProductSummary {
   /** Highest variant price, formatted — differs from `price` when variants are priced differently. */
   maxPrice: string;
   /**
+   * Kix extension (plan 07): the same prices as plain numbers in the site currency, so a surface
+   * can format them itself (Wix's formattedAmount follows the site's regional settings).
+   * null when Wix didn't send an amount.
+   */
+  priceAmount?: number | null;
+  maxPriceAmount?: number | null;
+  compareAtAmount?: number | null;
+  /**
    * The cheapest variant is discounted AND variants are priced differently: the discounted
    * maximum is unknown until the PDP loads the variants, so render "From {price}" (no maxPrice,
    * no struck price). `maxPrice` equals `price` then.

@@ -318,6 +318,12 @@ export function sellingPrice(price: Raw | undefined): { current?: Raw; original?
   return { current: price?.actualPrice, original: price?.compareAtPrice };
 }
 
+/** A Wix money value's amount as a number (Kix extension, plan 07); null when absent. */
+export function amountOf(money: Raw | undefined): number | null {
+  const n = Number(money?.amount);
+  return money?.amount !== undefined && money?.amount !== "" && Number.isFinite(n) ? n : null;
+}
+
 /** The struck price only when it is real and higher than what the buyer pays. */
 export function strike(original: Raw | undefined, current: Raw | undefined): string | null {
   const o = Number(original?.amount), c = Number(current?.amount);
@@ -394,6 +400,10 @@ export function toSummary(raw: Raw, imgSrc: ImgSrc, mediaKey: MediaKey): Product
     name: raw.name ?? "",
     price,
     maxPrice: fromPrice ? price : max?.formattedAmount ?? "",
+    // Kix extension (plan 07): numeric twins of the formatted prices above, same rules.
+    priceAmount: amountOf(current ?? min),
+    maxPriceAmount: fromPrice ? amountOf(current ?? min) : amountOf(max),
+    compareAtAmount: isRange || !strike(original ?? raw.compareAtPriceRange?.minValue, current ?? min) ? null : amountOf(original ?? raw.compareAtPriceRange?.minValue),
     fromPrice,
     compareAtPrice: isRange ? null : strike(original ?? raw.compareAtPriceRange?.minValue, current ?? min),
     discountNames: ((raw.discountInfo?.discountRuleNames ?? []) as unknown[]).filter((n): n is string => typeof n === "string" && n.length > 0),

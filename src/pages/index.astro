@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Alert from '../components/ui/Alert.astro';
 import CategoryTile from '../components/ui/CategoryTile.astro';
 import FeatureTile from '../components/ui/FeatureTile.astro';
 import ProductCard from '../components/ui/ProductCard.astro';
@@ -11,6 +12,8 @@ import { navLinks } from '../data/navigation';
 import { getHomeData } from '../data/home';
 
 const { hero, categories, newArrivals, banner, popular } = await getHomeData();
+// Shown in place of a store section whose read failed (an empty section is simply left out).
+const unavailable = 'We couldn’t load these sneakers right now. Refresh the page to try again.';
 
 
 // Kix's confirmed member policies (plan 02).
@@ -66,30 +69,54 @@ const footerColumns: FooterColumn[] = [
 			<PromoCarousel slides={hero} label="New releases" size="hero" eager />
 		</div>
 
-		<section class="home-section home-section--categories" aria-labelledby="home-categories">
-			<SectionHeader id="home-categories" title="Shop by Category" action={{ label: 'View All', href: '/category/sports' }} class="home-section__head" />
-			<div class="home-grid home-grid--categories">
-				{categories.map((c) => <CategoryTile category={c} />)}
-			</div>
-		</section>
+		{
+			(categories.items.length > 0 || categories.failed) && (
+				<section class="home-section home-section--categories" aria-labelledby="home-categories">
+					<SectionHeader id="home-categories" title="Shop by Category" action={{ label: 'View All', href: '/category/sports' }} class="home-section__head" />
+					{categories.failed ? (
+						<Alert variant="info">{unavailable}</Alert>
+					) : (
+						<div class="home-grid home-grid--categories">
+							{categories.items.map((c) => <CategoryTile category={c} />)}
+						</div>
+					)}
+				</section>
+			)
+		}
 
-		<section class="home-section home-section--new" aria-labelledby="home-new">
-			<SectionHeader id="home-new" title="New Arrivals" action={{ label: 'View All', href: '/category/new-arrivals' }} class="home-section__head" />
-			<div class="home-grid home-grid--new">
-				{newArrivals.map((p) => <ProductCard product={p} layout="inline" ratio="wide" />)}
-			</div>
-		</section>
+		{
+			(newArrivals.items.length > 0 || newArrivals.failed) && (
+				<section class="home-section home-section--new" aria-labelledby="home-new">
+					<SectionHeader id="home-new" title="New Arrivals" action={{ label: 'View All', href: '/category/new-arrivals' }} class="home-section__head" />
+					{newArrivals.failed ? (
+						<Alert variant="info">{unavailable}</Alert>
+					) : (
+						<div class="home-grid home-grid--new">
+							{newArrivals.items.map((p) => <ProductCard product={p} layout="inline" ratio="wide" sizes="(min-width: 768px) 33vw, 80vw" />)}
+						</div>
+					)}
+				</section>
+			)
+		}
 
 		<div class="home-gutter home-banner">
 			<PromoCarousel slides={banner} label="Collections" size="banner" />
 		</div>
 
-		<section class="home-section home-section--popular" aria-labelledby="home-popular">
-			<SectionHeader id="home-popular" title="Popular Right Now" action={{ label: 'View All', href: '/category/popular' }} class="home-section__head" />
-			<div class="home-grid home-grid--popular">
-				{popular.map((p) => <ProductCard product={p} ratio="square" />)}
-			</div>
-		</section>
+		{
+			(popular.items.length > 0 || popular.failed) && (
+				<section class="home-section home-section--popular" aria-labelledby="home-popular">
+					<SectionHeader id="home-popular" title="Popular Right Now" action={{ label: 'View All', href: '/category/popular' }} class="home-section__head" />
+					{popular.failed ? (
+						<Alert variant="info">{unavailable}</Alert>
+					) : (
+						<div class="home-grid home-grid--popular">
+							{popular.items.map((p) => <ProductCard product={p} ratio="square" sizes="(min-width: 768px) 25vw, 50vw" />)}
+						</div>
+					)}
+				</section>
+			)
+		}
 
 		<section class="home-section home-section--perks" aria-labelledby="home-perks">
 			<SectionHeader id="home-perks" title="Members Get More" level="h3" class="home-section__head" />

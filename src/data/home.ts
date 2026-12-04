@@ -1,27 +1,16 @@
 /**
- * Everything the home page shows, from one call. Today it reads mock data shaped like the
- * wix-headless-kit DTOs; wiring Wix is a swap inside getHomeData(), with no markup changes:
+ * Everything the home page shows, from one call (plans 02 and 07). Store data comes from Wix
+ * through the wix-headless-kit storefront data layer (src/wix/storefront/catalog.ts):
+ *   - categories: the children of "Sports", in the merchant's order, with their own images;
+ *   - New Arrivals and Popular: the products in those curated categories.
+ * About 7 backend calls in two parallel waves, well under the 20 sub-request limit.
+ * fetchCategories() never throws, so an empty list counts as a failure (AGENTS.md › Known gotchas).
  *
- *   const [all, newArrivals, popular] = await Promise.all([
- *     fetchCategories(),                        // kit: src/wix/storefront/catalog.ts
- *     fetchCategoryBySlug('new-arrivals'),
- *     fetchCategoryBySlug('popular'),
- *   ]);
- *   const sports = all.find((c) => c.slug === 'sports');
- *   categories = all.filter((c) => c.parentId === sports?.id).sort((a, b) => a.index - b.index);
- *   [newArrivals, popular] = await Promise.all([
- *     newArrivals ? fetchProductsByCategory(newArrivals.id, { limit: 3 }) : [],
- *     popular ? fetchProductsByCategory(popular.id, { limit: 4 }) : [],
- *   ]);
- *
- * About 5 backend calls, well under the 20 sub-request limit. fetchCategories() never throws:
- * treat an empty list as a failure (AGENTS.md › Known gotchas).
- *
- * Hero and banner slides are page content, not store data: they stay here (or move to a CMS
- * collection later).
+ * Hero and banner slides are page content, not store data (data plan 06): they stay here, or move
+ * to a CMS collection later.
  */
-import { mockCategories, mockCuratedLists, mockProductsBySlug } from './mock';
-import type { Category, ProductSummary } from './storefront-types';
+import { fetchCategories, fetchCategoryBySlug, fetchProductsByCategory } from '../wix/storefront/catalog';
+import type { Category, ProductSummary } from '../wix/storefront/types';
 
 export interface HomeSlide {
 	id: string;
@@ -33,12 +22,18 @@ export interface HomeSlide {
 	imageAlt: string;
 }
 
+/** A section's store data, and whether reading it failed (so the page can say so). */
+export interface HomeSection<T> {
+	items: T[];
+	failed: boolean;
+}
+
 export interface HomeData {
 	hero: HomeSlide[];
-	categories: Category[];
-	newArrivals: ProductSummary[];
+	categories: HomeSection<Category>;
+	newArrivals: HomeSection<ProductSummary>;
 	banner: HomeSlide[];
-	popular: ProductSummary[];
+	popular: HomeSection<ProductSummary>;
 }
 
 // Court 1 Retro's photos are placeholders flagged as close to a real brand's high-top (catalog
@@ -94,14 +89,28 @@ const banner: HomeSlide[] = [
 	},
 ];
 
-const bySlugs = (slugs: readonly string[]) => slugs.map((s) => mockProductsBySlug[s]).filter((p): p is ProductSummary => Boolean(p));
+/** Products of a curated category (by slug), or a failed section; never throws. */
+async function curated(slug: string, limit: number): Promise<HomeSection<ProductSummary>> {
+	try {
+		const category = await fetchCategoryBySlug(slug);
+		if (!category) return { items: [], failed: true };
+		return { items: await fetchProductsByCategory(category.id, { limit }), failed: false };
+	} catch (err) {
+		console.error(`home: ${slug} failed`, err);
+		return { items: [], failed: true };
+	}
+}
 
 export async function getHomeData(): Promise<HomeData> {
+	const [all, newArrivals, popular] = await Promise.all([fetchCategories(), curated('new-arrivals', 3), curated('popular', 4)]);
+	const sports = all.find((c) => c.slug === 'sports');
+	const sportCategories = all.filter((c) => sports && c.parentId === sports.id).sort((a, b) => a.index - b.index);
 	return {
 		hero,
-		categories: mockCategories,
-		newArrivals: bySlugs(mockCuratedLists['new-arrivals']),
+		// fetchCategories() never throws: an empty list (or no Sports) means the read failed.
+		categories: { items: sportCategories, failed: all.length === 0 || !sports },
+		newArrivals,
 		banner,
-		popular: bySlugs(mockCuratedLists.popular),
+		popular,
 	};
 }

@@ -1,5 +1,6 @@
 ---
-import type { Category } from '../../data/storefront-types';
+import type { Category } from '../../wix/storefront/types';
+import { imgAttrs } from '../../wix/media';
 
 interface Props {
 	category: Category;
@@ -8,11 +9,12 @@ interface Props {
 }
 
 const { category, href = `/category/${category.slug}`, class: className } = Astro.props;
+const img = imgAttrs(category.imageUrl, '(min-width: 768px) 18vw, 144px');
 ---
 
 <a href={href} class:list={['category-tile', className]}>
 	<span class="category-tile__media">
-		{category.imageUrl && <img src={category.imageUrl} alt="" width="600" height="600" loading="lazy" decoding="async" class="category-tile__img" />}
+		{category.imageUrl && <img {...img} alt="" width="640" height="640" class="category-tile__img" />}
 	</span>
 	<span class="category-tile__label">{category.name}</span>
 </a>

@@ -1,5 +1,7 @@
 ---
-import type { ProductSummary } from '../../data/storefront-types';
+import type { ProductSummary } from '../../wix/storefront/types';
+import { imgAttrs } from '../../wix/media';
+import { formatPrice } from '../../data/store';
 import Badge from './Badge.astro';
 import IconButton from './IconButton.astro';
 import Rating from './Rating.astro';
@@ -16,19 +18,29 @@ interface Props {
 	layout?: ProductCardLayout;
 	/** Tile shape: 'tile' 192:156 (sheet), 'wide' 214:190, 'square'. */
 	ratio?: ProductCardRatio;
+	/** The width the tile renders at (img `sizes`), so Wix serves a fitting file. */
+	sizes?: string;
 	/** Above-the-fold cards load eagerly. */
 	eager?: boolean;
 	class?: string;
 }
 
-const { product, tone = 'sand', rating, layout = 'stacked', ratio = 'tile', href = `/products/${product.slug}`, eager = false, class: className } = Astro.props;
+const { product, tone = 'sand', rating, layout = 'stacked', ratio = 'tile', sizes = '(min-width: 1024px) 25vw, 50vw', href = `/products/${product.slug}`, eager = false, class: className } = Astro.props;
+// Tile height/width per ratio (tokens --ratio-product-tile, --ratio-tile-wide, --ratio-square).
+const heightRatio = { tile: 156 / 192, wide: 190 / 214, square: 1 }[ratio];
+const img = imgAttrs(product.imageUrl, sizes, heightRatio);
 
-const amount = (s: string | null) => (s ? Number.parseFloat(s.replace(/[^0-9.]/g, '')) : Number.NaN);
-const now = amount(product.price);
-const was = amount(product.compareAtPrice);
-const discount = was > now ? Math.round((1 - now / was) * 100) : 0;
+// Prices: Wix's numeric amounts formatted like the design ("$229"); the preformatted strings only
+// when a DTO has no amounts (mock data).
+const legacyAmount = (s: string | null) => (s && /^\$?\d+(\.\d+)?$/.test(s.trim()) ? Number(s.replace('$', '')) : Number.NaN);
+const now = product.priceAmount ?? legacyAmount(product.price);
+const was = product.compareAtAmount ?? legacyAmount(product.compareAtPrice);
+const discount = Number.isFinite(was) && Number.isFinite(now) && was > now ? Math.round((1 - now / was) * 100) : 0;
+const priceText = product.priceAmount != null ? formatPrice(product.priceAmount) : product.price;
+const maxText = product.maxPriceAmount != null ? formatPrice(product.maxPriceAmount) : product.maxPrice;
+const wasText = product.compareAtAmount != null ? formatPrice(product.compareAtAmount) : product.compareAtPrice;
 const ribbon = product.ribbons[0] ?? product.ribbon;
-const range = product.price !== product.maxPrice;
+const range = product.priceAmount != null && product.maxPriceAmount != null ? product.priceAmount !== product.maxPriceAmount : product.price !== product.maxPrice;
 ---
 
 <article class:list={['product-card', layout === 'inline' && 'product-card--inline', ratio !== 'tile' && `product-card--${ratio}`, className]}>
@@ -36,7 +48,7 @@ const range = product.price !== product.maxPrice;
 		<a href={href} tabindex="-1" aria-hidden="true">
 			{
 				product.imageUrl ? (
-					<img src={product.imageUrl} alt="" width="800" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" class="product-card__img" />
+					<img {...img} alt="" width="640" height={Math.round(640 * heightRatio)} loading={eager ? 'eager' : 'lazy'} class="product-card__img" />
 				) : null
 			}
 		</a>
@@ -54,15 +66,15 @@ const range = product.price !== product.maxPrice;
 	<p class="product-card__price">
 		{product.fromPrice && 'From '}
 		{
-			product.compareAtPrice ? (
+			wasText ? (
 				<>
-					<span class="product-card__sale">{product.price}</span>
-					<s class="product-card__was"><span class="visually-hidden">was </span>{product.compareAtPrice}</s>
+					<span class="product-card__sale">{priceText}</span>
+					<s class="product-card__was"><span class="visually-hidden">was </span>{wasText}</s>
 				</>
 			) : range ? (
-				`${product.price} – ${product.maxPrice}`
+				`${priceText} – ${maxText}`
 			) : (
-				product.price
+				priceText
 			)
 		}
 	</p>
