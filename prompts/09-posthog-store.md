@@ -120,7 +120,7 @@ All of it sits on one "Kix store" dashboard. This plan also finishes plan 05 (th
 
 ## Steps
 
-- [ ] 1. Finish plan 05:
+- [x] 1. Finish plan 05:
   - token via the MCP → `.env.local` and `wix env set`;
   - a dev page sends one `$pageview` to `us.i.posthog.com`;
   - the payload has no query string in the referrer and no email.

@@ -115,9 +115,22 @@ function redactException(event: CaptureResult): void {
 	}
 }
 
+/** Heatmap data is keyed by page URL: clean the keys like any other URL (merging any that collide). */
+function cleanHeatmap(event: CaptureResult): void {
+	const data = event.properties?.$heatmap_data;
+	if (!data || typeof data !== 'object') return;
+	const clean: Record<string, unknown[]> = {};
+	for (const [url, points] of Object.entries(data as Record<string, unknown[]>)) {
+		const key = String(isAuthUrl(url) ? stripUrl(url) : stripTyped(url));
+		clean[key] = [...(clean[key] ?? []), ...(Array.isArray(points) ? points : [])];
+	}
+	event.properties.$heatmap_data = clean;
+}
+
 function beforeSend(event: CaptureResult | null): CaptureResult | null {
 	if (!event) return null;
 	if (event.event === '$exception') redactException(event);
+	if (event.event === '$$heatmap') cleanHeatmap(event);
 	for (const target of [event.properties, event.$set, event.$set_once]) {
 		if (!target) continue;
 		for (const key of ['$referrer', '$initial_referrer'] as const) {
@@ -126,9 +139,19 @@ function beforeSend(event: CaptureResult | null): CaptureResult | null {
 		for (const key of URL_PROPS) {
 			if (key in target && isAuthUrl(target[key])) target[key] = stripUrl(target[key]);
 		}
-		for (const key of Object.keys(target)) target[key] = stripTyped(target[key]);
+		for (const key of Object.keys(target)) target[key] = cleanDeep(target[key], 0);
 	}
 	return event;
+}
+
+/** Clean URLs anywhere in a value: web vitals and other SDK payloads nest `$current_url` in objects. */
+function cleanDeep(value: unknown, depth: number): unknown {
+	if (typeof value === 'string') return /^https?:\/\//.test(value) && isAuthUrl(value) ? stripUrl(value) : stripTyped(value);
+	if (depth >= 4 || !value || typeof value !== 'object') return value;
+	if (Array.isArray(value)) return value.map((v) => cleanDeep(v, depth + 1));
+	const obj = value as Record<string, unknown>;
+	for (const key of Object.keys(obj)) obj[key] = cleanDeep(obj[key], depth + 1);
+	return obj;
 }
 
 function safely(fn: () => void): void {
