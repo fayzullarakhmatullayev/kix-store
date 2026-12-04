@@ -1,4 +1,4 @@
-# 05 · Data plan, Kix catalog in Wix Stores, storefront data layer
+# 06 · Data plan, Kix catalog in Wix Stores, storefront data layer
 
 Status: approved
 
