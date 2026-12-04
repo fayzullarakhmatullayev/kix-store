@@ -1,6 +1,6 @@
 # 06 · Data plan, Kix catalog in Wix Stores, storefront data layer
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -209,4 +209,33 @@ Reviews and ratings · wishlist / favorites · Size Guide content · Style, Orig
 
 ## Result
 
-Filled at close-out.
+Done; not released (nothing in the store setup needs a release, and the photo swap waits for your go-ahead).
+
+**The store**, read back with the kit's `read-site.mjs` (saved to `.seed/site-after-06.json`):
+- Exactly 12 Kix products, in USD (switched from UZS), with slugs that match the catalog's.
+- Each product has 2 colorway photos linked to their colors, Color and Size options (Mini Court has 7 kids' sizes), the optional Design code field, and its own Features, Materials and Care sections.
+- 11 categories with the README's counts and the five sport images; Lifestyle, Running, Basketball, Skate and Training sit under Sports; Wix added its automatic All Products.
+- The 12 template samples are deleted (12/12, matched by id and slug).
+
+**The data layer:** the kit's storefront is deployed fill-only, and its catalog functions returned the real data on the dev server through a throwaway check (deleted, never committed).
+
+How it differed from the plan:
+- **Renumbered 05 → 06:** a parallel session committed "05 · PostHog base setup" this morning.
+- **Photo uploads:** the first seed run failed 18 of 24 colorway photo uploads ("fetch failed"). Re-running the same plan, as SEED.md says, linked all 24 with no duplicates (2 media per product).
+- **Slugs** already matched; no fix was needed.
+- **React in dev:** pre-bundling the storefront packages split React and broke the `/design-system` twins island. Bisected (it works without those entries), then fixed with `resolve.dedupe: ["react", "react-dom"]` while keeping the packages pre-bundled.
+- **A test member was created:** the regression script's sign-up step expected yesterday's reCAPTCHA rejection, but reCAPTCHA had since been turned off, so it registered a real member, `kix-test-signup-1796360314024@example.com` ("Test Probe"). Removal is the user's call.
+- **`/forgot-password`** shares the sign-in panel, so it also got the Summit High photo.
+
+Findings for later plans:
+- Wix formats list prices from the site's regional settings (`139,00$`), while product detail gives `$229.00`. Set Language & Region in the dashboard.
+- No product has a main category (breadcrumb = All Products), so the product design's "Men's Shoe" label needs main categories set.
+- The 16 data gaps listed above, unchanged.
+
+Lessons:
+- The kit's seed can fail photo uploads under load. Re-run the same plan; it's idempotent and doesn't duplicate.
+- Re-check the signup policy before any test that signs up, or it creates real members.
+- Keep `resolve.dedupe` for React whenever SDK packages are pre-bundled.
+- Another session may share the repo: check the plan numbers and `git status` before each commit, and stage only your own files.
+
+One-pass prompt: "Build plan 06: copy the catalog without models into .seed, kit seed with the generated plan (re-run once for failed uploads), follow-ups for unique info sections and Sports nesting, delete preexisting samples by id+slug, deploy storefront with resolve.dedupe, swap Court 1 Retro off the hero's first slide."
