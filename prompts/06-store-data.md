@@ -170,9 +170,9 @@ Reviews and ratings · wishlist / favorites · Size Guide content · Style, Orig
 ## Steps
 
 - [x] 1. Copy the rest of the catalog (no models) into `.seed/kix-catalog`; write `.seed/kix-plan.mjs` and generate `.seed/plan.json`. (check: 12 products, every photo path exists, no `model.glb`)
-- [ ] 2. Run the kit seed with the plan. (check: result JSON has 12 products, 11 categories, 0 failures, images attached and choice images linked; currency USD)
-- [ ] 3. Follow-ups: unique info sections (36), Sports nesting (5 moves), slug fixes if needed. (check: read-back shows each product's own sections and Sports' children)
-- [ ] 4. Delete the 12 template samples (ids from `preexisting[]`, slugs cross-checked). (check: read-back shows exactly the 12 Kix products)
+- [x] 2. Run the kit seed with the plan. (check: result JSON has 12 products, 11 categories, 0 failures, images attached and choice images linked; currency USD)
+- [x] 3. Follow-ups: unique info sections (36), Sports nesting (5 moves), slug fixes if needed. (check: read-back shows each product's own sections and Sports' children)
+- [x] 4. Delete the 12 template samples (ids from `preexisting[]`, slugs cross-checked). (check: read-back shows exactly the 12 Kix products)
 - [ ] 5. `deploy.mjs storefront --stack astro`, one `install.mjs`, `optimizeDeps`, dev restart with a clean cache. (check: `npm run check`, `npm run build`, the throwaway data-layer check prints real Kix data)
 - [ ] 6. Photo swap: hero first slide and sign-in panel → Summit High (Forest / Gum). (check: screenshots at 1440/390; `/design-system` and other pages unchanged)
 
