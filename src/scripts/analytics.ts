@@ -106,52 +106,75 @@ function isAuthUrl(value: unknown): boolean {
 
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 
-/** Error messages can quote what failed (an email in a Wix SDK error): redact before sending. */
-function redactException(event: CaptureResult): void {
-	const list = event.properties?.$exception_list;
-	if (!Array.isArray(list)) return;
-	for (const item of list) {
-		if (item && typeof item.value === 'string') item.value = item.value.replace(EMAIL, '[email]');
+type Props = Record<string, unknown>;
+
+const isPlainObject = (v: unknown): v is Props => {
+	if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+	const proto = Object.getPrototypeOf(v);
+	return proto === Object.prototype || proto === null;
+};
+
+/**
+ * Clean URLs anywhere in a value (web vitals and other SDK payloads nest `$current_url` in objects).
+ * Builds copies and never writes into the SDK's own objects: posthog-js drops an event silently when
+ * before_send throws, and a frozen or shared object would make an in-place write throw.
+ */
+function cleanDeep(value: unknown, depth: number): unknown {
+	if (typeof value === 'string') return /^https?:\/\//.test(value) && isAuthUrl(value) ? stripUrl(value) : stripTyped(value);
+	if (depth >= 4) return value;
+	if (Array.isArray(value)) return value.map((v) => cleanDeep(v, depth + 1));
+	if (!isPlainObject(value)) return value;
+	const out: Props = {};
+	for (const key of Object.keys(value)) out[key] = cleanDeep(value[key], depth + 1);
+	return out;
+}
+
+/** One property bag: referrers always lose query and hash, auth-page URLs too, and typed text goes everywhere. */
+function cleanProps(target: Props | undefined): Props | undefined {
+	if (!target) return target;
+	const out = cleanDeep(target, 0) as Props;
+	for (const key of ['$referrer', '$initial_referrer']) {
+		if (key in out) out[key] = stripUrl(out[key]);
 	}
+	for (const key of URL_PROPS) {
+		if (key in out && isAuthUrl(out[key])) out[key] = stripUrl(out[key]);
+	}
+	return out;
+}
+
+/** Error messages can quote what failed (an email in a Wix SDK error): redact before sending. */
+function redactException(props: Props): void {
+	const list = props.$exception_list;
+	if (!Array.isArray(list)) return;
+	props.$exception_list = list.map((item) =>
+		isPlainObject(item) && typeof item.value === 'string' ? { ...item, value: item.value.replace(EMAIL, '[email]') } : item,
+	);
 }
 
 /** Heatmap data is keyed by page URL: clean the keys like any other URL (merging any that collide). */
-function cleanHeatmap(event: CaptureResult): void {
-	const data = event.properties?.$heatmap_data;
-	if (!data || typeof data !== 'object') return;
+function cleanHeatmap(props: Props): void {
+	const data = props.$heatmap_data;
+	if (!isPlainObject(data)) return;
 	const clean: Record<string, unknown[]> = {};
-	for (const [url, points] of Object.entries(data as Record<string, unknown[]>)) {
+	for (const [url, points] of Object.entries(data)) {
 		const key = String(isAuthUrl(url) ? stripUrl(url) : stripTyped(url));
 		clean[key] = [...(clean[key] ?? []), ...(Array.isArray(points) ? points : [])];
 	}
-	event.properties.$heatmap_data = clean;
+	props.$heatmap_data = clean;
 }
 
 function beforeSend(event: CaptureResult | null): CaptureResult | null {
 	if (!event) return null;
-	if (event.event === '$exception') redactException(event);
-	if (event.event === '$$heatmap') cleanHeatmap(event);
-	for (const target of [event.properties, event.$set, event.$set_once]) {
-		if (!target) continue;
-		for (const key of ['$referrer', '$initial_referrer'] as const) {
-			if (key in target) target[key] = stripUrl(target[key]);
-		}
-		for (const key of URL_PROPS) {
-			if (key in target && isAuthUrl(target[key])) target[key] = stripUrl(target[key]);
-		}
-		for (const key of Object.keys(target)) target[key] = cleanDeep(target[key], 0);
+	try {
+		const properties = cleanProps(event.properties) ?? {};
+		if (event.event === '$exception') redactException(properties);
+		if (event.event === '$$heatmap') cleanHeatmap(properties);
+		return { ...event, properties, $set: cleanProps(event.$set), $set_once: cleanProps(event.$set_once) } as CaptureResult;
+	} catch (e) {
+		// Never send an event we couldn't clean; say so, so a gap in the data can be traced.
+		console.warn('analytics: event dropped, cleaning failed', event.event, e);
+		return null;
 	}
-	return event;
-}
-
-/** Clean URLs anywhere in a value: web vitals and other SDK payloads nest `$current_url` in objects. */
-function cleanDeep(value: unknown, depth: number): unknown {
-	if (typeof value === 'string') return /^https?:\/\//.test(value) && isAuthUrl(value) ? stripUrl(value) : stripTyped(value);
-	if (depth >= 4 || !value || typeof value !== 'object') return value;
-	if (Array.isArray(value)) return value.map((v) => cleanDeep(v, depth + 1));
-	const obj = value as Record<string, unknown>;
-	for (const key of Object.keys(obj)) obj[key] = cleanDeep(obj[key], depth + 1);
-	return obj;
 }
 
 function safely(fn: () => void): void {
