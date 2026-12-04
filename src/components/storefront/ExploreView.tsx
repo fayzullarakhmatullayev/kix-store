@@ -187,7 +187,7 @@ export default function ExploreView(props: ExploreViewProps) {
 			<>
 				<div className="explore__grid">
 					{products.map((p, i) => (
-						<ProductCard key={p.id} product={p} layout="inline" ratio="square" stackOnPhone sizes="(min-width: 1024px) 24vw, 50vw" eager={i < 3} />
+						<ProductCard key={p.id} product={p} layout="inline" ratio="square" stackOnPhone flat sizes="(min-width: 1024px) 24vw, 50vw" eager={i < 3} />
 					))}
 				</div>
 				{shop.hasMore && (

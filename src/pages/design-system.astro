@@ -287,7 +287,7 @@ const sheetIcons: IconName[] = [
 					<FilterChips label="Sneaker categories" links={sportLinks} />
 					<RangeSlider label="Price" min={95} max={229} value={[95, 229]} />
 					<SwatchFilter name="astro-twin-filter" options={swatches} value={['team-red']} />
-					<ProductCard product={mockProducts[1]} layout="inline" ratio="square" stackOnPhone eager class="ds-card-demo" />
+					<ProductCard product={mockProducts[1]} layout="inline" ratio="square" stackOnPhone flat eager class="ds-card-demo" />
 					<Skeleton lines={2} />
 					<Alert>We couldn’t load sneakers right now.</Alert>
 					<Select label="Sort by" options={[{ value: 'featured', label: 'Default order' }, { value: 'priceAsc', label: 'Price: low to high' }]} />

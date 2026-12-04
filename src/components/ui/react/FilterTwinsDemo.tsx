@@ -39,7 +39,7 @@ export default function FilterTwinsDemo({ swatches, product, links }: Props) {
 			</nav>
 			<RangeSlider label="Price" min={95} max={229} value={price} onCommit={setPrice} />
 			<SwatchFilter name="twin-filter" options={swatches} value={colors} onToggle={toggle} />
-			<ProductCard product={product} layout="inline" ratio="square" stackOnPhone eager className="ds-card-demo" />
+			<ProductCard product={product} layout="inline" ratio="square" stackOnPhone flat eager className="ds-card-demo" />
 			<Skeleton lines={2} />
 			<Alert>We couldn’t load sneakers right now.</Alert>
 			<Select

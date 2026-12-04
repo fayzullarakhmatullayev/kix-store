@@ -12,6 +12,8 @@ export interface ProductCardProps {
 	layout?: ProductCardLayout;
 	/** With 'inline': stack name over price on phones. */
 	stackOnPhone?: boolean;
+	/** Square corners and a large bag button set into the tile's edge (explore grid). */
+	flat?: boolean;
 	ratio?: ProductCardRatio;
 	sizes?: string;
 	eager?: boolean;
@@ -23,6 +25,7 @@ export function ProductCard({
 	tone = 'sand',
 	layout = 'stacked',
 	stackOnPhone = false,
+	flat = false,
 	ratio = 'tile',
 	sizes = '(min-width: 1024px) 25vw, 50vw',
 	href = `/products/${product.slug}`,
@@ -38,6 +41,7 @@ export function ProductCard({
 				'product-card',
 				layout === 'inline' && 'product-card--inline',
 				stackOnPhone && 'product-card--stack-sm',
+				flat && 'product-card--flat',
 				ratio !== 'tile' && `product-card--${ratio}`,
 				className,
 			)}
@@ -49,7 +53,7 @@ export function ProductCard({
 					) : null}
 				</a>
 				{price.badge && <span className={cx(cornerBadgeClass(price.badge.variant), 'product-card__badge')}>{price.badge.text}</span>}
-				<IconButton icon="bag" label={`Choose a size for ${product.name}`} variant="solid" size="sm" href={href} className="product-card__quick" />
+				<IconButton icon="bag" label={`Choose a size for ${product.name}`} variant="solid" size={flat ? 'md' : 'sm'} href={href} className="product-card__quick" />
 			</div>
 			<div className="product-card__info">
 				<h3 className="product-card__name">

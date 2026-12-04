@@ -18,6 +18,8 @@ interface Props {
 	layout?: ProductCardLayout;
 	/** With 'inline': stack name over price on phones. */
 	stackOnPhone?: boolean;
+	/** Square corners and a large bag button set into the tile's edge (explore grid). */
+	flat?: boolean;
 	/** Tile shape: 'tile' 192:156 (sheet), 'wide' 214:190, 'square'. */
 	ratio?: ProductCardRatio;
 	/** The width the tile renders at (img `sizes`), so Wix serves a fitting file. */
@@ -33,6 +35,7 @@ const {
 	rating,
 	layout = 'stacked',
 	stackOnPhone = false,
+	flat = false,
 	ratio = 'tile',
 	sizes = '(min-width: 1024px) 25vw, 50vw',
 	href = `/products/${product.slug}`,
@@ -49,6 +52,7 @@ const price = cardPrice(product);
 		'product-card',
 		layout === 'inline' && 'product-card--inline',
 		stackOnPhone && 'product-card--stack-sm',
+		flat && 'product-card--flat',
 		ratio !== 'tile' && `product-card--${ratio}`,
 		className,
 	]}
@@ -68,7 +72,7 @@ const price = cardPrice(product);
 				</Badge>
 			)
 		}
-		<IconButton icon="bag" label={`Choose a size for ${product.name}`} variant="solid" size="sm" href={href} class="product-card__quick" />
+		<IconButton icon="bag" label={`Choose a size for ${product.name}`} variant="solid" size={flat ? "md" : "sm"} href={href} class="product-card__quick" />
 	</div>
 	<div class="product-card__info">
 		<h3 class="product-card__name"><a href={href}>{product.name}</a></h3>

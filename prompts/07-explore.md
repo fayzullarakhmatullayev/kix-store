@@ -85,8 +85,8 @@ A shopper can browse the whole Kix catalog at `/shop`, or one category at `/cate
 - [x] 2. `src/data/explore.ts`: parse the address into `CatalogSearchOptions`; Layout `seo-tags` slot. (check: unit run on sample addresses prints the parsed options)
 - [x] 3. `ExploreView.tsx` island over `useShop`: sidebar, heading, search, sort, price, colors, grid, every state. (check: interaction script: each control changes the grid and the address, Clear filters, error and empty states)
 - [x] 4. Pages `/shop` and `/category/[slug]` (skeleton SEO machinery, 404, server render filtered by the address). (check: `npm run check`, `npm run build`; a shared filtered address renders filtered HTML with no flash; unknown slug → 404)
-- [ ] 5. Phone layout: category chips, Filters sheet. (check: at 390: no overflow, sheet opens and closes with Esc)
-- [ ] 6. Compare at 1440 and 390 with the design, list differences, fix, repeat. (check: screenshots; home, auth and `/design-system` unchanged)
+- [x] 5. Phone layout: category chips, Filters sheet. (check: at 390: no overflow, sheet opens and closes with Esc)
+- [x] 6. Compare at 1440 and 390 with the design, list differences, fix, repeat. (check: screenshots; home, auth and `/design-system` unchanged)
 
 ## Files
 
