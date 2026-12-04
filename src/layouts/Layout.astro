@@ -11,9 +11,14 @@ interface Props {
 	noindex?: boolean;
 	/** Page background: the warm default, or white (home design). */
 	surface?: 'default' | 'white';
+	/**
+	 * The page passes Wix's owner-editable SEO tags (<SEO.Tags slot="seo-tags">), which carry the
+	 * title and description: Layout then leaves its own out so they aren't duplicated.
+	 */
+	seoTags?: boolean;
 }
 
-const { title = 'Kix', description, noindex = false, surface = 'default' } = Astro.props;
+const { title = 'Kix', description, noindex = false, surface = 'default', seoTags = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -23,9 +28,10 @@ const { title = 'Kix', description, noindex = false, surface = 'default' } = Ast
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		{description && <meta name="description" content={description} />}
+		{!seoTags && description && <meta name="description" content={description} />}
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
-		<title>{title}</title>
+		{!seoTags && <title>{title}</title>}
+		<slot name="seo-tags" />
 		<Analytics />
 	</head>
 	<body>
