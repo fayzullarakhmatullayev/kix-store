@@ -1,0 +1,21 @@
+---
+/** Label / value rows (product details). Leave out rows without a value rather than showing a dash. */
+interface Props {
+	rows: Array<{ label: string; value: string }>;
+	label?: string;
+	class?: string;
+}
+
+const { rows, label, class: className } = Astro.props;
+---
+
+<dl class:list={['detail-table', className]} aria-label={label}>
+	{
+		rows.map((r) => (
+			<div class="detail-table__row">
+				<dt class="detail-table__label">{r.label}</dt>
+				<dd class="detail-table__value">{r.value}</dd>
+			</div>
+		))
+	}
+</dl>

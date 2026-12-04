@@ -20,6 +20,7 @@ import {
 	ImageOff,
 	Lock,
 	LayoutGrid,
+	Maximize,
 	Menu,
 	Minus,
 	PackageCheck,
@@ -72,6 +73,7 @@ export const icons = {
 	loader: LoaderCircle,
 	alert: CircleExclamationPoint,
 	filter: SlidersHorizontal,
+	expand: Maximize,
 } as const;
 
 export type IconName = keyof typeof icons;

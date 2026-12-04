@@ -38,5 +38,5 @@ export function cardPrice(product: ProductSummary): CardPrice {
 	};
 }
 
-/** Tile height/width per card ratio (tokens --ratio-product-tile, --ratio-tile-wide, --ratio-square). */
-export const cardHeightRatio = { tile: 156 / 192, wide: 190 / 214, square: 1 } as const;
+/** Tile height/width per card ratio (tokens --ratio-product-tile, --ratio-tile-wide, --ratio-square, --ratio-tile-landscape). */
+export const cardHeightRatio = { tile: 156 / 192, wide: 190 / 214, square: 1, landscape: 128 / 182 } as const;

@@ -6,13 +6,15 @@ export interface SwatchOption {
 	value: string;
 	label: string;
 	hex: string;
+	/** False when it can't be bought with the other picks: shown but not selectable. */
+	available?: boolean;
 }
 
 export interface ColorSwatchProps {
 	name: string;
 	label?: string;
 	options: SwatchOption[];
-	value: string;
+	value: string | null;
 	onChange: (value: string) => void;
 	className?: string;
 }
@@ -28,6 +30,7 @@ export function ColorSwatch({ name, label = 'Color', options, value, onChange, c
 						name={name}
 						value={o.value}
 						checked={o.value === value}
+						disabled={o.available === false}
 						onChange={() => onChange(o.value)}
 						className="visually-hidden"
 					/>

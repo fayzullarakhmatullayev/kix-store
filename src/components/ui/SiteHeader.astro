@@ -39,7 +39,11 @@ const menuId = `nav-${Math.random().toString(36).slice(2, 9)}`;
 		</ul>
 	</nav>
 	<div class="site-header__actions">
-		<a href={cartHref} class="site-header__action" aria-label="Bag"><Icon name="bag" /></a>
+		<a href={cartHref} class="site-header__action site-header__bag" data-cart-link>
+			<Icon name="bag" />
+			<span class="visually-hidden">Bag</span>
+			<span class="cart-count" data-cart-count hidden></span>
+		</a>
 		<AccountMenu signInHref={accountHref} />
 		<button type="button" class="site-header__action site-header__menu" aria-label="Menu" aria-haspopup="dialog" aria-controls={menuId} data-menu-open>
 			<Icon name="menu" />
@@ -65,6 +69,21 @@ const menuId = `nav-${Math.random().toString(36).slice(2, 9)}`;
 </header>
 
 <script>
+	import { subscribeCart } from '../../wix/storefront/cart-store';
+
+	// Live item count on the bag icon, from the kit's cart store (shared with any island on the
+	// page, so an add elsewhere updates it at once). Hidden when the cart is empty or unknown.
+	const counts = document.querySelectorAll<HTMLElement>('[data-cart-count]');
+	if (counts.length) {
+		subscribeCart(({ cart }) => {
+			const n = cart?.itemCount ?? 0;
+			counts.forEach((el) => {
+				el.hidden = n === 0;
+				el.innerHTML = n ? `<span aria-hidden="true">${n > 99 ? '99+' : n}</span><span class="visually-hidden">, ${n} ${n === 1 ? 'item' : 'items'}</span>` : '';
+			});
+		});
+	}
+
 	document.querySelectorAll<HTMLButtonElement>('[data-menu-open]').forEach((btn) => {
 		const dialog = document.getElementById(btn.getAttribute('aria-controls') ?? '') as HTMLDialogElement | null;
 		if (!dialog) return;

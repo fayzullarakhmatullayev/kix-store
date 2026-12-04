@@ -66,4 +66,4 @@ export const panelClass = 'panel';
 
 export type ProductTone = 'sand' | 'mint' | 'peach' | 'rose';
 export type ProductCardLayout = 'stacked' | 'inline';
-export type ProductCardRatio = 'tile' | 'wide' | 'square';
+export type ProductCardRatio = 'tile' | 'wide' | 'square' | 'landscape';

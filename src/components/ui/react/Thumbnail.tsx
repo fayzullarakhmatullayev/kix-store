@@ -7,6 +7,10 @@ export interface ThumbnailItem {
 	label: string;
 	src?: string;
 	is3d?: boolean;
+	/** Shown but not selectable (the 3D view until it exists). */
+	disabled?: boolean;
+	/** Extra text for screen readers ("3D view coming soon"). */
+	note?: string;
 }
 
 export interface ThumbnailProps {
@@ -19,7 +23,7 @@ export interface ThumbnailProps {
 export function Thumbnail({ name, item, checked, onSelect }: ThumbnailProps) {
 	return (
 		<label className={thumbClass}>
-			<input type="radio" name={name} value={item.value} checked={checked} onChange={() => onSelect(item.value)} className="visually-hidden" />
+			<input type="radio" name={name} value={item.value} checked={checked} disabled={item.disabled} onChange={() => onSelect(item.value)} className="visually-hidden" />
 			<span className="thumb__media">
 				{item.src ? (
 					<img src={item.src} alt="" width={160} height={160} loading="lazy" decoding="async" className="thumb__img" />
@@ -31,6 +35,7 @@ export function Thumbnail({ name, item, checked, onSelect }: ThumbnailProps) {
 				{item.is3d && <Icon name="rotate-3d" size="sm" className="thumb__3d" />}
 			</span>
 			<span className="thumb__label">{item.label}</span>
+			{item.note && <span className="visually-hidden">{item.note}</span>}
 		</label>
 	);
 }

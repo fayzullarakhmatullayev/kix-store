@@ -1,0 +1,64 @@
+---
+// One product (plan 08). A Wix ITEM PAGE: the kit's PDP skeleton. wixMetadata and <SEO.Tags> let
+// the owner edit the page's title, description and OG tags in the dashboard; a missing product
+// is a real 404.
+import Layout from '../../layouts/Layout.astro';
+import ProductCard from '../../components/ui/ProductCard.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import SiteFooter from '../../components/ui/SiteFooter.astro';
+import SiteHeader from '../../components/ui/SiteHeader.astro';
+import ProductDetailView from '../../components/storefront/ProductDetailView';
+import { footer } from '../../data/footer';
+import { navLinks } from '../../data/navigation';
+import { getProductPageData } from '../../data/product';
+import { fetchProductBySlug } from '../../wix/storefront/catalog';
+import { WIX_APPS } from '@wix/essentials';
+import { SEO } from '@wix/seo/components';
+import { loadSEOTagsServiceConfig } from '@wix/seo/services';
+import { seoTags } from '@wix/seo';
+
+export const wixMetadata = {
+	appDefId: WIX_APPS.checkoutAndOrders.id,
+	pageIdentifier: WIX_APPS.checkoutAndOrders.productPageMetadata.pageIdentifier,
+	identifiers: { slug: WIX_APPS.checkoutAndOrders.productPageMetadata.identifiers.handle },
+};
+
+const slug = Astro.params.slug!;
+// Behind Wix's proxy the request URL is the internal one; the public URL arrives on this header.
+const forwardedUrl = Astro.request.headers.get('x-wix-forwarded-url');
+const pageUrl = forwardedUrl && URL.canParse(forwardedUrl) && /^https?:$/.test(new URL(forwardedUrl).protocol) ? forwardedUrl : Astro.url.href;
+
+const [product, seoTagsServiceConfig] = await Promise.all([
+	fetchProductBySlug(slug),
+	loadSEOTagsServiceConfig({ pageUrl, itemType: seoTags.ItemType.STORES_PRODUCT, itemData: { slug } }).catch(() => null),
+]);
+if (!product) {
+	return new Response(null, { status: 404 });
+}
+
+const { label, sections, sport, recommendations } = await getProductPageData(product);
+---
+
+<Layout title={`${product.name} · Kix`} description={sections.lede || undefined} surface="white" seoTags={!!seoTagsServiceConfig}>
+	{seoTagsServiceConfig && <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />}
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="pdp">
+		<ProductDetailView client:load initial={product} label={label} sections={sections} />
+
+		{
+			recommendations.length > 0 && (
+				<section class="pdp-rule pdp-recs" aria-labelledby="pdp-recs">
+					<SectionHeader id="pdp-recs" title="You Might Also Like" level="h3" action={sport ? { label: 'View All', href: `/category/${sport.slug}` } : undefined} class="pdp-recs__head" />
+					<div class="pdp-recs__grid">
+						{recommendations.map((p) => (
+							<ProductCard product={p} ratio="landscape" flat sizes="(min-width: 1024px) 22vw, 50vw" />
+						))}
+					</div>
+				</section>
+			)
+		}
+	</main>
+	<div class="home-gutter page-footer">
+		<SiteFooter {...footer} />
+	</div>
+</Layout>

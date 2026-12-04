@@ -17,6 +17,7 @@ import { mockProducts, sampleRatings } from '../data/mock';
 import TwinsDemo from '../components/ui/react/TwinsDemo';
 import FilterTwinsDemo from '../components/ui/react/FilterTwinsDemo';
 import Alert from '../components/ui/Alert.astro';
+import DetailTable from '../components/ui/DetailTable.astro';
 import RangeSlider from '../components/ui/RangeSlider.astro';
 import SearchField from '../components/ui/SearchField.astro';
 import Skeleton from '../components/ui/Skeleton.astro';
@@ -34,7 +35,7 @@ const swatches: SwatchOption[] = [
 	{ value: 'black', label: 'Black / Sail', hex: '#1F1F1F' },
 	{ value: 'team-red', label: 'Team Red / White', hex: '#B3202A' },
 	{ value: 'navy', label: 'Navy / Gum', hex: '#1F2A44' },
-	{ value: 'forest', label: 'Forest / Gum', hex: '#2F4A3A' },
+	{ value: 'forest', label: 'Forest / Gum (unavailable)', hex: '#2F4A3A', available: false },
 ];
 // The catalog has one photo per colorway: other angles are marked placeholders until they exist.
 const courtPhoto = '/mock/products/kix-court-1-retro/team-red-white.webp';
@@ -44,7 +45,7 @@ const views: ThumbnailItem[] = [
 	{ value: 'back', label: 'Back' },
 	{ value: 'top', label: 'Top' },
 	{ value: 'bottom', label: 'Bottom' },
-	{ value: '3d', label: '3D View', src: courtPhoto, is3d: true },
+	{ value: '3d', label: '3D View', src: courtPhoto, is3d: true, disabled: true, note: '3D view coming soon' },
 ];
 
 const navLinks: NavLink[] = [
@@ -60,6 +61,10 @@ const sportLinks = [
 	{ label: 'Running (3)', href: '#' },
 	{ label: 'Basketball (2)', href: '#' },
 ]
+const detailRows = [
+	{ label: 'Colorway', value: 'Forest / Gum' },
+	{ label: 'Material', value: 'Upper: suede. Sole: gum rubber.' },
+];
 const sizes =['7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '12'];
 
 const brandColors = [
@@ -291,8 +296,9 @@ const sheetIcons: IconName[] = [
 					<Skeleton lines={2} />
 					<Alert>We couldn’t load sneakers right now.</Alert>
 					<Select label="Sort by" options={[{ value: 'featured', label: 'Default order' }, { value: 'priceAsc', label: 'Price: low to high' }]} />
+					<DetailTable rows={detailRows} />
 				</div>
-				<FilterTwinsDemo client:visible swatches={swatches} product={mockProducts[1]} links={sportLinks} />
+				<FilterTwinsDemo client:visible swatches={swatches} product={mockProducts[1]} links={sportLinks} detailRows={detailRows} />
 			</div>
 		</section>
 	</main>

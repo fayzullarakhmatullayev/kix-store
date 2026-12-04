@@ -490,3 +490,202 @@
     gap: 2rem 0.75rem;
   }
 }
+
+/* ─── Product page (/products/<slug>, plan 08) ───────────────────────────────────────────
+   Design 867px wide: widths ×1.66 to fill 1440, vertical spacing ×1.0 (Add to Cart 48 → 48). */
+.pdp {
+  padding: 0.75rem 4rem 5rem;
+}
+.pdp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29rem;
+  gap: 3rem;
+}
+.pdp-gallery {
+  display: grid;
+  grid-template-columns: var(--size-thumb-w) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.pdp-gallery__thumbs {
+  display: grid;
+  gap: 0.5rem;
+  overflow: visible;
+}
+.pdp-gallery__main {
+  height: var(--size-gallery-h);
+}
+.pdp-gallery__zoom {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.pdp-gallery__prev,
+.pdp-gallery__next {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+.pdp-gallery__prev {
+  left: 1rem;
+}
+.pdp-gallery__next {
+  right: 1rem;
+}
+.pdp-gallery__3d {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+}
+.pdp-info {
+  display: grid;
+  align-content: start;
+  padding-top: 0.5rem;
+}
+.pdp-title {
+  margin-top: 0.5rem;
+}
+.pdp-price {
+  margin-top: 0.75rem;
+}
+.pdp-lede {
+  margin-top: 1.25rem;
+  max-width: 26rem;
+}
+.pdp-pick {
+  margin-top: 1.75rem;
+}
+.pdp-pick .swatches {
+  margin-top: 0.75rem;
+}
+.pdp-buy {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.pdp-perks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+.pdp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+}
+.pdp-col {
+  padding-block: 0.5rem;
+}
+.pdp-col:first-child {
+  padding-right: 3rem;
+}
+.pdp-col + .pdp-col {
+  padding-left: 3rem;
+}
+.pdp-col__body {
+  margin-top: 1rem;
+  max-width: 40rem;
+}
+.pdp-shipping {
+  align-items: flex-start;
+}
+.pdp-recs {
+  margin-top: 2rem;
+  padding-top: 2rem;
+}
+.pdp-recs__head {
+  margin-bottom: 1rem;
+}
+.pdp-recs__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+.zoom-sheet__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.zoom-sheet__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1023px) {
+  .pdp {
+    padding-inline: 1.5rem;
+  }
+  .pdp-top {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 2rem;
+  }
+  .pdp-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdp-gallery__thumbs {
+    grid-row: 2;
+    display: flex;
+    overflow-x: auto;
+  }
+  .pdp-recs__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .pdp {
+    padding: 0.5rem 1rem 3rem;
+  }
+  .pdp-top,
+  .pdp-row,
+  .pdp-perks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pdp-top {
+    gap: 1.25rem;
+  }
+  .pdp-gallery {
+    gap: 0.75rem;
+  }
+  .pdp-gallery__main {
+    height: 32vh;
+  }
+  .pdp-gallery__thumbs .thumb {
+    flex-basis: 3rem;
+    min-width: 3rem;
+  }
+  /* The description follows the buy button on phones, so the button stays in the first screen. */
+  .pdp-lede {
+    order: 1;
+    margin-top: 1.25rem;
+  }
+  .pdp-gallery__3d {
+    bottom: 0.75rem;
+  }
+  .pdp-info {
+    padding-top: 0;
+  }
+  .pdp-pick {
+    margin-top: 1rem;
+  }
+  .pdp-buy {
+    margin-top: 1.25rem;
+  }
+  .pdp-perks {
+    gap: 0.5rem;
+  }
+  .pdp-col:first-child {
+    padding-right: 0;
+    padding-bottom: 1.5rem;
+  }
+  .pdp-col + .pdp-col {
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+  .pdp-recs__grid {
+    gap: 2rem 0.75rem;
+  }
+}

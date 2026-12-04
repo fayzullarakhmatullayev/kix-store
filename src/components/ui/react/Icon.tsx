@@ -17,6 +17,7 @@ import {
 	ImageOff,
 	Lock,
 	LayoutGrid,
+	Maximize,
 	Menu,
 	Minus,
 	PackageCheck,
@@ -72,6 +73,7 @@ const icons: Record<IconName, LucideIcon> = {
 	loader: LoaderCircle,
 	alert: CircleExclamationPoint,
 	filter: SlidersHorizontal,
+	expand: Maximize,
 };
 
 export interface IconProps {
