@@ -131,7 +131,7 @@ All of it sits on one "Kix store" dashboard. This plan also finishes plan 05 (th
 - [x] 4. Explore and newsletter events. Check: the script changes price, a color, sort and a search on `/shop`; the payloads hold no search term anywhere (URL, properties, `$set`).
 - [ ] 5. Auth events (plan 05's step 5) checked end to end. Check: sign-in → `signed_in` and the identified person has the member id only; sign-out → `signed_out` and a new anonymous id.
   - Uses an existing test member. No sign-up, so no new real member.
-- [ ] 6. The dashboard via the MCP. Check: the dashboard URL and its insights listed.
+- [x] 6. The dashboard via the MCP. Check: the dashboard URL and its insights listed.
 - [x] 7. `npm run check`, `npm run build`, the `dist/` grep for the Wix client secret, regression screenshots (`/`, `/shop`, a product page, `/design-system` twins). Check: the outputs.
 
 ## Files
