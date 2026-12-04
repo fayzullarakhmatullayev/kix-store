@@ -1,7 +1,8 @@
 // Copied word for word from the wix-headless-kit storefront template
 // (@wix/agent-skills › wix-headless-templates/storefront/app/wix/storefront/types.ts),
-// so mock data has the exact shape the kit's data layer returns. When the kit is deployed,
-// import from src/wix/storefront/types instead and delete this file.
+// so mock data has the exact shape the kit's data layer returns. The kit's storefront is now
+// deployed (plan 06): new code imports from src/wix/storefront/types; pages move off this file and
+// src/data/mock.ts in their own plans, then this file is deleted.
 
 export type Availability = "IN_STOCK" | "OUT_OF_STOCK" | "PARTIALLY_OUT_OF_STOCK";
 
