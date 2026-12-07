@@ -157,7 +157,7 @@ In the 3D view, a shopper presses **Customize** and recolors each part the shoe'
 ## Steps
 
 - [x] 1. The palette and codec. Check: a round-trip script over all 24 presets (encode → decode gives the same hexes), and an invalid code returns null.
-- [ ] 2. The swatch `segments` variant in both twins plus the `/design-system` sample. Check: the twins match at 1440, and `npm run check`.
+- [x] 2. The swatch `segments` variant in both twins plus the `/design-system` sample. Check: the twins match at 1440, and `npm run check`.
 - [ ] 3. The viewer takes custom zones and reports shares; the Customize pill, the panel and the circle. Check in Edge:
   - recolor each part of Circuit Trainer (4 zones) and Nightshift High (2 zones);
   - the circle's slices match the shares;

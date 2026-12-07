@@ -1876,6 +1876,10 @@
   .swatch--light .swatch__dot {
     box-shadow: inset 0 0 0 1px var(--color-border);
   }
+  /* A custom design (plan 12): its colors as a pie, in proportion */
+  .swatch__dot--mix {
+    background-color: var(--color-card);
+  }
   .swatch::after {
     content: '';
     position: absolute;

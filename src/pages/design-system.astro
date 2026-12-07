@@ -36,6 +36,8 @@ const swatches: SwatchOption[] = [
 	{ value: 'team-red', label: 'Team Red / White', hex: '#B3202A' },
 	{ value: 'navy', label: 'Navy / Gum', hex: '#1F2A44' },
 	{ value: 'forest', label: 'Forest / Gum (unavailable)', hex: '#2F4A3A', available: false },
+	// A custom design (plan 12): its colors in proportion to how much of the shoe each covers.
+	{ value: 'custom', label: 'Custom design: Upper Navy, Sole Gum, Accent Volt', hex: '#262D52', segments: [{ hex: '#262D52', share: 62 }, { hex: '#B5652E', share: 30 }, { hex: '#D7F205', share: 8 }] },
 ];
 // The catalog has one photo per colorway: other angles are marked placeholders until they exist.
 const courtPhoto = '/mock/products/kix-court-1-retro/team-red-white.webp';

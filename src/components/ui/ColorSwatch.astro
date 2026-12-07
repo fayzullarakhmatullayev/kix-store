@@ -1,6 +1,6 @@
 ---
 /** Color picker: a radio group of round swatches. Hex values are product color data, not UI styling. */
-import { isLightHex } from './swatch';
+import { isLightHex, swatchFill, type SwatchSegment } from './swatch';
 import { swatchClass } from './variants';
 
 export interface SwatchOption {
@@ -10,6 +10,8 @@ export interface SwatchOption {
 	hex: string;
 	/** False when it can't be bought with the other picks: shown but not selectable. */
 	available?: boolean;
+	/** A custom design: the circle is split into these colors in proportion (`hex` is its fallback). */
+	segments?: SwatchSegment[];
 }
 
 interface Props {
@@ -27,9 +29,9 @@ const { name, label = 'Color', options, value = options[0]?.value, class: classN
 	<legend class="visually-hidden">{label}</legend>
 	{
 		options.map((o) => (
-			<label class:list={[swatchClass, isLightHex(o.hex) && 'swatch--light']} title={o.label}>
+			<label class:list={[swatchClass, (!!o.segments?.length || isLightHex(o.hex)) && 'swatch--light']} title={o.label}>
 				<input type="radio" name={name} value={o.value} checked={o.value === value} disabled={o.available === false} class="visually-hidden" />
-				<span class="swatch__dot" style={`background-color: ${o.hex}`} />
+				<span class:list={['swatch__dot', !!o.segments?.length && 'swatch__dot--mix']} style={swatchFill(o.hex, o.segments)} />
 				<span class="visually-hidden">{o.label}</span>
 			</label>
 		))
