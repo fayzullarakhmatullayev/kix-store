@@ -1,6 +1,6 @@
 # 13 · Cart page, hosted checkout, thank-you page, past orders, paid orders in PostHog
 
-Status: approved
+Status: done
 
 **Request:** "Build the cart page from the attached design using Wix's cart, and send shoppers to Wix's hosted checkout with a thank you page at the end.
 
@@ -258,4 +258,22 @@ They are small and listed in Files: callbacks in `cart.ts`, and the `modifierGro
 
 ## Result
 
-Filled at close-out.
+Built as planned: `/cart` over the kit's cart, Wix's hosted checkout returning to `/thank-you` (or `/cart`), past orders on `/account`, a "View cart" link on the product page, and the `order_paid` backend event, released live as a major version.
+
+**Verified:** `/cart` against live Wix data at 1440 and 390 (custom line with design code, quantity, remove, `SUMMER20` on/off, bad code, checkout reaching Wix's checkout on the site's domain); `/thank-you` no-order, bad-order and stubbed-order states; account Orders list/expanded/empty/error (stubbed) and a signed-out 401 with `private, no-store`; the live paid order: one `order_paid` in PostHog (revenue 110.88 USD, order #10001, the member's id, 1 custom item, no duplicate), and the account endpoint's member search returns it.
+
+**Differed from the plan:**
+- **Live test order made by API, not checkout.** The site is on Wix's free plan, which can't take payments, so checkout can't finish. With the user's approval, `.seed/paid-test-13.mjs` created a manual order (Create Draft Order → Create Order From Draft, channel `BACKOFFICE_MERCHANT`, no notifications) for the user's member and recorded an offline payment (Add Payments), which fired the event. The order was then archived; archived orders still show on `/account`. A real checkout → `/thank-you` round trip stays unverified until the plan is upgraded.
+- **Env in backend events:** `@wix/astro` builds event extensions separately, without `astro:env`; the handler reads `process.env.PUBLIC_POSTHOG_KEY` (set by `wix env set`), declared locally since the project has no Node types.
+- **No `name`/`aiContext`** on the event: its builder is `@wix/astro/builders`, which declares neither (EXTENSION_METADATA.md).
+- `npm run generate` added `@wix/crm` for its sample handler; reverted (unapproved dependency).
+- **Shipping row:** Wix's estimate can't confirm delivery without an address (`MISSING_DELIVERY_METHOD`), so "FREE" comes from the store's config (every shipping option is free) per the user's decision, with a help tooltip.
+- **Cart events use `product_slug`:** cart line DTOs carry no product id.
+- **Kit edits beyond plan:** `cart-core.ts` maps `INVALID_COUPON_CODE` and reads Wix error bodies that arrive as JSON text in `message`, so a bad code reads "That code doesn't exist…" instead of raw JSON.
+- If the cart can't be read at all, the kit's `fetchCart` returns an empty cart, so the page says "Your bag is empty." (mutation errors still show).
+
+**Lessons:**
+- Order lines from the SDK carry `image` as a Wix media object; a stub with a plain URL comes back `null`.
+- Create Order From Draft returns `committedDraftOrder.orderId`, not an `order`.
+- After adding SDK imports, a running dev server serves "504 Outdated Optimize Dep" and every page script that imports it silently stops (the user saw `/account` stuck on loading). Restarting with `node_modules/.vite` cleared fixed it.
+- Run `npm run check` again after any edit, not just the build: a build passes with type errors.

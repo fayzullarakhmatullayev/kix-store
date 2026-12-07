@@ -16,4 +16,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 10  | [3D models in Wix Media and the ProductModels collection](10-product-models.md) | done |
 | 11  | [3D view on the product page](11-product-3d-view.md) | done |
 | 12  | [Customize each part, design circle, saved designs](12-customizer.md) | done     |
-| 13  | [Cart page, hosted checkout, thank-you page, past orders, paid orders in PostHog](13-cart-checkout-orders.md) | approved |
+| 13  | [Cart page, hosted checkout, thank-you page, past orders, paid orders in PostHog](13-cart-checkout-orders.md) | done |
