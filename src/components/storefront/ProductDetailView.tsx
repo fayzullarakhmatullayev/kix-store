@@ -7,11 +7,15 @@
  * The main photo's color starts selected (user decision); the server renders that same state, so
  * hydration doesn't change what's on screen.
  */
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useProductDetail } from '../../hooks/storefront/useProductDetail';
 import { reportError, track } from '../../scripts/analytics';
 import { formatPrice } from '../../data/store';
 import type { ProductModel, ProductSections } from '../../data/product';
+import { ZONE_ORDER, decodeDesign, describeDesign, designSegments, encodeDesign, paletteFor, type DesignZones } from '../../data/palette';
+import { listDesigns, saveDesign, type SavedDesign } from '../../data/designs';
+import { getMemberState, subscribeMember } from '../../wix/members/member-store';
+import DesignPanel, { type SaveState } from './DesignPanel';
 import { imgAttrs, imgSrc, mediaKey } from '../../wix/media';
 import type { ProductDetail } from '../../wix/storefront/types';
 import { cardPrice } from '../ui/productPrice';
@@ -45,6 +49,17 @@ const THREE_D = '3d';
 const NOTE_NO_MODEL = '3D view isn’t available for this shoe';
 const NOTE_NO_WEBGL = '3D view isn’t available on this device';
 const NOTE_FAILED = '3D view couldn’t load. Showing photos.';
+/** The design circle's value in the Color row (plan 12). */
+const CUSTOM = '__custom';
+const DESIGN_CODE = 'Design code';
+
+/** A design in progress: the colorway it started from and each zone's color. */
+interface Design {
+	base: string;
+	zones: DesignZones;
+	/** True once it differs from a plain colorway (a pick, a saved design or a code link). */
+	touched: boolean;
+}
 
 // The 3D viewer is its own chunk, fetched on the first open; never on the server (AGENTS.md).
 // React.lazy keeps a failed import for good, so a retry after a failure gets a fresh lazy component.
@@ -138,6 +153,129 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 	};
 	const in3d = view === '3d';
 
+	// Customizer (plan 12): a design per page, shown as a circle in the Color row once touched.
+	const modelZones = useMemo(() => (model ? ZONE_ORDER.filter((z) => model.parts.some((p) => p.zone === z)) : []), [model]);
+	const presetZones = (choiceId: string | null): DesignZones => {
+		const p = model?.presets.find((x) => x.choiceId === choiceId) ?? model?.presets.find((x) => x.choiceId === model.madeFromColor) ?? model?.presets[0];
+		return Object.fromEntries(modelZones.filter((z) => p?.zones[z]).map((z) => [z, p!.zones[z].toUpperCase()]));
+	};
+	const palette = useMemo(() => paletteFor((model?.presets ?? []).flatMap((p) => Object.values(p.zones))), [model]);
+	const [design, setDesign] = useState<Design | null>(null);
+	const [customOn, setCustomOn] = useState(false);
+	const [customizing, setCustomizing] = useState(false);
+	const [shares, setShares] = useState<Record<string, number> | null>(null);
+	const equalShares = Object.fromEntries(modelZones.map((z) => [z, 100 / (modelZones.length || 1)]));
+	const designCode = design ? encodeDesign(design.zones, modelZones) : null;
+	const customZones = useMemo(() => (customOn && design ? design.zones : null), [customOn, design]);
+	const baseChoice = colorGroup?.choices.find((c) => c.choiceId === design?.base) ?? null;
+	const startDesign = (next: Design, from?: 'link' | 'product_page' | 'account') => {
+		setDesign(next);
+		setCustomOn(true);
+		if (colorGroup && colorGroup.choices.some((c) => c.choiceId === next.base)) d.selectOption(colorGroup.id, next.base);
+		if (from) track('design_opened', { product_id: product.id, from });
+	};
+	const openCustomize = () => {
+		if (!design || !customOn) {
+			const base = color?.choiceId ?? preColor?.choiceId ?? '';
+			if (!design || design.base !== base || !design.touched) startDesign({ base, zones: presetZones(base), touched: false });
+			else startDesign(design);
+		}
+		setCustomizing(true);
+		track('design_customize_opened', { product_id: product.id });
+	};
+	const pickPart = (zone: string, hex: string) => {
+		if (!design) return;
+		setDesign({ ...design, zones: { ...design.zones, [zone]: hex }, touched: true });
+		setCustomOn(true);
+		track('design_part_colored', { product_id: product.id, zone, color: palette.find((c) => c.hex === hex)?.name ?? hex });
+	};
+	const pickColorway = (id: string) => {
+		setCustomOn(false);
+		setCustomizing(false);
+		d.selectOption(colorGroup!.id, id);
+	};
+
+	// Signed-in shoppers: their saved designs for this shoe, and saving.
+	const [memberId, setMemberId] = useState<string | null | undefined>(undefined);
+	useEffect(
+		() =>
+			subscribeMember(({ loading, loggedIn, member }) => {
+				if (!loading) setMemberId(loggedIn && member?.id ? member.id : null);
+			}),
+		[],
+	);
+	const [mine, setMine] = useState<SavedDesign[]>([]);
+	useEffect(() => {
+		if (!memberId) return setMine([]);
+		let live = true;
+		listDesigns({ memberId, productId: product.id, limit: 6 }).then(
+			(list) => live && setMine(list),
+			(e) => reportError(e, { area: 'designs' }),
+		);
+		return () => {
+			live = false;
+		};
+	}, [memberId, product.id]);
+	const [saveState, setSaveState] = useState<SaveState>('idle');
+	useEffect(() => setSaveState('idle'), [designCode]);
+	const onSave = async () => {
+		if (!design || !designCode || !memberId) return;
+		if (mine.some((m) => m.code === designCode)) return setSaveState('exists');
+		setSaveState('saving');
+		try {
+			const saved = await saveDesign({
+				productId: product.id,
+				productSlug: product.slug,
+				productName: product.name,
+				imageUrl: baseChoice?.imageUrl ?? gallery[0] ?? null,
+				baseChoiceId: design.base,
+				code: designCode,
+				zones: design.zones,
+				shares: shares ?? equalShares,
+			});
+			setMine((list) => [saved, ...list].slice(0, 6));
+			setSaveState('saved');
+			track('design_saved', { product_id: product.id });
+		} catch (e) {
+			setSaveState('error');
+			reportError(e, { area: 'designs' });
+		}
+	};
+	const signInHref = `/sign-in?returnTo=${encodeURIComponent(`/products/${product.slug}${designCode ? `?code=${designCode}` : ''}`)}`;
+
+	// A design link (/products/<slug>?code=KX-…): rebuild it once the 3D check is done.
+	const codeRead = useRef(false);
+	useEffect(() => {
+		if (codeRead.current || webgl === null || !model || !hydrated) return;
+		codeRead.current = true;
+		const params = new URLSearchParams(window.location.search);
+		const zones = decodeDesign(params.get('code') ?? '', modelZones);
+		if (!zones) return;
+		startDesign({ base: color?.choiceId ?? preColor?.choiceId ?? '', zones, touched: true }, params.get('from') === 'account' ? 'account' : 'link');
+		if (webgl) {
+			open3d();
+			setCustomizing(true);
+		}
+		// once, when ready
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [webgl, model, hydrated]);
+	const openSaved = (s: SavedDesign) => {
+		const zones = decodeDesign(s.code, modelZones);
+		if (!zones) return;
+		startDesign({ base: s.baseChoiceId, zones, touched: true }, 'product_page');
+		if (!shares) setShares(s.shares);
+		open3d();
+		setCustomizing(true);
+	};
+	const circle = design?.touched
+		? {
+				value: CUSTOM,
+				label: `Custom design: ${describeDesign(design.zones)}`,
+				hex: Object.values(design.zones)[0] ?? '#d2d1d0',
+				segments: designSegments(design.zones, shares ?? equalShares),
+			}
+		: null;
+
 	const thumbs: ThumbnailItem[] = [
 		...gallery.map((g, i) => ({ value: mediaKey(g), label: `Photo ${i + 1} of ${gallery.length}`, src: imgSrc(g, 160, 176) })),
 		{ value: THREE_D, label: '3D View', src: gallery[0] ? imgSrc(gallery[0], 160, 176) : undefined, is3d: true, disabled: !can3d, note: note3d ?? undefined },
@@ -148,6 +286,9 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 	const selectionKey = `${color?.choiceId}|${size?.choiceId}`;
 	useEffect(() => setAdded(null), [selectionKey]);
 	const addToCart = async () => {
+		const codeField = product.modifiers.find((m) => m.type === 'text' && m.name.trim().toLowerCase() === DESIGN_CODE.toLowerCase());
+		const sendCode = customOn && design?.touched ? designCode : null;
+		if (codeField) d.setModifier(codeField.key, sendCode ?? '');
 		try {
 			await d.add();
 			track('product_added_to_cart', {
@@ -159,8 +300,10 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 				price: d.variant?.priceAmount ?? product.priceAmount ?? null,
 				currency: 'USD',
 				quantity: 1,
+				custom_design: !!sendCode,
+				design_code: sendCode,
 			});
-			setAdded(`Added to cart · ${[size && `Size ${size.name}`, color?.name].filter(Boolean).join(', ')}`);
+			setAdded(`Added to cart · ${[size && `Size ${size.name}`, sendCode ? `Custom design ${sendCode}` : color?.name].filter(Boolean).join(', ')}`);
 		} catch (e) {
 			// the hook records the message in d.error
 			track('add_to_cart_failed', { product_id: product.id });
@@ -185,7 +328,7 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 					: null;
 
 	const details = [
-		color && { label: 'Colorway', value: color.name },
+		color && { label: 'Colorway', value: customOn && design?.touched ? `Custom (based on ${baseChoice?.name ?? color.name})` : color.name },
 		sections.materials && { label: 'Material', value: sections.materials },
 		sections.care && { label: 'Product Care', value: sections.care },
 	].filter((r): r is { label: string; value: string } => !!r);
@@ -221,7 +364,7 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 							>
 								<ViewerBoundary onError={on3dError}>
 									<Suspense fallback={null}>
-										<ProductModelViewer model={model} choiceId={color?.choiceId ?? null} onReady={on3dReady} />
+										<ProductModelViewer model={model} choiceId={color?.choiceId ?? null} custom={customZones} onReady={on3dReady} onShares={setShares} />
 									</Suspense>
 								</ViewerBoundary>
 							</div>
@@ -242,6 +385,7 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 								<IconButton icon="chevron-right" label="Next photo" variant="round" className="pdp-gallery__next" onClick={() => step(1)} />
 							</>
 						)}
+						<div className="pdp-gallery__pills">
 						<button
 							type="button"
 							className="pdp-3d pdp-gallery__3d"
@@ -267,6 +411,13 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 								</>
 							)}
 						</button>
+						{in3d && phase === 'ready' && modelZones.length > 0 && (
+							<button type="button" className="pdp-3d" aria-pressed={customizing} aria-controls="pdp-design" onClick={() => (customizing ? setCustomizing(false) : openCustomize())}>
+								<Icon name="edit" size="sm" />
+								Customize
+							</button>
+						)}
+						</div>
 						{note3d && (
 							<span id="pdp-3d-note" className="visually-hidden">
 								{note3d}
@@ -296,18 +447,59 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 					{colorGroup && (
 						<div className="pdp-pick">
 							<p className="pdp-label" id="pdp-color-label">
-								{colorGroup.name}: <span className="pdp-label__value">{color?.name ?? 'Choose one'}</span>
+								{colorGroup.name}: <span className="pdp-label__value">{customOn && circle ? 'Custom design' : color?.name ?? 'Choose one'}</span>
 							</p>
 							<ColorSwatch
 								name="pdp-color"
 								label={colorGroup.name}
-								value={color?.choiceId ?? null}
+								value={customOn && circle ? CUSTOM : color?.choiceId ?? null}
 								onChange={(id) => {
-									d.selectOption(colorGroup.id, id);
+									if (id === CUSTOM) {
+										if (design) startDesign(design);
+										return;
+									}
+									pickColorway(id);
 									const name = colorGroup.choices.find((c) => c.choiceId === id)?.name;
 									if (name) track('product_color_selected', { product_id: product.id, color: name });
 								}}
-								options={colorGroup.choices.map((c) => ({ value: c.choiceId, label: c.name, hex: c.colorCode ?? '#d2d1d0', available: c.exists && c.inStock }))}
+								options={[
+									...colorGroup.choices.map((c) => ({ value: c.choiceId, label: c.name, hex: c.colorCode ?? '#d2d1d0', available: c.exists && c.inStock })),
+									...(circle ? [circle] : []),
+								]}
+							/>
+						</div>
+					)}
+
+					{customizing && in3d && phase === 'ready' && design && (
+						<div id="pdp-design">
+							<DesignPanel
+								productName={product.name}
+								zones={modelZones}
+								design={design.zones}
+								palette={palette}
+								baseName={baseChoice?.name ?? color?.name ?? 'colorway'}
+								onPick={pickPart}
+								onReset={() => setDesign({ base: design.base, zones: presetZones(design.base), touched: false })}
+								onDone={() => setCustomizing(false)}
+								save={{ state: memberId === undefined ? 'unknown' : memberId === null ? 'signed-out' : saveState, onSave, signInHref }}
+							/>
+						</div>
+					)}
+
+					{mine.length > 0 && (
+						<div className="pdp-pick">
+							<p className="pdp-label" id="pdp-mine-label">
+								Your designs
+							</p>
+							<ColorSwatch
+								name="pdp-mine"
+								label="Your designs"
+								value={customOn && design?.touched ? mine.find((m) => m.code === designCode)?.id ?? null : null}
+								onChange={(id) => {
+									const s = mine.find((m) => m.id === id);
+									if (s) openSaved(s);
+								}}
+								options={mine.map((m) => ({ value: m.id, label: `Saved design: ${describeDesign(m.zones)}`, hex: Object.values(m.zones)[0] ?? '#d2d1d0', segments: designSegments(m.zones, m.shares) }))}
 							/>
 						</div>
 					)}

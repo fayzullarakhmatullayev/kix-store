@@ -539,11 +539,33 @@
   right: 1rem;
   width: fit-content;
 }
-.pdp-gallery__3d {
+.pdp-gallery__pills {
   position: absolute;
   bottom: 1.5rem;
   left: 50%;
   translate: -50% 0;
+  display: flex;
+  gap: 0.5rem;
+}
+/* Customizer panel (plan 12) */
+.pdp-design {
+  margin-top: 1.5rem;
+}
+.design-panel {
+  display: grid;
+  gap: 1rem;
+}
+.design-panel__parts .size-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.design-panel__palette {
+  gap: 0.25rem;
+}
+.design-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
 }
 .pdp-info {
   display: grid;
@@ -669,7 +691,7 @@
     order: 1;
     margin-top: 1.25rem;
   }
-  .pdp-gallery__3d {
+  .pdp-gallery__pills {
     bottom: 0.75rem;
   }
   .pdp-info {

@@ -9,7 +9,7 @@
  */
 import { Canvas, invalidate, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Box3, Color, MathUtils, Mesh, Object3D, Sphere, Vector3, type Material, type PerspectiveCamera } from 'three';
+import { Box3, Color, MathUtils, Mesh, Object3D, Sphere, Triangle, Vector3, type Material, type PerspectiveCamera } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -19,8 +19,12 @@ export interface ProductModelViewerProps {
 	model: ProductModel;
 	/** The picked color's choiceId; null or unknown uses the color the model was made from. */
 	choiceId: string | null;
+	/** A custom design (plan 12): zone → hex. Wins over the colorway preset when set. */
+	custom?: Record<string, string> | null;
 	/** Fired once, after the shoe's first frame. */
 	onReady: () => void;
+	/** Fired once per model: each zone's share of the shoe's surface, in percent (plan 12). */
+	onShares?: (shares: Record<string, number>) => void;
 }
 
 const FOV = 30;
@@ -35,15 +39,35 @@ function presetFor(model: ProductModel, choiceId: string | null) {
 }
 
 /** The loaded shoe: a clone with its own materials, grouped by color zone. */
-function Shoe({ model, choiceId, onReady, onRadius }: ProductModelViewerProps & { onRadius: (r: number) => void }) {
+/** World-space surface area of a mesh (quantized positions are read through the attribute, denormalized). */
+function surfaceArea(mesh: Mesh): number {
+	const pos = mesh.geometry.getAttribute('position');
+	if (!pos) return 0;
+	const idx = mesh.geometry.getIndex();
+	const tri = new Triangle();
+	const [a, b, c] = [new Vector3(), new Vector3(), new Vector3()];
+	const count = idx ? idx.count : pos.count;
+	let area = 0;
+	for (let i = 0; i + 2 < count; i += 3) {
+		const [ia, ib, ic] = idx ? [idx.getX(i), idx.getX(i + 1), idx.getX(i + 2)] : [i, i + 1, i + 2];
+		a.fromBufferAttribute(pos, ia).applyMatrix4(mesh.matrixWorld);
+		b.fromBufferAttribute(pos, ib).applyMatrix4(mesh.matrixWorld);
+		c.fromBufferAttribute(pos, ic).applyMatrix4(mesh.matrixWorld);
+		area += tri.set(a, b, c).getArea();
+	}
+	return area;
+}
+
+function Shoe({ model, choiceId, custom, onReady, onShares, onRadius }: ProductModelViewerProps & { onRadius: (r: number) => void }) {
 	const gltf = useLoader(GLTFLoader, model.modelUrl, (loader) => {
 		loader.setMeshoptDecoder(MeshoptDecoder);
 	});
 
-	const { root, zones } = useMemo(() => {
+	const { root, zones, shares } = useMemo(() => {
 		const zoneOf = new Map(model.parts.map((p) => [p.node, p.zone]));
 		const root = gltf.scene.clone(true);
 		const zones = new Map<string, Tintable[]>();
+		const meshesByZone = new Map<string, Mesh[]>();
 		root.traverse((o) => {
 			if (!(o instanceof Mesh)) return;
 			// A node with several primitives becomes a group of meshes: its zone is the named ancestor's.
@@ -52,6 +76,7 @@ function Shoe({ model, choiceId, onReady, onRadius }: ProductModelViewerProps & 
 			const mats = (Array.isArray(o.material) ? o.material : [o.material]).map((m: Material) => m.clone());
 			o.material = Array.isArray(o.material) ? mats : mats[0];
 			if (!zone) return;
+			meshesByZone.set(zone, [...(meshesByZone.get(zone) ?? []), o]);
 			const list = zones.get(zone) ?? [];
 			list.push(...mats.filter(tintable));
 			zones.set(zone, list);
@@ -61,21 +86,32 @@ function Shoe({ model, choiceId, onReady, onRadius }: ProductModelViewerProps & 
 		root.updateMatrixWorld(true);
 		const box = new Box3().setFromObject(root);
 		root.position.sub(box.getCenter(new Vector3()));
-		return { root, zones };
+		root.updateMatrixWorld(true);
+		// Each zone's share of the surface: the design circle's proportions.
+		const areas = [...meshesByZone].map(([zone, meshes]) => [zone, meshes.reduce((t, m) => t + surfaceArea(m), 0)] as const);
+		const total = areas.reduce((t, [, a]) => t + a, 0) || 1;
+		const shares = Object.fromEntries(areas.map(([zone, a]) => [zone, Math.round((a / total) * 1000) / 10]));
+		return { root, zones, shares };
 	}, [gltf, model]);
 
 	useLayoutEffect(() => {
 		onRadius(new Box3().setFromObject(root).getBoundingSphere(new Sphere()).radius);
 	}, [root, onRadius]);
 
+	useEffect(() => {
+		onShares?.(shares);
+		// once per model
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [shares]);
+
 	useLayoutEffect(() => {
 		const preset = presetFor(model, choiceId);
 		for (const [zone, mats] of zones) {
-			const hex = preset?.zones[zone];
+			const hex = custom?.[zone] ?? preset?.zones[zone];
 			if (hex) for (const m of mats) m.color.set(hex);
 		}
 		invalidate();
-	}, [model, choiceId, zones]);
+	}, [model, choiceId, custom, zones]);
 
 	const ready = useRef(false);
 	useFrame(() => {

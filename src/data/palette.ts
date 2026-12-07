@@ -131,3 +131,24 @@ export function paletteFor(first: readonly string[]): PaletteColor[] {
 	const colors = rest.filter((c) => !neutral(c)).sort((a, b) => hue(a.hex).h - hue(b.hex).h || hue(b.hex).l - hue(a.hex).l);
 	return [...own, ...neutrals, ...colors];
 }
+
+/** Smallest slice in a design circle, in percent, so thin parts (laces) stay visible. */
+const MIN_SLICE = 2;
+
+/** The design circle's slices: one per distinct color, in proportion to the zones' surface shares. */
+export function designSegments(zones: DesignZones, shares: Record<string, number>): Array<{ hex: string; share: number }> {
+	const byHex = new Map<string, number>();
+	for (const zone of ZONE_ORDER) {
+		const hex = zones[zone]?.toUpperCase();
+		if (!hex) continue;
+		byHex.set(hex, (byHex.get(hex) ?? 0) + Math.max(MIN_SLICE, shares[zone] ?? 0));
+	}
+	return [...byHex].map(([hex, share]) => ({ hex, share }));
+}
+
+/** "Upper Navy, Sole Gum": the circle's accessible name. */
+export function describeDesign(zones: DesignZones): string {
+	return ZONE_ORDER.filter((z) => zones[z])
+		.map((z) => `${ZONE_LABELS[z]} ${paletteColor(zones[z])?.name ?? zones[z]}`)
+		.join(', ');
+}

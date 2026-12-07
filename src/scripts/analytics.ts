@@ -17,7 +17,7 @@ type Currency = 'USD';
 /** Product lists a card can be clicked in (`data-track-list` on the grid). */
 export type ProductList = 'home_new' | 'home_popular' | 'explore' | 'recommendations';
 /** Where a reported error came from. */
-export type ErrorArea = 'add_to_cart' | 'explore' | 'auth' | '3d';
+export type ErrorArea = 'add_to_cart' | 'explore' | 'auth' | '3d' | 'designs';
 
 /** The event catalog: every custom event and exactly the properties it may carry. */
 export interface EventCatalog {
@@ -40,10 +40,18 @@ export interface EventCatalog {
 		price: number | null;
 		currency: Currency;
 		quantity: number;
+		/** Plan 12: the line carries a custom design, and its code (palette data, not personal). */
+		custom_design?: boolean;
+		design_code?: string | null;
 	};
 	add_to_cart_failed: { product_id: string };
 	/** The 3D shoe rendered for the first time on this page (plan 11). */
 	product_3d_viewed: { product_id: string; color: string | null };
+	// Customizer (plan 12): palette names and zones only.
+	design_customize_opened: { product_id: string };
+	design_part_colored: { product_id: string; zone: string; color: string };
+	design_saved: { product_id: string };
+	design_opened: { product_id: string; from: 'link' | 'product_page' | 'account' };
 	product_card_clicked: { product_id: string; list: ProductList; position: number };
 	products_filtered: {
 		filter: 'price' | 'color' | 'sort' | 'clear';
