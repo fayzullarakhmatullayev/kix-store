@@ -6,6 +6,7 @@ import {
 	ArrowLeft,
 	Check,
 	CircleHelp,
+	Palette,
 	Package,
 	Tag,
 	Trash2,
@@ -84,6 +85,7 @@ export const icons = {
 	tag: Tag,
 	package: Package,
 	help: CircleHelp,
+	palette: Palette,
 } as const;
 
 export type IconName = keyof typeof icons;

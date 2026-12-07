@@ -3,6 +3,7 @@ import {
 	ArrowLeft,
 	Check,
 	CircleHelp,
+	Palette,
 	Package,
 	Tag,
 	Trash2,
@@ -84,6 +85,7 @@ const icons: Record<IconName, LucideIcon> = {
 	tag: Tag,
 	package: Package,
 	help: CircleHelp,
+	palette: Palette,
 };
 
 export interface IconProps {

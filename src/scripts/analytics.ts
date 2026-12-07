@@ -15,7 +15,7 @@ import { getMemberState, subscribeMember } from '../wix/members/member-store';
 type AuthMethod = 'email' | 'google';
 type Currency = 'USD';
 /** Product lists a card can be clicked in (`data-track-list` on the grid). */
-export type ProductList = 'home_new' | 'home_popular' | 'explore' | 'recommendations' | 'cart';
+export type ProductList = 'home_new' | 'home_popular' | 'explore' | 'recommendations' | 'cart' | 'customize';
 /** Where a reported error came from. */
 export type ErrorArea = 'add_to_cart' | 'explore' | 'auth' | '3d' | 'designs' | 'cart' | 'checkout' | 'orders';
 
@@ -48,10 +48,11 @@ export interface EventCatalog {
 	/** The 3D shoe rendered for the first time on this page (plan 11). */
 	product_3d_viewed: { product_id: string; color: string | null };
 	// Customizer (plan 12): palette names and zones only.
-	design_customize_opened: { product_id: string };
+	design_customize_opened: { product_id: string; from?: 'product_page' | 'customize_page' };
 	design_part_colored: { product_id: string; zone: string; color: string };
 	design_saved: { product_id: string };
-	design_opened: { product_id: string; from: 'link' | 'product_page' | 'account' };
+	design_opened: { product_id: string; from: 'link' | 'product_page' | 'account' | 'customize' };
+	membership_cta_clicked: { cta: 'join' | 'sign_in' | 'account' };
 	// Cart, checkout, orders (plan 13). Never a coupon code or other typed text; paid orders and
 	// their revenue are sent by the Wix backend event (order_paid), not from the browser.
 	cart_viewed: { item_count: number };
@@ -85,7 +86,7 @@ const AUTH_PATHS = ['/sign-in', '/create-account', '/forgot-password', '/login',
 const URL_PROPS = ['$current_url', '$referrer', '$initial_referrer', '$prev_pageview_pathname'] as const;
 /** URL keys that carry text the shopper typed (Explore's search). */
 const TYPED_KEYS = ['q'];
-const LISTS: ProductList[] = ['home_new', 'home_popular', 'explore', 'recommendations', 'cart'];
+const LISTS: ProductList[] = ['home_new', 'home_popular', 'explore', 'recommendations', 'cart', 'customize'];
 
 let ready = false;
 

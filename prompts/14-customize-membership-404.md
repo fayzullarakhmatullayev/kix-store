@@ -74,7 +74,7 @@ All three are Astro pages using `Layout`, `SiteHeader` (`bar`), `SiteFooter`, an
 2. **How it works** (`id="studio-how"`, `SectionHeader` "How It Works"): three step tiles in a row (stacked on phones). Each has a Lucide icon, a step number, a title and one line:
    - `bag`: "Pick a shoe" / "All 12 Kix models open in 3D.";
    - `palette`: "Color every part" / "Upper, sole, laces and accent, from the Kix palette.";
-   - `rotate3d`: "Save it, wear it" / "Members save designs. Your code rides along to checkout."
+   - `rotate-3d`: "Save it, wear it" / "Members save designs. Your code rides along to checkout."
 3. **Pick a shoe** (`id="studio-pick"`, `SectionHeader` "Pick a Shoe", with "N models" as a secondary count): a `ProductCard` grid, 4 columns at desktop and 2 on phones (square ratio, like Popular). Each card links to `/products/<slug>?customize=1` and is tracked with `data-track-list="customize"`.
    - If the catalog read fails, it shows the home page's info `Alert` copy.
    - If no product has a model, the section is left out.
@@ -153,7 +153,7 @@ All three pages use existing tokens: `--color-ink`, `--color-white`, the tile to
 ## Steps
 
 - [x] 1. 404 page plus rewrites for missing products and categories; home perk copy. Check: an unknown URL, `/products/nope` and `/category/nope` show the branded page with status 404 (curl), locally and in `npm run build` output; screenshots at 1440 and 390.
-- [ ] 2. Icons (`palette`, `rotate3d`) and analytics catalog changes. Check: `npm run check`; `/design-system` twins still hydrate.
+- [x] 2. Icons (`palette`, `rotate-3d`) and analytics catalog changes. Check: `npm run check`; `/design-system` twins still hydrate.
 - [ ] 3. Product page `?customize=1`. Check: `/products/kix-tempo-run?customize=1` opens 3D with the customizer panel; without the parameter nothing changes; `?code=` still works.
 - [ ] 4. `/customize`: `getCustomizeData` (2 calls), page, script, styles. Check at 1440 and 390:
   - the grid shows the 12 models, Court 1 Retro last;
