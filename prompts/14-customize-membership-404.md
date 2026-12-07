@@ -1,6 +1,6 @@
 # 14 · Customize studio page, membership page, branded 404
 
-Status: approved
+Status: done
 
 **Request:** "google sign in works now, whar we can do with customize and membership pages. Can it be developed and can you come up with a something with our UI design?" and, mid-turn: "also create a 404 page using our UI system, now it is backing to astro default 404 page"
 
@@ -162,7 +162,7 @@ All three pages use existing tokens: `--color-ink`, `--color-white`, the tile to
   - a catalog failure (stubbed) shows the alert;
   - no three.js loads on `/customize`.
 - [x] 5. `/membership`: page, script, styles. Check at 1440 and 390: loading, visitor and member (stubbed) states; FAQ opens; CTA events fire (PostHog debug or a captured request); no Join flash for a stubbed member.
-- [ ] 6. Regression and build: home, shop, product, cart, account and design system with no page errors; `npm run check` and `npm run build`; `dist/_worker.js` has no three.js.
+- [x] 6. Regression and build: home, shop, product, cart, account and design system with no page errors; `npm run check` and `npm run build`; `dist/_worker.js` has no three.js.
 
 ## Files
 
@@ -209,4 +209,23 @@ All three pages use existing tokens: `--color-ink`, `--color-white`, the tile to
 
 ## Result
 
-Filled at close-out.
+Built as planned in 6 steps (, , , , , plus close-out). ,  and the branded 404 are live locally; not released.
+
+**Differs from the plan**
+- **Membership hero is a peach tile, not an ink panel.** On ink,  (ink) disappears and there is no on-dark button variant; adding one meant a new variant plus its React twin. The tile keeps the standard primary/secondary buttons and matches the studio's art panel.
+- **Studio hero:** the caption under the photo was dropped; the photo covers the whole tile, with the zone chips over its bottom edge (below it on phones).
+- **Icons:**  already existed; only  was added.
+- **Vite:**  and  crashed in dev ("useMemo of null") because late-discovered deps re-optimized mid-session and loaded two Reacts. Fixed by listing them in  (, , , , , , ).
+- **Not browser-testable:** the  catalog-failure alert (the read is server-side); covered by code review only.
+
+**Verified**
+- 404: , ,  return 404 with the branded page (dev and build).
+-  at 1440/390: 12 models, Court 1 Retro last, links ; saved designs list/empty/error for a stubbed member ( filter, limit 4, ); 0 three.js requests.
+-  at 1440/390: visitor and stubbed member; a member only ever sees loading → member (no Join flash); FAQ opens;  sent with  only.
+-  sent with  from .
+- Regression: home, shop, product, cart, thank-you, account, design system: no page errors; twins hydrate.  0 errors;  passes; no three.js in .
+
+**Lessons**
+- Vite late dep discovery can load two Reacts in one page; list late SDK deps in .
+- A dark panel needs an on-dark button variant before it can hold CTAs.
+- Playwright: a  screenshot's  is in page coordinates; for a section, use the element's own .
