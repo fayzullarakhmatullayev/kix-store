@@ -528,6 +528,14 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 						<p id="pdp-status" className={cx('pdp-status', status?.tone === 'done' && 'pdp-status--done', status?.tone === 'error' && 'pdp-status--error')} aria-live="polite">
 							{status?.text}
 							{d.remaining != null && d.remaining > 0 && d.remaining <= 5 && !added ? ` · Only ${d.remaining} left` : ''}
+							{status?.tone === 'done' && (
+								<>
+									{' · '}
+									<a className="text-link text-link--small" href="/cart">
+										View cart
+									</a>
+								</>
+							)}
 						</p>
 					</div>
 				</div>
