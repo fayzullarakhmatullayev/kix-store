@@ -2489,6 +2489,24 @@
   .design-panel__current {
     margin: 0;
   }
+  /* Saved designs on /account (plan 12) */
+  .saved-design__image {
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    object-fit: cover;
+  }
+  .saved-design__circle {
+    box-shadow: inset 0 0 0 1px var(--color-border);
+  }
+  .saved-design__name {
+    font-weight: var(--font-weight-semibold);
+  }
+  .saved-design__meta,
+  .saved-design__ask {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
   .pdp-3d__spinner {
     animation: spin var(--duration-spin) linear infinite;
   }

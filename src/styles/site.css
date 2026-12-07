@@ -350,6 +350,38 @@
   }
 }
 
+/* Saved designs (plan 12) */
+.saved-designs {
+  display: grid;
+  gap: 1rem;
+}
+.saved-design {
+  display: grid;
+  grid-template-columns: 4rem auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+.saved-design__image {
+  width: 4rem;
+  height: 4rem;
+}
+.saved-design__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+@media (max-width: 767px) {
+  .saved-design {
+    grid-template-columns: 4rem auto minmax(0, 1fr);
+  }
+  .saved-design__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
 /* ─── Explore (/shop, /category/<slug>, plan 07) ─────────────────────────────────────────
    Design 1055px wide: widths ×1.365 to fill 1440, vertical spacing ×1.0 (search box 49 → 48). */
 .explore {

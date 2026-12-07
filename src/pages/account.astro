@@ -47,6 +47,17 @@ import { navLinks } from '../data/navigation';
 				</div>
 			</Card>
 
+			<Card title="Saved designs" id="saved-designs" data-saved-designs>
+				<div data-designs-state="loading">
+					<Skeleton lines={2} label="Loading your saved designs" />
+				</div>
+				<p class="card__text" data-designs-state="empty" hidden>No saved designs yet. Customize any shoe in 3D to start one.</p>
+				<div data-designs-state="error" hidden>
+					<Alert variant="error">We couldn’t load your saved designs. Reload the page to try again.</Alert>
+				</div>
+				<ul class="saved-designs" data-designs-state="list" data-designs-list hidden></ul>
+			</Card>
+
 			<Card title="Your name" id="account-name-title">
 				<form class="auth-form" method="post" action="/account" novalidate data-name-form>
 					<Alert hidden />

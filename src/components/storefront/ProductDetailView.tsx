@@ -197,13 +197,15 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 
 	// Signed-in shoppers: their saved designs for this shoe, and saving.
 	const [memberId, setMemberId] = useState<string | null | undefined>(undefined);
-	useEffect(
-		() =>
-			subscribeMember(({ loading, loggedIn, member }) => {
-				if (!loading) setMemberId(loggedIn && member?.id ? member.id : null);
-			}),
-		[],
-	);
+	useEffect(() => {
+		const apply = ({ loading, loggedIn, member }: ReturnType<typeof getMemberState>) => {
+			if (!loading) setMemberId(loggedIn && member?.id ? member.id : null);
+		};
+		const off = subscribeMember(apply);
+		// The store only notifies on changes: an island hydrating after the header loaded the member reads it here.
+		apply(getMemberState());
+		return off;
+	}, []);
 	const [mine, setMine] = useState<SavedDesign[]>([]);
 	useEffect(() => {
 		if (!memberId) return setMine([]);
