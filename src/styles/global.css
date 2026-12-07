@@ -2444,6 +2444,41 @@
     font-weight: var(--font-weight-bold);
     font-stretch: var(--font-stretch-condensed);
   }
+  /* 3D view (plan 11): the viewer covers the photo once it has drawn the shoe */
+  .pdp-gallery__stage {
+    position: absolute;
+    inset: 0;
+    background-color: inherit;
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+  .pdp-gallery__stage.is-loading {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pdp-gallery__stage:focus-visible {
+    outline: var(--border-strong) solid var(--color-ink);
+    outline-offset: calc(var(--border-strong) * -1);
+  }
+  .pdp-gallery__canvas {
+    touch-action: none;
+    cursor: grab;
+  }
+  .pdp-gallery__note {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
+  .pdp-3d__spinner {
+    animation: spin var(--duration-spin) linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pdp-3d__spinner {
+      animation-duration: calc(var(--duration-spin) * 3);
+    }
+  }
   .pdp-3d:disabled {
     cursor: not-allowed;
     color: var(--color-text-secondary);

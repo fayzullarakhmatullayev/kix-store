@@ -3,6 +3,7 @@
  * layer: the product, its "Men's Shoe" label, the description split for the design, the info
  * sections as text, and up to 4 recommendations from the product's sport category.
  */
+import { wixFetch } from '../wix/sdk';
 import { fetchCategories, searchCatalog } from '../wix/storefront/catalog';
 import type { Category, ProductDetail, ProductSummary } from '../wix/storefront/types';
 import { sportCategories } from './explore';
@@ -80,6 +81,51 @@ async function recommendations(product: ProductDetail, sport: Category | null, l
 		return picks;
 	} catch {
 		return [];
+	}
+}
+
+/** A product's 3D model (plan 10's `ProductModels` row, keyed by product ID). */
+export interface ProductModel {
+	modelUrl: string;
+	rotateYDegrees: number;
+	/** The color choice the model was made from: the fallback preset. */
+	madeFromColor: string;
+	/** Mesh name → color zone. */
+	parts: Array<{ node: string; zone: string }>;
+	/** One per color choice: zone → hex. */
+	presets: Array<{ choiceId: string; zones: Record<string, string> }>;
+}
+
+const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+
+/** Keep only well-formed data: the CMS row is edited in the dashboard, so nothing is assumed. */
+function toModel(data: Record<string, unknown> | undefined): ProductModel | null {
+	if (!data || typeof data.modelUrl !== 'string' || !/^https:\/\/static\.wixstatic\.com\//.test(data.modelUrl)) return null;
+	const parts = (Array.isArray(data.parts) ? data.parts : []).filter(
+		(p): p is { node: string; zone: string } => typeof p?.node === 'string' && typeof p?.zone === 'string',
+	);
+	const presets = (Array.isArray(data.presets) ? data.presets : [])
+		.filter((p) => typeof p?.choiceId === 'string' && p.zones && typeof p.zones === 'object')
+		.map((p) => ({ choiceId: p.choiceId as string, zones: Object.fromEntries(Object.entries(p.zones as object).filter(([, v]) => isHex(v))) }));
+	if (!parts.length || !presets.length) return null;
+	return {
+		modelUrl: data.modelUrl,
+		rotateYDegrees: typeof data.rotateYDegrees === 'number' ? data.rotateYDegrees : 0,
+		madeFromColor: typeof data.madeFromColor === 'string' ? data.madeFromColor : presets[0].choiceId,
+		parts: parts.map(({ node, zone }) => ({ node, zone })),
+		presets,
+	};
+}
+
+/** The product's 3D model, or null when it has none or the read fails (1 Wix call). */
+export async function getProductModel(productId: string): Promise<ProductModel | null> {
+	try {
+		const res = await wixFetch(`/wix-data/v2/items/${encodeURIComponent(productId)}?dataCollectionId=ProductModels`);
+		if (!res.ok) return null;
+		const json = (await res.json()) as { dataItem?: { data?: Record<string, unknown> } };
+		return toModel(json.dataItem?.data);
+	} catch {
+		return null;
 	}
 }
 

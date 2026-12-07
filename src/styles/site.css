@@ -532,6 +532,13 @@
 .pdp-gallery__next {
   right: 1rem;
 }
+.pdp-gallery__note {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  width: fit-content;
+}
 .pdp-gallery__3d {
   position: absolute;
   bottom: 1.5rem;

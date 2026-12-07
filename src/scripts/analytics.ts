@@ -17,7 +17,7 @@ type Currency = 'USD';
 /** Product lists a card can be clicked in (`data-track-list` on the grid). */
 export type ProductList = 'home_new' | 'home_popular' | 'explore' | 'recommendations';
 /** Where a reported error came from. */
-export type ErrorArea = 'add_to_cart' | 'explore' | 'auth';
+export type ErrorArea = 'add_to_cart' | 'explore' | 'auth' | '3d';
 
 /** The event catalog: every custom event and exactly the properties it may carry. */
 export interface EventCatalog {
@@ -42,6 +42,8 @@ export interface EventCatalog {
 		quantity: number;
 	};
 	add_to_cart_failed: { product_id: string };
+	/** The 3D shoe rendered for the first time on this page (plan 11). */
+	product_3d_viewed: { product_id: string; color: string | null };
 	product_card_clicked: { product_id: string; list: ProductList; position: number };
 	products_filtered: {
 		filter: 'price' | 'color' | 'sort' | 'clear';

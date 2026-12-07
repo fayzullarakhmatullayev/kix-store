@@ -10,7 +10,7 @@ import SiteHeader from '../../components/ui/SiteHeader.astro';
 import ProductDetailView from '../../components/storefront/ProductDetailView';
 import { footer } from '../../data/footer';
 import { navLinks } from '../../data/navigation';
-import { getProductPageData } from '../../data/product';
+import { getProductModel, getProductPageData } from '../../data/product';
 import { fetchProductBySlug } from '../../wix/storefront/catalog';
 import { WIX_APPS } from '@wix/essentials';
 import { SEO } from '@wix/seo/components';
@@ -36,14 +36,14 @@ if (!product) {
 	return new Response(null, { status: 404 });
 }
 
-const { label, sections, sport, recommendations } = await getProductPageData(product);
+const [{ label, sections, sport, recommendations }, model] = await Promise.all([getProductPageData(product), getProductModel(product.id)]);
 ---
 
 <Layout title={`${product.name} · Kix`} description={sections.lede || undefined} surface="white" seoTags={!!seoTagsServiceConfig}>
 	{seoTagsServiceConfig && <SEO.Tags seoTagsServiceConfig={seoTagsServiceConfig} slot="seo-tags" />}
 	<SiteHeader links={navLinks} variant="bar" />
 	<main class="pdp">
-		<ProductDetailView client:load initial={product} label={label} sections={sections} />
+		<ProductDetailView client:load initial={product} label={label} sections={sections} model={model} />
 
 		{
 			recommendations.length > 0 && (
