@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "wix-app": {
+      "computedHash": "5a655a287b0108987dc909917b9136c27914b5d4aca7fd4d5e84cbb74880718f",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-design-system": {
+      "computedHash": "a18506e1a700dc4bc0e13e512d2e9e61bc67d25389b02640dc321860a0d02c36",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-docs": {
+      "computedHash": "a1c9df0d598897668a70057d7a682263f23f728c488eaf51d7741d8cc9b913c4",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-headless-kit": {
+      "computedHash": "a20c665bd8d1ad07aded4a23024885e8afaa0eac8c59ca1f0dddc37f2a714d5d",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-headless-templates": {
+      "computedHash": "b4d6866b2c8ca80d6e9c0252f503418c83baf0f6408442a07b618b3ae5ff7c58",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-manage": {
+      "computedHash": "9fab4a19508c9bc5e076854c692a5d5a246e67a492eb271887c450114c4bf25d",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-readme": {
+      "computedHash": "86eae5fbae86fa90283b4f41233643628bcf454f25f0041989385e023b52b0c8",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    },
+    "wix-studio-two": {
+      "computedHash": "7fd24bc8d3dcb897beae338921b4809026288af95d1eb01821b91ebad2aafcac",
+      "source": "./node_modules/@wix/agent-skills",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}

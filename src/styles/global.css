@@ -2509,6 +2509,33 @@
     line-height: var(--text-small--line-height);
     color: var(--color-text-secondary);
   }
+  /* Orders on /account (plan 13) */
+  .order-row + .order-row {
+    border-top: 1px solid var(--color-border);
+  }
+  .order-row__summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .order-row__summary::-webkit-details-marker {
+    display: none;
+  }
+  .order-row__summary:focus-visible {
+    outline: var(--border-strong) solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .order-row__number,
+  .order-row__total,
+  .order-row__line-name {
+    font-weight: var(--font-weight-semibold);
+  }
+  .order-row__meta,
+  .order-row__line-meta,
+  .order-row__line-price {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
   /* Cart page (plan 13) */
   .cart-page__title {
     font-size: var(--text-display);

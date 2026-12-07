@@ -47,6 +47,20 @@ import { navLinks } from '../data/navigation';
 				</div>
 			</Card>
 
+			<Card title="Orders" id="orders" data-orders>
+				<div data-orders-state="loading">
+					<Skeleton lines={2} label="Loading your orders" />
+				</div>
+				<div data-orders-state="empty" hidden>
+					<p class="card__text">No orders yet.</p>
+					<a class="text-link text-link--small" href="/shop">Shop now</a>
+				</div>
+				<div data-orders-state="error" hidden>
+					<Alert variant="error">We couldn’t load your orders. Reload the page to try again.</Alert>
+				</div>
+				<ul class="order-rows" data-orders-state="list" data-orders-list hidden></ul>
+			</Card>
+
 			<Card title="Saved designs" id="saved-designs" data-saved-designs>
 				<div data-designs-state="loading">
 					<Skeleton lines={2} label="Loading your saved designs" />

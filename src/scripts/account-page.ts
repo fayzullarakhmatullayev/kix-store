@@ -7,11 +7,12 @@ import { getMemberState, logout, refreshMember, subscribeMember } from '../wix/m
 import { PENDING_NAME_KEY, hideAlert, setLoading, showAlert, wireValidation } from './auth-form';
 import { fillAvatar } from './account-menu';
 import { reportError, resetAnalytics, track } from './analytics';
-import { buttonClass } from '../components/ui/variants';
+import { badgeClass, buttonClass } from '../components/ui/variants';
 import { swatchFill } from '../components/ui/swatch';
 import { deleteDesign, listDesigns, type SavedDesign } from '../data/designs';
 import { describeDesign, designSegments } from '../data/palette';
 import { imgSrc } from '../wix/media';
+import { listMyOrders, type Order } from '../data/orders';
 
 type State = 'loading' | 'visitor' | 'member' | 'noprofile';
 
@@ -131,9 +132,65 @@ function savedDesigns(card: HTMLElement) {
 	};
 }
 
+/** The Orders card (plan 13): newest first, each expanding to its lines. */
+function pastOrders(card: HTMLElement) {
+	const list = card.querySelector<HTMLUListElement>('[data-orders-list]')!;
+	const show = (state: 'loading' | 'empty' | 'error' | 'list') =>
+		card.querySelectorAll<HTMLElement>('[data-orders-state]').forEach((el) => (el.hidden = el.dataset.ordersState !== state));
+	const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
+		const node = document.createElement(tag);
+		node.className = className;
+		if (text) node.textContent = text;
+		return node;
+	};
+	const date = (iso: string) => (iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '');
+
+	const item = (o: Order) => {
+		const li = el('li', 'order-row');
+		const details = el('details', 'order-row__details');
+		const summary = el('summary', 'order-row__summary');
+		const head = el('span', 'order-row__head');
+		head.append(el('span', 'order-row__number', `Order #${o.number}`), el('span', 'order-row__meta', `${date(o.createdAt)} · ${o.itemCount} ${o.itemCount === 1 ? 'item' : 'items'}`));
+		summary.append(head, el('span', badgeClass(o.paymentStatus === 'PAID' ? 'success' : 'neutral'), o.paymentLabel), el('span', 'order-row__total', o.total));
+		const lines = el('ul', 'order-row__lines');
+		for (const l of o.lines) {
+			const line = el('li', 'order-row__line');
+			const body = el('span', 'order-row__line-body');
+			body.append(el('span', 'order-row__line-name', l.name));
+			for (const d of l.descriptionLines) body.append(el('span', 'order-row__line-meta', d));
+			line.append(body, el('span', 'order-row__line-price', `${l.quantity} × ${l.price}`));
+			lines.append(line);
+		}
+		details.append(summary, lines);
+		li.append(details);
+		return li;
+	};
+
+	let loadedFor = '';
+	return (memberId: string) => {
+		if (loadedFor === memberId) return;
+		loadedFor = memberId;
+		show('loading');
+		listMyOrders().then(
+			(orders) => {
+				if (loadedFor !== memberId) return;
+				list.replaceChildren(...orders.map(item));
+				show(orders.length ? 'list' : 'empty');
+			},
+			(e) => {
+				if (loadedFor !== memberId) return;
+				show('error');
+				reportError(e, { area: 'orders' });
+			},
+		);
+	};
+}
+
 export function initAccountPage(root: HTMLElement) {
 	const designsCard = root.querySelector<HTMLElement>('[data-saved-designs]');
 	const loadDesigns = designsCard ? savedDesigns(designsCard) : null;
+	const ordersCard = root.querySelector<HTMLElement>('[data-orders]');
+	const loadOrders = ordersCard ? pastOrders(ordersCard) : null;
 	const show = (state: State) =>
 		root.querySelectorAll<HTMLElement>('[data-account-state]').forEach((el) => (el.hidden = el.dataset.accountState !== state));
 	const form = root.querySelector<HTMLFormElement>('form[data-name-form]')!;
@@ -169,6 +226,7 @@ export function initAccountPage(root: HTMLElement) {
 		if (!loggedIn) return show('visitor');
 		if (!member) return show('noprofile');
 		show('member');
+		loadOrders?.(member.id);
 		loadDesigns?.(member.id);
 		const name = member.displayName || 'Member';
 		fillAvatar(root.querySelector('[data-account-state="member"]')!, name, member.photoUrl);

@@ -31,3 +31,6 @@ kix-assets
 
 # seed inputs (AGENTS.md): catalog export, source photos
 .seed/
+.agents/
+.claude/
+.posthog/

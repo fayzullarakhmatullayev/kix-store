@@ -382,6 +382,39 @@
   }
 }
 
+/* Orders on /account (plan 13) */
+.order-row__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.order-row__head,
+.order-row__line-body {
+  display: grid;
+  gap: 0.25rem;
+}
+.order-row__lines {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+.order-row__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+@media (max-width: 767px) {
+  .order-row__summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .order-row__summary .badge {
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
 /* ─── Order confirmation (/thank-you, plan 13): the cart's grid, card and line styles. ──── */
 .order-confirm__status {
   margin-top: 1rem;
