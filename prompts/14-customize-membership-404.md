@@ -209,23 +209,24 @@ All three pages use existing tokens: `--color-ink`, `--color-white`, the tile to
 
 ## Result
 
-Built as planned in 6 steps (, , , , , plus close-out). ,  and the branded 404 are live locally; not released.
+Built in 6 steps (`50f6274`, `c872934`, `5786f36`, `63767b2`, `8fb9223`, then the close-out). `/customize`, `/membership` and the branded 404 work locally; not released.
 
 **Differs from the plan**
-- **Membership hero is a peach tile, not an ink panel.** On ink,  (ink) disappears and there is no on-dark button variant; adding one meant a new variant plus its React twin. The tile keeps the standard primary/secondary buttons and matches the studio's art panel.
+- **The membership hero is a peach tile, not an ink panel.** On ink, `btn--primary` (ink) disappears, and there is no on-dark button variant; adding one meant a new variant plus its React twin. The tile keeps the standard primary and secondary buttons and matches the studio's art panel.
 - **Studio hero:** the caption under the photo was dropped; the photo covers the whole tile, with the zone chips over its bottom edge (below it on phones).
-- **Icons:**  already existed; only  was added.
-- **Vite:**  and  crashed in dev ("useMemo of null") because late-discovered deps re-optimized mid-session and loaded two Reacts. Fixed by listing them in  (, , , , , , ).
-- **Not browser-testable:** the  catalog-failure alert (the read is server-side); covered by code review only.
+- **Icons:** `rotate-3d` already existed; only `palette` was added.
+- **Vite:** `?customize=1` and `?code=` crashed in dev ("useMemo of null"): late-discovered deps re-optimized mid-session and loaded two Reacts. Fixed by listing them in `optimizeDeps.include` (`@wix/sdk-runtime/context`, `@wix/sdk/auth/site-session`, `@wix/headless-site`, `@wix/site`, `@wix/dashboard/internal`, `@astrojs/react/client.js`, `astro > cssesc`, `astro > aria-query`, `astro > axobject-query`).
+- **Not browser-testable:** the `/customize` catalog-failure alert, because the read is server-side. Checked by reading the code only.
 
 **Verified**
-- 404: , ,  return 404 with the branded page (dev and build).
--  at 1440/390: 12 models, Court 1 Retro last, links ; saved designs list/empty/error for a stubbed member ( filter, limit 4, ); 0 three.js requests.
--  at 1440/390: visitor and stubbed member; a member only ever sees loading → member (no Join flash); FAQ opens;  sent with  only.
--  sent with  from .
-- Regression: home, shop, product, cart, thank-you, account, design system: no page errors; twins hydrate.  0 errors;  passes; no three.js in .
+- 404: `/nope`, `/products/nope` and `/category/nope` return 404 with the branded page (dev and build).
+- `/customize` at 1440 and 390: 12 models, Court 1 Retro last, links carry `?customize=1`. Saved designs show list, empty and error states for a stubbed member (`_owner` filter, limit 4, links carry `&from=customize`). No three.js requests.
+- `/membership` at 1440 and 390, as a visitor and as a stubbed member: a member only ever sees loading, then the member state (no Join flash). The FAQ opens. `membership_cta_clicked` is sent with only `{ cta }`.
+- `design_customize_opened` is sent with `from: customize_page` from `?customize=1`.
+- Regression: home, shop, product, cart, thank-you, account and design system have no page errors, and the twins hydrate. `npm run check`: 0 errors. `npm run build` passes, with no three.js in `dist/_worker.js`.
 
 **Lessons**
-- Vite late dep discovery can load two Reacts in one page; list late SDK deps in .
+- Vite's late dependency discovery can load two Reacts in one page: list late SDK deps in `optimizeDeps.include`.
 - A dark panel needs an on-dark button variant before it can hold CTAs.
-- Playwright: a  screenshot's  is in page coordinates; for a section, use the element's own .
+- Playwright: a `fullPage` screenshot's `clip` is in page coordinates; for one section, use that element's own `screenshot()`.
+- Never pass Markdown with backticks inside a double-quoted shell string: Bash runs them as commands. Write text through a file.
