@@ -10,6 +10,10 @@
 import { orders } from '@wix/ecom';
 import { buildPaidCapture } from './paid-event';
 
+// The backend runtime provides process.env (the built bundle sets `process.env ??= {}`); this
+// project has no Node types, so declare just what's read here.
+declare const process: { env: Record<string, string | undefined> };
+
 export default orders.onOrderPaymentStatusUpdated(async (event) => {
 	try {
 		const key = process.env.PUBLIC_POSTHOG_KEY ?? '';

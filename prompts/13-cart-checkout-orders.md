@@ -200,7 +200,7 @@ They are small and listed in Files: callbacks in `cart.ts`, and the `modifierGro
   - `/account` lists it (the user signed in, in their own browser);
   - PostHog has one `order_paid` with `revenue`, `currency`, `order_id` and `distinct_id` = the member ID, found by a PostHog MCP query;
   - marking it paid again (or a re-delivery) adds no second event.
-- [ ] 8. Regression and build. Check:
+- [x] 8. Regression and build. Check:
   - first load of `/cart` fetches no three.js;
   - `/design-system` twins hydrate;
   - `npm run check` and `npm run build`;
