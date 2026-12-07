@@ -15,3 +15,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 09  | [PostHog across the store: events, errors, dashboard](09-posthog-store.md) | approved |
 | 10  | [3D models in Wix Media and the ProductModels collection](10-product-models.md) | done |
 | 11  | [3D view on the product page](11-product-3d-view.md) | done |
+| 12  | [Customize each part, design circle, saved designs](12-customizer.md) | approved |
