@@ -15,9 +15,9 @@ import { getMemberState, subscribeMember } from '../wix/members/member-store';
 type AuthMethod = 'email' | 'google';
 type Currency = 'USD';
 /** Product lists a card can be clicked in (`data-track-list` on the grid). */
-export type ProductList = 'home_new' | 'home_popular' | 'explore' | 'recommendations';
+export type ProductList = 'home_new' | 'home_popular' | 'explore' | 'recommendations' | 'cart';
 /** Where a reported error came from. */
-export type ErrorArea = 'add_to_cart' | 'explore' | 'auth' | '3d' | 'designs';
+export type ErrorArea = 'add_to_cart' | 'explore' | 'auth' | '3d' | 'designs' | 'cart' | 'checkout' | 'orders';
 
 /** The event catalog: every custom event and exactly the properties it may carry. */
 export interface EventCatalog {
@@ -52,6 +52,14 @@ export interface EventCatalog {
 	design_part_colored: { product_id: string; zone: string; color: string };
 	design_saved: { product_id: string };
 	design_opened: { product_id: string; from: 'link' | 'product_page' | 'account' };
+	// Cart, checkout, orders (plan 13). Never a coupon code or other typed text; paid orders and
+	// their revenue are sent by the Wix backend event (order_paid), not from the browser.
+	cart_viewed: { item_count: number };
+	cart_quantity_changed: { product_slug: string; quantity: number };
+	cart_line_removed: { product_slug: string };
+	coupon_applied: { success: boolean };
+	checkout_started: { item_count: number; custom_items: number };
+	order_confirmation_viewed: { order_id: string };
 	product_card_clicked: { product_id: string; list: ProductList; position: number };
 	products_filtered: {
 		filter: 'price' | 'color' | 'sort' | 'clear';
@@ -77,7 +85,7 @@ const AUTH_PATHS = ['/sign-in', '/create-account', '/forgot-password', '/login',
 const URL_PROPS = ['$current_url', '$referrer', '$initial_referrer', '$prev_pageview_pathname'] as const;
 /** URL keys that carry text the shopper typed (Explore's search). */
 const TYPED_KEYS = ['q'];
-const LISTS: ProductList[] = ['home_new', 'home_popular', 'explore', 'recommendations'];
+const LISTS: ProductList[] = ['home_new', 'home_popular', 'explore', 'recommendations', 'cart'];
 
 let ready = false;
 

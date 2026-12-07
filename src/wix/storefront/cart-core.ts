@@ -178,9 +178,20 @@ export function addOptions({ variantId, optionChoices, modifierChoices, customTe
 }
 
 /** The application error code of an SDK or REST failure (`details.applicationError.code`), if any. */
+// Kix (plan 13): the SDK can carry the API's error body only as JSON text in `message`.
+function parsedBody(err: unknown): Raw | undefined {
+  const m = (err as Raw | null | undefined)?.message;
+  if (typeof m !== "string" || !m.trimStart().startsWith("{")) return undefined;
+  try {
+    return JSON.parse(m) as Raw;
+  } catch {
+    return undefined;
+  }
+}
+
 export function errorCode(err: unknown): string | undefined {
   const e = err as Raw | null | undefined;
-  const code = e?.details?.applicationError?.code ?? e?.code;
+  const code = e?.details?.applicationError?.code ?? e?.code ?? parsedBody(err)?.details?.applicationError?.code;
   return typeof code === "string" ? code : undefined;
 }
 
@@ -189,6 +200,7 @@ const CART_ERRORS: Record<string, string> = {
   ITEM_NOT_FOUND_IN_CATALOG: "This item is no longer available.",
   INSUFFICIENT_INVENTORY: "This item is now out of stock.",
   ERROR_COUPON_DOES_NOT_EXIST: "That code doesn't exist. Check it and try again.",
+  INVALID_COUPON_CODE: "That code doesn't exist. Check it and try again.",
   ERROR_COUPON_EXPIRED: "That code has expired.",
   ERROR_COUPON_NOT_APPLICABLE: "That code doesn't apply to this cart.",
 };
@@ -197,8 +209,9 @@ const CART_ERRORS: Record<string, string> = {
 export function cartErrorMessage(err: unknown, fallback = "Something went wrong with your cart. Please try again."): string {
   const code = errorCode(err);
   if (code && CART_ERRORS[code]) return CART_ERRORS[code];
-  const message = err instanceof Error ? err.message : typeof err === "string" ? err : "";
-  return message || fallback;
+  const body = parsedBody(err);
+  const message = body ? (body.details?.applicationError?.description ?? body.message) : err instanceof Error ? err.message : typeof err === "string" ? err : "";
+  return (typeof message === "string" && message) || fallback;
 }
 
 /** Read the add result — a refused add still returns 200: a line whose status isn't IN_STOCK, or no line, is a refusal. */

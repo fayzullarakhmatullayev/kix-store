@@ -382,6 +382,215 @@
   }
 }
 
+/* ─── Cart (/cart, plan 13) ─────────────────────────────────────────────────────────────
+   Design 1024px wide: widths ×1.4 to fill 1440; text and controls at design-system sizes. */
+.cart-page {
+  padding: 2rem 4rem 5rem;
+}
+.cart-page__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.cart-page__count {
+  margin-top: 0.25rem;
+}
+.cart-page__continue {
+  display: inline-flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+  padding-bottom: 0.5rem;
+}
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-cart-summary);
+  align-items: start;
+  gap: 3.5rem;
+}
+.cart-lines__error {
+  margin-bottom: 1rem;
+}
+.cart-list {
+  display: grid;
+}
+.cart-line {
+  display: grid;
+  grid-template-columns: var(--size-cart-thumb) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+}
+.cart-line:first-child {
+  padding-top: 0;
+}
+.cart-line__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ratio-tile-wide);
+  overflow: hidden;
+}
+.cart-line__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cart-line__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.cart-line__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cart-line__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.cart-line__design {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cart-line__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.cart-line__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.cart-side {
+  display: grid;
+  gap: 1.5rem;
+}
+.cart-card {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem;
+}
+.cart-summary__rows {
+  display: grid;
+  gap: 0.75rem;
+}
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cart-summary__row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.cart-summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+}
+.cart-promo__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+.cart-promo__applied {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cart-promo__remove {
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  padding: 0.25rem;
+}
+.cart-perks {
+  display: grid;
+}
+.cart-perk {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+}
+.cart-perk:last-child {
+  padding-bottom: 0;
+}
+.cart-empty {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding-block: 3rem;
+}
+.cart-recs {
+  margin-top: 4rem;
+}
+.cart-recs__head {
+  margin-bottom: 1rem;
+}
+.cart-recs__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+@media (max-width: 1023px) {
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+@media (max-width: 767px) {
+  .cart-page {
+    padding: 1.5rem 1rem 4rem;
+  }
+  .cart-page__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .cart-page__continue {
+    padding-bottom: 0;
+  }
+  .cart-line {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .cart-line__head {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .cart-line__price {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .cart-card {
+    padding: 1.5rem;
+  }
+  .cart-recs {
+    margin-top: 3rem;
+  }
+  .cart-recs__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
 /* ─── Explore (/shop, /category/<slug>, plan 07) ─────────────────────────────────────────
    Design 1055px wide: widths ×1.365 to fill 1440, vertical spacing ×1.0 (search box 49 → 48). */
 .explore {

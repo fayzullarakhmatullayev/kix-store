@@ -1,0 +1,70 @@
+---
+// The cart page (plan 13): the visitor's Wix cart (CartView island over the kit's useCart), checkout
+// through Wix's hosted checkout. Wix returns abandoned checkouts here (postFlowUrl / cartPageUrl).
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import CartView from '../components/storefront/CartView';
+import { footer } from '../data/footer';
+import { navLinks } from '../data/navigation';
+import { getCartPageData } from '../data/cart';
+
+const { pool } = await getCartPageData();
+---
+
+<Layout title="Your Cart · Kix" surface="white" noindex>
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="cart-page">
+		<div class="cart-page__head">
+			<div>
+				<h1 class="cart-page__title">Your Cart</h1>
+				<p class="cart-page__count" data-cart-items hidden></p>
+			</div>
+			<a class="cart-page__continue" href="/shop">Continue shopping <span aria-hidden="true">→</span></a>
+		</div>
+
+		<CartView client:load />
+
+		{
+			pool.length > 0 && (
+				<section class="cart-recs" aria-labelledby="cart-recs" data-cart-recs hidden>
+					<SectionHeader id="cart-recs" title="You Might Also Like" level="h2" action={{ label: 'View All', href: '/shop' }} class="cart-recs__head" />
+					<div class="cart-recs__grid" data-track-list="cart">
+						{pool.map((p) => (
+							<div class="cart-recs__item" data-rec-slug={p.slug} hidden>
+								<ProductCard product={p} ratio="landscape" flat sizes="(min-width: 1024px) 22vw, 50vw" />
+							</div>
+						))}
+					</div>
+				</section>
+			)
+		}
+	</main>
+	<div class="home-gutter page-footer">
+		<SiteFooter {...footer} />
+	</div>
+</Layout>
+
+<script>
+	import { subscribeCart } from '../wix/storefront/cart-store';
+	// The item count under the title, and the recommendations without what's already in the cart.
+	const count = document.querySelector<HTMLElement>('[data-cart-items]');
+	const recs = document.querySelector<HTMLElement>('[data-cart-recs]');
+	const items = [...document.querySelectorAll<HTMLElement>('[data-rec-slug]')];
+	subscribeCart(({ cart }) => {
+		if (!cart) return;
+		if (count) {
+			count.hidden = cart.lines.length === 0;
+			count.textContent = `${cart.itemCount} ${cart.itemCount === 1 ? 'Item' : 'Items'}`;
+		}
+		const inCart = new Set(cart.lines.map((l) => /\/product-page\/([^/?#]+)/.exec(l.productUrl)?.[1]).filter(Boolean));
+		let shown = 0;
+		for (const el of items) {
+			el.hidden = inCart.has(el.dataset.recSlug!) || shown >= 4;
+			if (!el.hidden) shown++;
+		}
+		if (recs) recs.hidden = shown === 0;
+	});
+</script>

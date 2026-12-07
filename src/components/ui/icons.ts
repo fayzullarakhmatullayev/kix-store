@@ -5,6 +5,10 @@
 import {
 	ArrowLeft,
 	Check,
+	CircleHelp,
+	Package,
+	Tag,
+	Trash2,
 	CircleExclamationPoint,
 	LoaderCircle,
 	ArrowRight,
@@ -76,6 +80,10 @@ export const icons = {
 	alert: CircleExclamationPoint,
 	filter: SlidersHorizontal,
 	expand: Maximize,
+	trash: Trash2,
+	tag: Tag,
+	package: Package,
+	help: CircleHelp,
 } as const;
 
 export type IconName = keyof typeof icons;

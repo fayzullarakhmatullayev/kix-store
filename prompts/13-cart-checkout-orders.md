@@ -184,7 +184,7 @@ They are small and listed in Files: callbacks in `cart.ts`, and the `modifierGro
 ## Steps
 
 - [x] 1. Kit edits: checkout callbacks (`/thank-you`, `/cart`) and the `modifierGroups` → `descriptionLines` mapping. Check: `fetchCart()` after a custom add shows `Design code: KX-…`; `checkoutUrl()` returns a Wix URL; `npm run check`.
-- [ ] 2. `/cart` page: `CartView` island, summary, promo code, perks, recommendations, every state; tokens; analytics events. Check, in Edge at 1440 and 390 against the design:
+- [x] 2. `/cart` page: `CartView` island, summary, promo code, perks, recommendations, every state; tokens; analytics events. Check, in Edge at 1440 and 390 against the design:
   - add a colorway shoe and a custom shoe;
   - change quantity; remove;
   - apply `SUMMER20` and remove it; a bad code shows Wix's message;
