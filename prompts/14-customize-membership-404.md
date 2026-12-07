@@ -161,7 +161,7 @@ All three pages use existing tokens: `--color-ink`, `--color-white`, the tile to
   - visitor, member (stubbed) list, empty and error states;
   - a catalog failure (stubbed) shows the alert;
   - no three.js loads on `/customize`.
-- [ ] 5. `/membership`: page, script, styles. Check at 1440 and 390: loading, visitor and member (stubbed) states; FAQ opens; CTA events fire (PostHog debug or a captured request); no Join flash for a stubbed member.
+- [x] 5. `/membership`: page, script, styles. Check at 1440 and 390: loading, visitor and member (stubbed) states; FAQ opens; CTA events fire (PostHog debug or a captured request); no Join flash for a stubbed member.
 - [ ] 6. Regression and build: home, shop, product, cart, account and design system with no page errors; `npm run check` and `npm run build`; `dist/_worker.js` has no three.js.
 
 ## Files

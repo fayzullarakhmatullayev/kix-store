@@ -1,0 +1,117 @@
+---
+// Kix Membership (plan 14): only true statements. The confirmed perks, what an account holds today
+// (saved designs, orders), a short FAQ. The HTML is the same for everyone; the script swaps the
+// visitor and member states from the member store, behind a placeholder, so members never see a
+// flash of Join buttons. No data calls on the server.
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import FeatureTile from '../components/ui/FeatureTile.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import { footer } from '../data/footer';
+import { navLinks } from '../data/navigation';
+
+const signIn = '/sign-in?returnTo=/membership';
+
+const perks = [
+	{ icon: 'truck', title: 'Free Shipping', text: 'On every order' },
+	{ icon: 'returns', title: 'Easy Returns', text: '30-day returns' },
+	{ icon: 'lock', title: 'Exclusive Access', text: 'Early drops & member-only releases' },
+] as const;
+
+const faq = [
+	{ q: 'Is membership free?', a: 'Yes. Joining Kix costs nothing.' },
+	{ q: 'How do I join?', a: 'Create an account with your email, or sign in with Google.' },
+	{ q: 'Where are my saved designs and orders?', a: 'On your account page, under Saved designs and Orders.' },
+	{ q: 'Can I delete a saved design?', a: 'Yes. Open your account and choose Delete on the design.' },
+	{ q: 'What’s the return policy?', a: 'You can return any order within 30 days.' },
+	{ q: 'How much is shipping?', a: 'Shipping is free on every order.' },
+];
+---
+
+<Layout title="Kix Membership · Members Get More" description="Free to join. Free shipping on every order, 30-day returns, early drops and member-only releases." surface="white">
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="member" data-membership>
+		<section class="member-hero tone-peach" aria-labelledby="member-title">
+			<p class="studio-eyebrow">Kix Membership</p>
+			<h1 id="member-title" class="studio-title">Members Get More</h1>
+			<p class="studio-lead member-hero__lead">Free to join. Sign in with Google or email.</p>
+			<div class="member-hero__cta">
+				<div class="member-hero__placeholder" data-member-state="loading" aria-hidden="true"></div>
+				<div class="member-hero__actions" data-member-state="visitor" hidden>
+					<Button href="/create-account" variant="primary" data-membership-cta="join">Join Kix</Button>
+					<Button href={signIn} variant="secondary" data-membership-cta="sign_in">Sign In</Button>
+				</div>
+				<div class="member-hero__actions" data-member-state="member" hidden>
+					<p class="member-hero__welcome" data-member-welcome>You’re a member.</p>
+					<Button href="/account" variant="primary" data-membership-cta="account">Go to Your Account</Button>
+				</div>
+			</div>
+		</section>
+
+		<section class="studio-section" aria-labelledby="member-perks">
+			<SectionHeader id="member-perks" title="Member Perks" class="studio-section__head" />
+			<div class="member-perks">
+				{perks.map((p) => <FeatureTile icon={p.icon} title={p.title} text={p.text} />)}
+			</div>
+		</section>
+
+		<section class="studio-section" aria-labelledby="member-account">
+			<SectionHeader id="member-account" title="Your Kix Account" class="studio-section__head" />
+			<ul class="member-cards">
+				<li class="studio-step member-card">
+					<span class="studio-step__icon"><Icon name="palette" /></span>
+					<p class="studio-step__title">Saved designs</p>
+					<p class="studio-step__text">Keep every pair you design and reopen it anytime.</p>
+					<TextLink href="/customize" tone="ink" class="member-card__link">Start designing</TextLink>
+				</li>
+				<li class="studio-step member-card">
+					<span class="studio-step__icon"><Icon name="package" /></span>
+					<p class="studio-step__title">Order history</p>
+					<p class="studio-step__text">See your past orders and their design codes.</p>
+					<TextLink href="/account#orders" tone="ink" class="member-card__link">View orders</TextLink>
+				</li>
+				<li class="studio-step member-card">
+					<span class="studio-step__icon"><Icon name="user" /></span>
+					<p class="studio-step__title">One account</p>
+					<p class="studio-step__text">Sign in with Google or your email.</p>
+					<TextLink href={signIn} tone="ink" class="member-card__link" data-member-account-link data-membership-cta="sign_in">Sign in</TextLink>
+				</li>
+			</ul>
+		</section>
+
+		<section class="studio-section" aria-labelledby="member-faq">
+			<SectionHeader id="member-faq" title="Questions" class="studio-section__head" />
+			<div class="member-faq">
+				{
+					faq.map((f) => (
+						<details class="member-faq__item">
+							<summary class="member-faq__q">
+								{f.q}
+								<Icon name="chevron-down" class="member-faq__icon" />
+							</summary>
+							<p class="member-faq__a">{f.a}</p>
+						</details>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="member-band tone-sand" aria-labelledby="member-band-title" data-member-band hidden>
+			<h2 id="member-band-title" class="studio-step__title member-band__title">Ready to make it yours?</h2>
+			<Button href="/create-account" variant="primary" data-membership-cta="join">Join Kix</Button>
+		</section>
+	</main>
+	<div class="home-gutter page-footer">
+		<SiteFooter {...footer} />
+	</div>
+</Layout>
+
+<script>
+	import { initMembershipPage } from '../scripts/membership-page';
+	const root = document.querySelector<HTMLElement>('[data-membership]');
+	if (root) initMembershipPage(root);
+</script>

@@ -2599,6 +2599,47 @@
   .studio-design__link:hover .studio-design__name {
     text-decoration: underline;
   }
+  /* Membership (plan 14) */
+  .member-hero {
+    border-radius: var(--radius-card);
+  }
+  .member-hero__welcome {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+  .member-hero__placeholder {
+    height: var(--size-control);
+  }
+  .member-faq__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .member-faq__q {
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+  .member-faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .member-faq__q:focus-visible {
+    outline: var(--border-strong) solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .member-faq__icon {
+    transition: rotate var(--duration-fast) var(--ease-standard);
+  }
+  .member-faq__item[open] .member-faq__icon {
+    rotate: 180deg;
+  }
+  .member-faq__a {
+    color: var(--color-text-secondary);
+  }
+  .member-band {
+    border-radius: var(--radius-card);
+  }
   /* 404 (plan 14) */
   .notfound__code {
     font-size: var(--size-notfound-code);
