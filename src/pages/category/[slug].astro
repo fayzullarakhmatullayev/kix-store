@@ -24,7 +24,7 @@ const pageUrl = forwardedUrl && URL.canParse(forwardedUrl) && /^https?:$/.test(n
 const category = await fetchCategoryBySlug(slug);
 // A missing or hidden category is a real 404, never a fallback to all products.
 if (!category) {
-	return new Response(null, { status: 404 });
+	return Astro.rewrite('/404');
 }
 
 // A sub-category is its own SEO item type (the owner's settings differ per type).

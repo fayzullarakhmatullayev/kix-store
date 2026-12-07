@@ -17,9 +17,9 @@ const { hero, categories, newArrivals, banner, popular } = await getHomeData();
 const unavailable = 'We couldn’t load these sneakers right now. Refresh the page to try again.';
 
 
-// Kix's confirmed member policies (plan 02).
+// Kix's confirmed member policies (plan 02; free shipping on every order since plan 13).
 const perks = [
-	{ icon: 'truck', title: 'Free Shipping', text: 'On orders over $100' },
+	{ icon: 'truck', title: 'Free Shipping', text: 'On every order' },
 	{ icon: 'returns', title: 'Easy Returns', text: '30-day return policy' },
 	{ icon: 'lock', title: 'Exclusive Access', text: 'Early drops & member-only releases' },
 ] as const;

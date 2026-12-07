@@ -33,7 +33,7 @@ const [product, seoTagsServiceConfig] = await Promise.all([
 	loadSEOTagsServiceConfig({ pageUrl, itemType: seoTags.ItemType.STORES_PRODUCT, itemData: { slug } }).catch(() => null),
 ]);
 if (!product) {
-	return new Response(null, { status: 404 });
+	return Astro.rewrite('/404');
 }
 
 const [{ label, sections, sport, recommendations }, model] = await Promise.all([getProductPageData(product), getProductModel(product.id)]);

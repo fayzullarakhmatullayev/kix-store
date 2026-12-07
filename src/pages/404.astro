@@ -1,0 +1,29 @@
+---
+// The branded 404 (plan 14): unknown URLs, and missing products and categories (Astro.rewrite('/404')).
+// No data calls: bots hit this page, and its links are static.
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import { footer } from '../data/footer';
+import { navLinks } from '../data/navigation';
+
+Astro.response.status = 404;
+---
+
+<Layout title="Page Not Found · Kix" surface="white" noindex>
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="notfound">
+		<p class="notfound__code" aria-hidden="true">404</p>
+		<h1 class="notfound__title">Off Track</h1>
+		<p class="notfound__text">This page doesn’t exist or has moved.</p>
+		<div class="notfound__actions">
+			<Button href="/" variant="primary">Back to Home</Button>
+			<Button href="/shop" variant="secondary">Shop All</Button>
+		</div>
+		<a class="text-link notfound__link" href="/customize">Or design your own pair <span aria-hidden="true">→</span></a>
+	</main>
+	<div class="home-gutter page-footer">
+		<SiteFooter {...footer} />
+	</div>
+</Layout>

@@ -139,7 +139,9 @@
   --ratio-tile-landscape: 182 / 128; /* est.: product page recommendations */
   --size-gallery-h: 32.5rem; /* 520px, est.: product page main photo */
   --size-cart-summary: 32rem; /* est.: cart order summary column (368px at 1024) */
-  --size-cart-thumb: 13.75rem; /* est.: cart line photo (218px at 1024) */
+  --size-cart-thumb: 13.75rem;
+  --size-studio-hero: 30rem;
+  --size-notfound-code: 10rem; /* est.: cart line photo (218px at 1024) */
   --blur-backdrop: 48px;
   --border-strong: 2px;
   --border-thumb: 1.5px;
@@ -2507,6 +2509,24 @@
   .saved-design__ask {
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);
+    color: var(--color-text-secondary);
+  }
+  /* 404 (plan 14) */
+  .notfound__code {
+    font-size: var(--size-notfound-code);
+    line-height: 1;
+    font-weight: var(--font-weight-black);
+    font-stretch: var(--font-stretch-condensed);
+    color: var(--color-border);
+  }
+  .notfound__title {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    font-weight: var(--font-weight-black);
+    font-stretch: var(--font-stretch-condensed);
+    text-transform: uppercase;
+  }
+  .notfound__text {
     color: var(--color-text-secondary);
   }
   /* Orders on /account (plan 13) */

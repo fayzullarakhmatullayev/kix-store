@@ -382,6 +382,34 @@
   }
 }
 
+/* 404 (plan 14) */
+.notfound {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 6rem 1.5rem 7rem;
+  text-align: center;
+}
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (max-width: 767px) {
+  .notfound {
+    padding-block: 3rem 4rem;
+  }
+  .notfound__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .notfound__actions > .btn {
+    width: 100%;
+  }
+}
+
 /* Orders on /account (plan 13) */
 .order-row__summary {
   display: grid;
