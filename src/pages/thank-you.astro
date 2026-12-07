@@ -1,0 +1,20 @@
+---
+// The thank-you page (plan 13): Wix's hosted checkout returns here with ?orderId= (thankYouPageUrl).
+// The OrderConfirmation island reads the order as the shopper who placed it.
+import Layout from '../layouts/Layout.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import OrderConfirmation from '../components/storefront/OrderConfirmation';
+import { footer } from '../data/footer';
+import { navLinks } from '../data/navigation';
+---
+
+<Layout title="Thank You · Kix" surface="white" noindex>
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="cart-page">
+		<OrderConfirmation client:load />
+	</main>
+	<div class="home-gutter page-footer">
+		<SiteFooter {...footer} />
+	</div>
+</Layout>

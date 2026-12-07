@@ -191,7 +191,7 @@ They are small and listed in Files: callbacks in `cart.ts`, and the `modifierGro
   - check the empty, loading and error states;
   - Checkout opens Wix checkout (URL host is the Wix site);
   - list every difference.
-- [ ] 3. `/thank-you` page and `getOrder` data function. Check: with no orders yet, the no-`orderId` and bad-`orderId` states render; the full state is checked in step 7 with a real order.
+- [x] 3. `/thank-you` page and `getOrder` data function. Check: with no orders yet, the no-`orderId` and bad-`orderId` states render; the full state is checked in step 7 with a real order.
 - [ ] 4. `/api/account/orders` and the account Orders card. Check: a signed-out call gets 401; stubbed rendering at 1440 and 390 (list, expanded, empty, error); `npm run check`.
 - [ ] 5. Product page: a "View cart" link in the add-to-cart status. Check: shown after an add.
 - [ ] 6. Backend event extension, generated with the CLI, plus the env check. Check: `npm run check`, `npm run build`; `src/extensions.ts` registers it; the handler unit-checked locally with a sample payload (PAID → one POST built; PENDING → none).

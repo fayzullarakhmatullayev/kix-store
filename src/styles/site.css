@@ -382,6 +382,20 @@
   }
 }
 
+/* ─── Order confirmation (/thank-you, plan 13): the cart's grid, card and line styles. ──── */
+.order-confirm__status {
+  margin-top: 1rem;
+}
+.order-confirm__layout {
+  margin-top: 2.5rem;
+}
+.order-confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
 /* ─── Cart (/cart, plan 13) ─────────────────────────────────────────────────────────────
    Design 1024px wide: widths ×1.4 to fill 1440; text and controls at design-system sizes. */
 .cart-page {
