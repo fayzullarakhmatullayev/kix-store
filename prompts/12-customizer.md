@@ -1,6 +1,6 @@
 # 12 · Customize each part, design circle, saved designs
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -165,7 +165,7 @@ In the 3D view, a shopper presses **Customize** and recolors each part the shoe'
   - screenshots at 1440 and 390.
 - [x] 4. The cart: Add to Cart with the circle sends the "Design code". Check: the Wix cart line shows `Design code: KX-…` (read back through the kit's cart), and a colorway add has no code. Checked on the raw Wix cart: the kit's `toLine` reads only `descriptionLines`, while Cart V2 keeps free text in `modifierGroups` and `catalogReference.options.customTextFields` (see Result).
 - [x] 5. `SavedDesigns` created by script. Check: the collection's permissions read back as planned. Also: a signed-out visitor gets 403 (WDE0027) on query and insert.
-- [ ] 6. Save, the "Your designs" row, `?code` reopen, and the `/account` list with Open and Delete. Check, with an existing test member signed in on localhost (no sign-up): save, reload, the row shows it, `/account` lists it, Open restores it, Delete removes it. Signed out, the button reads "Sign in to save" with the `?code` return. A second member can't read the first one's design: a query with another member's token returns 0 rows.
+- [x] 6. Save, the "Your designs" row, `?code` reopen, and the `/account` list with Open and Delete. Check, with an existing test member signed in on localhost (no sign-up): save, reload, the row shows it, `/account` lists it, Open restores it, Delete removes it. Signed out, the button reads "Sign in to save" with the `?code` return. A second member can't read the first one's design: a query with another member's token returns 0 rows.
 - [x] 7. Analytics, the regression checks and the build. Check:
   - the new events' payloads;
   - the first load still fetches no three.js;
@@ -216,4 +216,28 @@ In the 3D view, a shopper presses **Customize** and recolors each part the shoe'
 
 ## Result
 
-Filled at close-out.
+Built as planned in 7 steps (commits `0271334` … `ad15a05`).
+
+**Verified**
+- Customizer: Circuit Trainer (4 parts) and Nightshift High (2 parts) recolor per part; the circle's slices follow surface shares (Circuit Trainer: upper 54.9%, sole 38.9%, laces 6.2%); switching colorway and back keeps the design; no overflow at 390.
+- Cart: a custom add carries `customTextFields {"Design code": "KX-0tB0"}` on the Wix line; a colorway add carries none.
+- `SavedDesigns`: permissions read back as planned (insert SITE_MEMBER; read/update/remove SITE_MEMBER_AUTHOR). A visitor gets 403 (WDE0027) on query and insert. A design owned by someone else (inserted as admin) is refused to a signed-in member: GET 403, DELETE 403, and an unfiltered query 403.
+- Stubbed member (Edge, 1440 and 390): Save, "Already saved", Your designs, `?code` reopen, invalid codes ignored, `/account` loading / list / confirm / cancel / delete-to-empty / error.
+- Real member (the user, in Brave on localhost): save, reload → Your designs, `/account` lists it, Open restores it, Delete removes it.
+- Analytics payloads: `design_customize_opened {product_id}`, `design_part_colored {product_id, zone, color}`, `design_saved {product_id}`, `design_opened {product_id, from}`, `product_added_to_cart` + `custom_design`, `design_code`. No personal data.
+- First load fetches no three.js (only `DesignPanel.tsx`, primitives and palette); `/design-system` twins match; `npm run check` 0 errors; `npm run build` passes; three.js only in the lazy `ProductModelViewer` chunk, none in `dist/_worker.js`.
+
+**Differed from the plan**
+- The kit's cart reader (`cart-core.ts` `toLine`) shows only `descriptionLines`; Cart V2 keeps free text in `modifierGroups[].modifiers[]` (label, details) and `catalogReference.options.customTextFields`. Step 4 was checked on the raw cart. The cart page plan must read `modifierGroups` to show the code.
+- Part chips have no color dot; the circle has a ring border instead of hairlines between slices.
+- `/account` photos go through `imgSrc` at 128 px (the saved URL is the 1024 px photo).
+- Fixed in passing: the kit's `subscribeMember` notifies only on later changes, so a subscriber that joins after the member loaded (a late island, a late script) stayed on "loading" forever. The product page and `/account` now read `getMemberState()` right after subscribing.
+
+**Lessons**
+- Google refuses sign-in in automation-controlled browsers (`signin/rejected`); real-member checks need email + password in the test browser, or the user's own browser. Persistent Playwright profiles also behaved unreliably after a Google sign-in (a jump back to `/sign-in` that never happens in a real browser).
+- Wix Data with SITE_MEMBER_AUTHOR read answered an unfiltered member query with 403 in our run; always filter on `_owner` (as `listDesigns` does).
+
+**Palette legend** (design code character → color; append-only):
+
+
+`0` Cloud White #F4F4F1 · `1` Coral Glow #F08A7E · `2` Team Red #B3202A · `3` Court White #F4F4F2 · `4` Black #1F1F1F · `5` Sail #EDE6D6 · `6` Blaze #F2561D · `7` Carbon #1C1C1C · `8` Stone #A39A8B · `9` Dark Stone #8C8476 · `a` Sage #A9C2A4 · `b` Chalk #F5F5F2 · `c` Royal Purple #4330A0 · `d` Sky Blue #6DB3E3 · `e` Night #151515 · `f` Grape #5B2A86 · `g` Petal Pink #E9B8C2 · `h` Blush #EEC9D0 · `i` Graphite #4A4D52 · `j` Slate #3A3D42 · `k` Ocean Blue #4C8BA0 · `l` Wheat #C99242 · `m` Tan #B57A3F · `n` Mocha #7A5238 · `o` Chocolate #6E4B34 · `p` Berry #A3194F · `q` Pink Foam #EC5FA0 · `r` Burgundy #6B1F2E · `s` Forest #4F6B45 · `t` Gum #B5652E · `u` Navy #262D52 · `v` Sky #5AA9E0 · `w` Silver White #F2F3F5 · `x` Silver #C5CAD1 · `y` Lavender #B9A8DE · `z` Lavender Mist #CBBFE6 · `A` Lilac #C9BBE8 · `B` Volt #D7F205 · `C` Emerald #1E7F5C · `D` Teal #0F6E7A · `E` Gold #F2C230 · `F` Orange #F28C28 · `G` Cream #E8D9B5 · `H` Cornflower #7FA7D9 · `I` Cobalt #1E4FA0 · `J` Cool Grey #8A8D91 · `K` Light Grey #D9DADB · `L` Crimson #C2262E
