@@ -163,7 +163,7 @@ In the 3D view, a shopper presses **Customize** and recolors each part the shoe'
   - the circle's slices match the shares;
   - switching colorway and back keeps the design;
   - screenshots at 1440 and 390.
-- [ ] 4. The cart: Add to Cart with the circle sends the "Design code". Check: the Wix cart line shows `Design code: KX-…` (read back through the kit's cart), and a colorway add has no code.
+- [x] 4. The cart: Add to Cart with the circle sends the "Design code". Check: the Wix cart line shows `Design code: KX-…` (read back through the kit's cart), and a colorway add has no code. Checked on the raw Wix cart: the kit's `toLine` reads only `descriptionLines`, while Cart V2 keeps free text in `modifierGroups` and `catalogReference.options.customTextFields` (see Result).
 - [ ] 5. `SavedDesigns` created by script. Check: the collection's permissions read back as planned.
 - [ ] 6. Save, the "Your designs" row, `?code` reopen, and the `/account` list with Open and Delete. Check, with an existing test member signed in on localhost (no sign-up): save, reload, the row shows it, `/account` lists it, Open restores it, Delete removes it. Signed out, the button reads "Sign in to save" with the `?code` return. A second member can't read the first one's design: a query with another member's token returns 0 rows.
 - [ ] 7. Analytics, the regression checks and the build. Check:
