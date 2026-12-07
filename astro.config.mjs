@@ -15,7 +15,7 @@ export default defineConfig({
     // and leaves two React copies ("Cannot read properties of null (reading 'useState')").
     // One React for every island and pre-bundled package (storefront packages split it otherwise).
     resolve: { dedupe: ["react", "react-dom"] },
-    optimizeDeps: { include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "lucide-react", "@wix/sdk", "@wix/members", "@wix/identity", "posthog-js", "@wix/stores", "@wix/categories", "@wix/ecom", "@wix/redirects", "three", "three/examples/jsm/loaders/GLTFLoader.js", "three/examples/jsm/libs/meshopt_decoder.module.js", "three/examples/jsm/controls/OrbitControls.js", "@react-three/fiber"] },
+    optimizeDeps: { include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "lucide-react", "@wix/sdk", "@wix/members", "@wix/identity", "posthog-js", "@wix/stores", "@wix/categories", "@wix/ecom", "@wix/redirects", "three", "three/examples/jsm/loaders/GLTFLoader.js", "three/examples/jsm/libs/meshopt_decoder.module.js", "three/examples/jsm/controls/OrbitControls.js", "@react-three/fiber", "@wix/sdk-runtime/context", "@wix/sdk/auth/site-session", "@wix/headless-site", "@wix/site", "@wix/dashboard/internal", "@astrojs/react/client.js", "astro > cssesc", "astro > aria-query", "astro > axobject-query"] },
   },
   integrations: [wix(), wixPages(), react()],
   security: { checkOrigin: false },

@@ -168,20 +168,20 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 	const designCode = design ? encodeDesign(design.zones, modelZones) : null;
 	const customZones = useMemo(() => (customOn && design ? design.zones : null), [customOn, design]);
 	const baseChoice = colorGroup?.choices.find((c) => c.choiceId === design?.base) ?? null;
-	const startDesign = (next: Design, from?: 'link' | 'product_page' | 'account') => {
+	const startDesign = (next: Design, from?: 'link' | 'product_page' | 'account' | 'customize') => {
 		setDesign(next);
 		setCustomOn(true);
 		if (colorGroup && colorGroup.choices.some((c) => c.choiceId === next.base)) d.selectOption(colorGroup.id, next.base);
 		if (from) track('design_opened', { product_id: product.id, from });
 	};
-	const openCustomize = () => {
+	const openCustomize = (from: 'product_page' | 'customize_page' = 'product_page') => {
 		if (!design || !customOn) {
 			const base = color?.choiceId ?? preColor?.choiceId ?? '';
 			if (!design || design.base !== base || !design.touched) startDesign({ base, zones: presetZones(base), touched: false });
 			else startDesign(design);
 		}
 		setCustomizing(true);
-		track('design_customize_opened', { product_id: product.id });
+		track('design_customize_opened', { product_id: product.id, from });
 	};
 	const pickPart = (zone: string, hex: string) => {
 		if (!design) return;
@@ -252,8 +252,16 @@ export default function ProductDetailView({ initial, label, sections, model = nu
 		codeRead.current = true;
 		const params = new URLSearchParams(window.location.search);
 		const zones = decodeDesign(params.get('code') ?? '', modelZones);
-		if (!zones) return;
-		startDesign({ base: color?.choiceId ?? preColor?.choiceId ?? '', zones, touched: true }, params.get('from') === 'account' ? 'account' : 'link');
+		if (!zones) {
+			// /customize links here with ?customize=1: open 3D with the customizer, when 3D can run.
+			if (params.get('customize') === '1' && webgl) {
+				open3d();
+				openCustomize('customize_page');
+			}
+			return;
+		}
+		const from = params.get('from');
+		startDesign({ base: color?.choiceId ?? preColor?.choiceId ?? '', zones, touched: true }, from === 'account' ? 'account' : from === 'customize' ? 'customize' : 'link');
 		if (webgl) {
 			open3d();
 			setCustomizing(true);

@@ -154,7 +154,7 @@ All three pages use existing tokens: `--color-ink`, `--color-white`, the tile to
 
 - [x] 1. 404 page plus rewrites for missing products and categories; home perk copy. Check: an unknown URL, `/products/nope` and `/category/nope` show the branded page with status 404 (curl), locally and in `npm run build` output; screenshots at 1440 and 390.
 - [x] 2. Icons (`palette`, `rotate-3d`) and analytics catalog changes. Check: `npm run check`; `/design-system` twins still hydrate.
-- [ ] 3. Product page `?customize=1`. Check: `/products/kix-tempo-run?customize=1` opens 3D with the customizer panel; without the parameter nothing changes; `?code=` still works.
+- [x] 3. Product page `?customize=1`. Check: `/products/kix-tempo-run?customize=1` opens 3D with the customizer panel; without the parameter nothing changes; `?code=` still works.
 - [ ] 4. `/customize`: `getCustomizeData` (2 calls), page, script, styles. Check at 1440 and 390:
   - the grid shows the 12 models, Court 1 Retro last;
   - a card opens its customizer;
