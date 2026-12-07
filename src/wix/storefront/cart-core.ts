@@ -81,12 +81,18 @@ export function toLine(raw: Raw, currency: string, imgSrc: ImgSrc): CartLine {
     availableQuantity: typeof raw.quantityInfo?.availableQuantity === "number" ? raw.quantityInfo.availableQuantity : null,
     imageUrl: imgSrc(raw.attributes?.image, 300, 300),
     productUrl: typeof url === "string" ? url : url?.url ?? "",
-    descriptionLines: ((raw.attributes?.descriptionLines ?? []) as Raw[])
-      .map((d) => {
+    descriptionLines: [
+      ...((raw.attributes?.descriptionLines ?? []) as Raw[]).map((d) => {
         const label = translated(d.name), value = translated(d.plainText) || translated(d.colorInfo);
         return label && value ? `${label}: ${value}` : value || label;
-      })
-      .filter(Boolean),
+      }),
+      // Kix (plan 13): Cart V2 keeps text modifiers (the "Design code") in modifierGroups, not in
+      // descriptionLines; shown in the same "Label: value" form.
+      ...((raw.modifierGroups ?? []) as Raw[]).flatMap((g) => ((g.modifiers ?? []) as Raw[]).map((m) => {
+        const label = translated(m.label), value = translated(m.details);
+        return label && value ? `${label}: ${value}` : "";
+      })),
+    ].filter(Boolean),
     status: raw.status ?? "IN_STOCK", // not IN_STOCK → the line can't be checked out as-is
     subscription: subscriptionTerms(raw.attributes?.subscriptionInfo),
   };
