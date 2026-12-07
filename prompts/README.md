@@ -17,3 +17,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 11  | [3D view on the product page](11-product-3d-view.md) | done |
 | 12  | [Customize each part, design circle, saved designs](12-customizer.md) | done     |
 | 13  | [Cart page, hosted checkout, thank-you page, past orders, paid orders in PostHog](13-cart-checkout-orders.md) | done |
+| 14  | [Customize studio page, membership page, branded 404](14-customize-membership-404.md) | approved |
