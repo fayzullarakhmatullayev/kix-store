@@ -1,0 +1,146 @@
+---
+// The Kix Studio (plan 14): how customizing works, every shoe with a 3D model (each opens its
+// product page with the customizer open: ?customize=1), and a member's latest saved designs.
+// No 3D here: three.js loads on the product page, on demand.
+import Layout from '../layouts/Layout.astro';
+import Alert from '../components/ui/Alert.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Icon from '../components/ui/Icon.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SiteFooter from '../components/ui/SiteFooter.astro';
+import SiteHeader from '../components/ui/SiteHeader.astro';
+import Skeleton from '../components/ui/Skeleton.astro';
+import { swatchFill } from '../components/ui/swatch';
+import { footer } from '../data/footer';
+import { navLinks } from '../data/navigation';
+import { getCustomizeData } from '../data/customize';
+import { PALETTE, ZONE_LABELS, ZONE_ORDER } from '../data/palette';
+import { imgAttrs } from '../wix/media';
+
+const { products, lead, failed } = await getCustomizeData();
+const unavailable = 'We couldn’t load these sneakers right now. Refresh the page to try again.';
+
+// The hero's zone chips: one real palette color per part (shoe color data, not UI styling).
+const chipColors: Record<string, string> = { upper: 'Coral Glow', sole: 'Sail', laces: 'Black', accent: 'Blaze' };
+const chips = ZONE_ORDER.map((zone) => {
+	const color = PALETTE.find((c) => c.name === chipColors[zone]) ?? PALETTE[0];
+	return { zone, label: ZONE_LABELS[zone], color };
+});
+const leadImg = lead ? imgAttrs(lead.imageUrl, '(min-width: 1024px) 50vw, 100vw', 0.75) : null;
+
+const steps = [
+	{ icon: 'bag', title: 'Pick a shoe', text: `All ${products.length || 12} Kix models open in 3D.` },
+	{ icon: 'palette', title: 'Color every part', text: 'Upper, sole, laces and accent, from the Kix palette.' },
+	{ icon: 'rotate-3d', title: 'Save it, wear it', text: 'Members save designs. Your code rides along to checkout.' },
+] as const;
+---
+
+<Layout title="Kix Studio · Design Your Pair" description="Pick a Kix sneaker, spin it in 3D and color every part. Your design goes to checkout as a code." surface="white">
+	<SiteHeader links={navLinks} variant="bar" />
+	<main class="studio">
+		<section class="studio-hero" aria-labelledby="studio-title">
+			<div class="studio-hero__copy">
+				<p class="studio-eyebrow">Kix Studio</p>
+				<h1 id="studio-title" class="studio-title">Design Your Pair</h1>
+				<p class="studio-lead">Pick a shoe, spin it in 3D and color every part. Your design goes to checkout as a code.</p>
+				<div class="studio-hero__actions">
+					<Button href="#studio-pick" variant="primary">Start Designing</Button>
+					<Button href="#studio-how" variant="secondary">How It Works</Button>
+				</div>
+			</div>
+			<div class="studio-hero__art tone-mint">
+				{
+					lead && leadImg && 'src' in leadImg && (
+						<img class="studio-hero__img" {...leadImg} loading="eager" fetchpriority="high" alt={lead.name} />
+					)
+				}
+				<div class="studio-chips" aria-label="Every part, your color">
+					{
+						chips.map((c) => (
+							<span class="studio-chip">
+								<span class="swatch__dot studio-chip__dot" style={swatchFill(c.color.hex)} aria-hidden="true" />
+								<span class="studio-chip__label">{c.label}</span>
+							</span>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="studio-section" id="studio-how" aria-labelledby="studio-how-title">
+			<SectionHeader id="studio-how-title" title="How It Works" class="studio-section__head" />
+			<ol class="studio-steps">
+				{
+					steps.map((s, i) => (
+						<li class="studio-step">
+							<span class="studio-step__icon">
+								<Icon name={s.icon} />
+							</span>
+							<p class="studio-step__num">Step {i + 1}</p>
+							<p class="studio-step__title">{s.title}</p>
+							<p class="studio-step__text">{s.text}</p>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+
+		{
+			(failed || products.length > 0) && (
+				<section class="studio-section" id="studio-pick" aria-labelledby="studio-pick-title">
+					<div class="studio-pick__head">
+						<SectionHeader id="studio-pick-title" title="Pick a Shoe" class="studio-section__head" />
+						{!failed && <p class="studio-pick__count">{products.length} models</p>}
+					</div>
+					{failed ? (
+						<Alert variant="info">{unavailable}</Alert>
+					) : (
+						<div class="studio-grid" data-track-list="customize">
+							{products.map((p) => (
+								<ProductCard product={p} href={`/products/${p.slug}?customize=1`} ratio="square" sizes="(min-width: 768px) 25vw, 50vw" />
+							))}
+						</div>
+					)}
+				</section>
+			)
+		}
+
+		<section class="studio-section" id="studio-saved" aria-labelledby="studio-saved-title" data-studio-saved>
+			<div data-studio-state="loading">
+				<Skeleton lines={2} label="Loading your saved designs" />
+			</div>
+			<div data-studio-state="visitor" hidden>
+				<Card class="studio-join">
+					<p class="studio-join__title">Save your designs</p>
+					<p class="studio-join__text">Members keep every pair they design and reopen it anytime.</p>
+					<div class="studio-join__actions">
+						<Button href="/sign-in?returnTo=/customize" variant="primary">Sign In</Button>
+						<Button href="/create-account" variant="secondary">Join Kix</Button>
+					</div>
+				</Card>
+			</div>
+			<div data-studio-state="member" hidden>
+				<SectionHeader id="studio-saved-title" title="Your Saved Designs" action={{ label: 'See All', href: '/account#saved-designs' }} class="studio-section__head" />
+				<div data-designs-state="loading">
+					<Skeleton lines={2} label="Loading your saved designs" />
+				</div>
+				<p class="studio-saved__empty" data-designs-state="empty" hidden>No saved designs yet. Pick a shoe above to start one.</p>
+				<div data-designs-state="error" hidden>
+					<Alert variant="error">We couldn’t load your saved designs. Reload the page to try again.</Alert>
+				</div>
+				<ul class="studio-saved" data-designs-state="list" data-designs-list hidden></ul>
+			</div>
+		</section>
+	</main>
+	<div class="home-gutter page-footer">
+		<SiteFooter {...footer} />
+	</div>
+</Layout>
+
+<script>
+	import { initCustomizePage } from '../scripts/customize-page';
+	const root = document.querySelector<HTMLElement>('[data-studio-saved]');
+	if (root) initCustomizePage(root);
+</script>
